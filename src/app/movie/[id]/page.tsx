@@ -95,7 +95,7 @@ export default async function MoviePage({ params }: Props) {
       <div className="shell py-10 sm:py-14">
         <header className="max-w-2xl">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
+            <h1 className="font-title text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
               {tvTitle}
             </h1>
             {tvYear != null && (
@@ -267,7 +267,7 @@ export default async function MoviePage({ params }: Props) {
   
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h1 className="text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
+              <h1 className="font-title text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
                 {title}
               </h1>
               {year != null && (

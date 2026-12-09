@@ -125,8 +125,11 @@
     var(--font-inter), var(--font-noto-sc), "Noto Sans SC", "PingFang SC",
     "Microsoft YaHei", sans-serif;
   --font-logo:
-    var(--font-outfit), var(--font-inter), "Noto Sans SC", "PingFang SC",
+    var(--font-plus-jakarta), var(--font-inter), "Noto Sans SC", "PingFang SC",
     "Microsoft YaHei", sans-serif;
+  --font-title:
+    var(--font-plus-jakarta), var(--font-inter), var(--font-noto-sc),
+    "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
 
   /* Type scale: 11 / 12 / 13 / 14 / 15 with a tight, UI-first rhythm */
   --text-2xs: 0.6875rem;

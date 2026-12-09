@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Noto_Sans_SC, Outfit } from "next/font/google";
+import { Inter, Noto_Sans_SC, Plus_Jakarta_Sans } from "next/font/google";
 import { cookies } from "next/headers";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -14,9 +14,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const outfit = Outfit({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -47,7 +47,7 @@ export default async function RootLayout({
   return (
     <html
       lang={locale === "zh" ? "zh-CN" : "en"}
-      className={`${inter.variable} ${outfit.variable} ${notoSansSC.variable} ${theme}`}
+      className={`${inter.variable} ${plusJakarta.variable} ${notoSansSC.variable} ${theme}`}
     >
       <body className="flex min-h-screen flex-col bg-bg font-sans text-ui text-text antialiased">
         <a
