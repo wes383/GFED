@@ -1,0 +1,403 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   A near-neutral graphite ramp with a single muted indigo accent. Hierarchy is
+   carried by hairlines, type and spacing — elevation is reserved for layers
+   that actually float (menus, popovers).
+--------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #fcfcfb;
+  --bg-sunken: #f4f4f2;
+  --surface-1: #ffffff;
+  --surface-2: #f7f7f5;
+  --surface-3: #efefec;
+
+  /* Hairlines */
+  --border-subtle: rgba(24, 24, 21, 0.06);
+  --border: rgba(24, 24, 21, 0.11);
+  --border-strong: rgba(24, 24, 21, 0.2);
+
+  /* Text */
+  --text: #141517;
+  --text-secondary: #575b62;
+  --text-tertiary: #6f7278;
+  --text-quaternary: #9a9da3;
+
+  /* Accent — a muted deep cyan, the only chromatic colour in the system */
+  --brand: #1b6a75;
+  --brand-hover: #145b65;
+  --brand-solid: #1b6a75;
+  --brand-solid-hover: #155e69;
+  --brand-soft: rgba(27, 106, 117, 0.08);
+  --brand-ring: rgba(27, 106, 117, 0.36);
+  --on-brand: #ffffff;
+
+  --danger: #a83d34;
+  --danger-soft: rgba(168, 61, 52, 0.08);
+
+  /* Elevation */
+  --elev-1: 0 1px 2px rgba(20, 20, 18, 0.06);
+  --elev-pop: 0 12px 32px -12px rgba(20, 20, 18, 0.22),
+    0 0 0 1px rgba(24, 24, 21, 0.07);
+
+  /* Geometry */
+  --radius: 10px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+
+  /* Motion */
+  --motion-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-standard: cubic-bezier(0.2, 0, 0.2, 1);
+
+  /* shadcn/ui tokens mapped onto the palette above */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface-1);
+  --card-foreground: var(--text);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--text);
+  --primary: var(--text);
+  --primary-foreground: var(--surface-1);
+  --secondary: var(--surface-3);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-tertiary);
+  --accent: var(--surface-3);
+  --accent-foreground: var(--text);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--brand);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0b0c0d;
+  --bg-sunken: #08090a;
+  --surface-1: #101113;
+  --surface-2: #16181a;
+  --surface-3: #1e2023;
+
+  --border-subtle: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+
+  --text: #f2f3f5;
+  --text-secondary: #a4a9b0;
+  --text-tertiary: #7b8087;
+  --text-quaternary: #5c6167;
+
+  --brand: #74bcc8;
+  --brand-hover: #8ccbd5;
+  --brand-solid: #1d7481;
+  --brand-solid-hover: #248391;
+  --brand-soft: rgba(116, 188, 200, 0.11);
+  --brand-ring: rgba(116, 188, 200, 0.38);
+  --on-brand: #ffffff;
+
+  --danger: #e0726a;
+  --danger-soft: rgba(224, 114, 106, 0.12);
+
+  --elev-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --elev-pop: 0 16px 40px -12px rgba(0, 0, 0, 0.7),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+
+  --primary: var(--text);
+  --primary-foreground: var(--surface-1);
+  --popover: var(--surface-1);
+  --popover-foreground: var(--text);
+  --destructive: var(--danger);
+}
+
+@theme inline {
+  --font-sans:
+    var(--font-inter), var(--font-noto-sc), "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --font-logo:
+    var(--font-outfit), var(--font-inter), "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+
+  /* Type scale: 11 / 12 / 13 / 14 / 15 with a tight, UI-first rhythm */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-2xs--letter-spacing: 0.005em;
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.25rem;
+  --text-ui--letter-spacing: -0.002em;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.5rem;
+
+  --color-bg: var(--bg);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-quaternary: var(--text-quaternary);
+
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-solid: var(--brand-solid);
+  --color-brand-solid-hover: var(--brand-solid-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ring: var(--brand-ring);
+  --color-on-brand: var(--on-brand);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 22px;
+
+  --shadow-xs: var(--elev-1);
+  --shadow-pop: var(--elev-pop);
+
+  --ease-soft: var(--motion-soft);
+  --ease-standard: var(--motion-standard);
+
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    color-scheme: light;
+    /* Reserve the scrollbar gutter so routing between short and long pages
+       never shifts the layout horizontally. */
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--brand) 22%, transparent);
+  }
+
+  /* Default focus treatment for links and other plain interactive elements.
+     Components that render their own ring opt out with `outline-none`. */
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--brand-ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--border-strong);
+    background-clip: content-box;
+    border: 3px solid transparent;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-quaternary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Primitives
+--------------------------------------------------------------------------- */
+
+@layer components {
+  .shell {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1128px;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 1.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Micro label used above sections and data groups. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1rem;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  /* Applies a single fast colour fade across the tree during theme changes. */
+  .theme-anim,
+  .theme-anim *,
+  .theme-anim *::before,
+  .theme-anim *::after {
+    transition-property: background-color, border-color, color, fill, stroke,
+      box-shadow !important;
+    transition-duration: 150ms !important;
+    transition-timing-function: var(--motion-standard) !important;
+  }
+}
+
+/* Radix locks body scroll while a menu is open and compensates with a
+   scrollbar-width margin. `scrollbar-gutter: stable` on <html> already reserves
+   that space, so the margin would shift the whole page sideways on open.
+   Kept unlayered with a higher specificity to beat the injected rule. */
+@supports (scrollbar-gutter: stable) {
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* Detail-page backdrops run underneath the header, so the header drops its
+   opaque surface. HeroTone samples the image behind each side of the header
+   and flips that side's ink to whichever tone wins on WCAG contrast, so no
+   scrim or halo is needed. */
+body:has([data-hero-backdrop]) header {
+  background-color: transparent;
+  --hero-header-fg: var(--text);
+  --hero-header-muted: var(--text-secondary);
+  --hero-header-hover-bg: var(--surface-3);
+}
+
+html[data-hero-tone-left="dark"] body:has([data-hero-backdrop]) header [data-tone-region="left"],
+html[data-hero-tone-right="dark"] body:has([data-hero-backdrop]) header [data-tone-region="right"] {
+  --hero-header-fg: #ffffff;
+  --hero-header-muted: rgba(255, 255, 255, 0.78);
+  --hero-header-hover-bg: rgba(255, 255, 255, 0.14);
+}
+
+html[data-hero-tone-left="light"] body:has([data-hero-backdrop]) header [data-tone-region="left"],
+html[data-hero-tone-right="light"] body:has([data-hero-backdrop]) header [data-tone-region="right"] {
+  --hero-header-fg: #141517;
+  --hero-header-muted: rgba(20, 21, 23, 0.72);
+  --hero-header-hover-bg: rgba(20, 21, 23, 0.08);
+}
+
+body:has([data-hero-backdrop]) header a,
+body:has([data-hero-backdrop]) header button {
+  color: var(--hero-header-muted);
+}
+
+body:has([data-hero-backdrop]) header a[aria-label="GFED"],
+body:has([data-hero-backdrop]) header a[aria-current="page"],
+body:has([data-hero-backdrop]) header a:hover,
+body:has([data-hero-backdrop]) header button:is(:hover, :active) {
+  color: var(--hero-header-fg);
+}
+
+body:has([data-hero-backdrop]) header a[aria-current="page"],
+body:has([data-hero-backdrop]) header a:not([aria-label="GFED"]):hover,
+body:has([data-hero-backdrop]) header button:is(:hover, :active) {
+  background-color: var(--hero-header-hover-bg);
+}
+
+/* The expanded search field brings its own surface, so its controls keep the
+   normal ink instead of the tone-matched header colours. */
+body:has([data-hero-backdrop]) header [role="search"] button {
+  color: var(--text-quaternary);
+  background-color: transparent;
+}
+
+body:has([data-hero-backdrop]) header [role="search"] button:is(:hover, :active) {
+  color: var(--text);
+  background-color: var(--surface-3);
+}

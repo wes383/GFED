@@ -1,0 +1,129 @@
+import type { Locale } from "./prefs";
+
+export interface ListMeta {
+  slug: string;
+  title: Record<Locale, string>;
+  description: Record<Locale, string>;
+  publisher: string;
+  editions: number;
+  yearRange: string;
+}
+
+// Curated by editorial importance, not by publisher grouping.
+export const LISTS: ListMeta[] = [
+  {
+    slug: "sight-and-sound-critics",
+    title: { zh: "Sight & Sound 影评人票选", en: "Sight & Sound Critics' Poll" },
+    description: {
+      zh: "《视与听》每十年邀请全球影评人投票评选的影史最伟大影片总榜。",
+      en: "The decade poll in which Sight & Sound asks critics worldwide for their ten greatest films.",
+    },
+    publisher: "BFI",
+    editions: 8,
+    yearRange: "1952 – 2022",
+  },
+  {
+    slug: "tspdt-1000",
+    title: { zh: "TSPDT 影史千佳", en: "TSPDT 1,000 Greatest Films" },
+    description: {
+      zh: "They Shoot Pictures, Don't They? 汇总全球影评人与导演投票得出的影史最伟大一千部影片。",
+      en: "They Shoot Pictures, Don't They? aggregates critics' and directors' votes into the greatest films of all time.",
+    },
+    publisher: "They Shoot Pictures, Don't They?",
+    editions: 21,
+    yearRange: "2006 – 2026",
+  },
+  {
+    slug: "sight-and-sound-directors",
+    title: {
+      zh: "Sight & Sound 导演票选",
+      en: "Sight & Sound Directors' Poll",
+    },
+    description: {
+      zh: "《视与听》邀请全球导演每十年评选一次的影史十佳。",
+      en: "The decade poll in which Sight & Sound asks directors worldwide for their ten greatest films.",
+    },
+    publisher: "BFI",
+    editions: 4,
+    yearRange: "1992 – 2022",
+  },
+  {
+    slug: "cahiers-top10",
+    title: { zh: "《电影手册》年度十佳", en: "Cahiers du Cinéma Top Ten" },
+    description: {
+      zh: "法国《电影手册》自 1951 年起的年度十佳。",
+      en: "The annual top ten of the French magazine Cahiers du Cinéma since 1951.",
+    },
+    publisher: "Cahiers du Cinéma",
+    editions: 64,
+    yearRange: "1951 – 2026",
+  },
+  {
+    slug: "afi-100",
+    title: { zh: "AFI 百年百大", en: "AFI's 100 Years…100 Movies" },
+    description: {
+      zh: "美国电影学会评选的百年百大美国电影。",
+      en: "The American Film Institute's ranking of the greatest American films.",
+    },
+    publisher: "American Film Institute",
+    editions: 2,
+    yearRange: "1998 – 2007",
+  },
+  {
+    slug: "sight-and-sound-annual",
+    title: {
+      zh: "Sight & Sound 年度佳片",
+      en: "Sight & Sound Best Films of the Year",
+    },
+    description: {
+      zh: "《视与听》每年邀请影评人投票评选的年度最佳影片，榜单逐年加长，近年为五十部。",
+      en: "Sight & Sound polls critics for the best films of each year; the list has grown from a dozen entries to fifty in recent editions.",
+    },
+    publisher: "BFI",
+    editions: 22,
+    yearRange: "2005 – 2026",
+  },
+  {
+    slug: "tspdt-21st-century",
+    title: {
+      zh: "TSPDT 二十一世纪最受赞誉影片",
+      en: "TSPDT 21st Century's Most Acclaimed",
+    },
+    description: {
+      zh: "二十一世纪以来最受赞誉的影片排名。",
+      en: "The most acclaimed films released since the year 2000.",
+    },
+    publisher: "They Shoot Pictures, Don't They?",
+    editions: 19,
+    yearRange: "2008 – 2026",
+  },
+  {
+    slug: "nscf-top3",
+    title: { zh: "美国影评人协会年度前三", en: "NSFC Best Picture Top 3" },
+    description: {
+      zh: "美国国家影评人协会每年票选的年度最佳影片前三名。",
+      en: "The three best films of the year voted by the National Society of Film Critics.",
+    },
+    publisher: "National Society of Film Critics",
+    editions: 60,
+    yearRange: "1966 – 2025",
+  },
+  {
+    slug: "tspdt-1001-2500",
+    title: {
+      zh: "TSPDT 1001–2500",
+      en: "TSPDT Greatest Films 1001–2500",
+    },
+    description: {
+      zh: "TSPDT 千佳之外的延伸榜单，覆盖影史第 1001 至 2500 名。",
+      en: "The extended TSPDT ranking covering places 1001 to 2500.",
+    },
+    publisher: "They Shoot Pictures, Don't They?",
+    editions: 1,
+    yearRange: "2026",
+  },
+];
+
+export function getListMeta(slug: string) {
+  return LISTS.find((list) => list.slug === slug) ?? null;
+}

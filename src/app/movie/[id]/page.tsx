@@ -1,0 +1,415 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { ArrowUpRightIcon } from "lucide-react";
+import AwardsPanel from "@/components/AwardsPanel";
+import FeedbackLink from "@/components/FeedbackLink";
+import HeroTone from "@/components/HeroTone";
+import MovieCard from "@/components/MovieCard";
+import Poster from "@/components/Poster";
+import RankingsPanel from "@/components/RankingsPanel";
+import RatingPanel from "@/components/RatingPanel";
+import ScorePanel from "@/components/ScorePanel";
+import SectionHeading from "@/components/SectionHeading";
+import { getMovieProfile } from "@/lib/awards";
+import { countryName } from "@/lib/countries";
+import { fill, yearOf } from "@/lib/format";
+import { getI18n, getLocale } from "@/lib/i18n";
+import { getMediaByImdbId } from "@/lib/mdblist";
+import type { Locale } from "@/lib/prefs";
+import { scoreMovie } from "@/lib/score";
+import { cn } from "@/lib/utils";
+import {
+  backdropUrl,
+  findByImdbId,
+  getMovie,
+  posterUrl,
+  type TmdbMovieDetail,
+} from "@/lib/tmdb";
+
+const IMDB_ID = /^tt\d{7,9}$/;
+
+interface Props {
+  params: Promise<{ id: string }>;
+}
+
+async function loadMovie(id: string, locale: Locale) {
+  try {
+    if (IMDB_ID.test(id)) {
+      const found = await findByImdbId(id, locale);
+      return found ? await getMovie(found.id, locale) : null;
+    }
+    const tmdbId = Number(id);
+    if (!Number.isInteger(tmdbId)) return null;
+    return await getMovie(tmdbId, locale);
+  } catch {
+    return null;
+  }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const [{ id }, locale] = await Promise.all([params, getLocale()]);
+  const movie = await loadMovie(id, locale);
+  if (!movie) return { title: "GFED" };
+  const year = yearOf(movie.release_date);
+  return { title: year ? `${movie.title} (${year})` : movie.title };
+}
+
+export default async function MoviePage({ params }: Props) {
+  const [{ id }, { locale, t }] = await Promise.all([params, getI18n()]);
+
+  const movie = await loadMovie(id, locale);
+  const imdbId = movie?.imdb_id ?? (IMDB_ID.test(id) ? id : null);
+  const [profile, media] = await Promise.all([
+    imdbId ? getMovieProfile(imdbId).catch(() => null) : null,
+    imdbId ? getMediaByImdbId(imdbId).catch(() => null) : null,
+  ]);
+
+  if (!movie && !profile) notFound();
+
+  const title = movie?.title ?? profile!.title;
+  const originalTitle =
+    movie && movie.original_title !== movie.title ? movie.original_title : null;
+  const year = movie ? yearOf(movie.release_date) : profile?.year;
+  const runtime = movie?.runtime ?? profile?.runtime_min ?? null;
+  const director =
+    movie?.credits.crew.find((member) => member.job === "Director")?.name ??
+    profile?.director ??
+    null;
+  const countries = (
+    movie
+      ? movie.production_countries.map((country) => country.name)
+      : (profile?.countries ?? [])
+  ).map((name) => countryName(name, locale));
+  const genres = movie?.genres.map((genre) => genre.name) ?? [];
+  const awards = profile?.awards ?? [];
+  const rankings = profile?.rankings ?? [];
+  const backdrop = backdropUrl(movie?.backdrop_path ?? null);
+  const backdropProbe = backdropUrl(movie?.backdrop_path ?? null, "w300");
+
+  const certification = movie ? certificationOf(movie) : null;
+  const writers = movie ? writersOf(movie) : [];
+  const cast = movie?.credits.cast.slice(0, 4).map((member) => member.name) ?? [];
+  const languages = movie ? languageNames(movie, locale) : "";
+  const keywords = movie?.keywords.keywords.slice(0, 8) ?? [];
+  const related = movie ? relatedOf(movie) : [];
+  const score = scoreMovie(profile, media);
+
+  const details: [string, string][] = [];
+  if (movie) {
+    if (movie.release_date) {
+      details.push([
+        t.movie.releaseDate,
+        formatDate(movie.release_date, locale),
+      ]);
+    }
+    if (languages) details.push([t.movie.languages, languages]);
+    if (movie.budget > 0) {
+      details.push([t.movie.budget, formatMoney(movie.budget, locale)]);
+    }
+    if (movie.revenue > 0) {
+      details.push([t.movie.revenue, formatMoney(movie.revenue, locale)]);
+    }
+    const companies = movie.production_companies
+      .slice(0, 3)
+      .map((company) => company.name)
+      .join(" / ");
+    if (companies) details.push([t.movie.companies, companies]);
+    if (movie.belongs_to_collection) {
+      details.push([t.movie.collection, movie.belongs_to_collection.name]);
+    }
+  }
+
+  const facts = [
+    certification,
+    runtime != null ? fill(t.movie.minutes, { n: runtime }) : null,
+    countries.join(" / ") || null,
+    genres.join(" / ") || null,
+  ]
+    .filter(Boolean)
+    .join("  ·  ");
+
+  const links = [
+    imdbId ? { label: "IMDb", href: `https://www.imdb.com/title/${imdbId}/` } : null,
+    movie ? { label: "TMDB", href: `https://www.themoviedb.org/movie/${movie.id}` } : null,
+    movie
+      ? { label: "Letterboxd", href: `https://letterboxd.com/tmdb/${movie.id}` }
+      : null,
+    movie?.homepage
+      ? { label: t.movie.officialSite, href: movie.homepage }
+      : null,
+  ].filter((link): link is { label: string; href: string } => link !== null);
+
+  return (
+    <>
+      {backdrop && backdropProbe && (
+        <div
+          data-hero-backdrop
+          className="relative -mt-14 h-[calc(clamp(220px,34vw,420px)_+_3.5rem)] overflow-hidden bg-surface-2"
+        >
+          <Image
+            src={backdrop}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,var(--bg))]" />
+          <HeroTone src={backdropProbe} />
+        </div>
+      )}
+
+      <article
+        className={cn(
+          "shell relative z-10 py-8 sm:py-12",
+          backdrop && "-mt-14 sm:-mt-20",
+        )}
+      >
+        <div className="grid gap-8 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-10 lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-14">
+          <div className="sm:sticky sm:top-8 sm:self-start">
+            <div className="relative aspect-[2/3] w-36 overflow-hidden rounded-md border border-border-subtle bg-surface-2 sm:w-full">
+              <Poster
+                src={posterUrl(movie?.poster_path ?? null)}
+                alt={title}
+                sizes="(max-width: 640px) 144px, (max-width: 1024px) 176px, 236px"
+                priority
+              />
+            </div>
+  
+            {links.length > 0 && (
+              <div className="mt-3 hidden flex-wrap items-center gap-x-3.5 gap-y-1 sm:flex">
+                {links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-0.5 rounded-sm text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+                  >
+                    {link.label}
+                    <ArrowUpRightIcon
+                      aria-hidden
+                      className="size-2.5 opacity-60 transition-opacity group-hover:opacity-100"
+                    />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+  
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <h1 className="text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
+                {title}
+              </h1>
+              {year != null && (
+                <span className="text-[13px] tabular-nums text-text-tertiary">
+                  {year}
+                </span>
+              )}
+            </div>
+            {originalTitle && (
+              <p className="mt-1.5 text-ui text-text-tertiary">{originalTitle}</p>
+            )}
+  
+            {facts && (
+              <p className="mt-3.5 text-[11.5px] tabular-nums text-text-secondary">
+                {facts}
+              </p>
+            )}
+  
+            {(director || writers.length > 0 || cast.length > 0) && (
+              <dl className="mt-3.5 grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[12.5px]">
+                {director && (
+                  <>
+                    <dt className="text-text-tertiary">{t.movie.director}</dt>
+                    <dd className="text-text">{director}</dd>
+                  </>
+                )}
+                {writers.length > 0 && (
+                  <>
+                    <dt className="text-text-tertiary">{t.movie.writers}</dt>
+                    <dd className="text-text">{writers.join(" / ")}</dd>
+                  </>
+                )}
+                {cast.length > 0 && (
+                  <>
+                    <dt className="text-text-tertiary">{t.movie.cast}</dt>
+                    <dd className="text-text">{cast.join(" / ")}</dd>
+                  </>
+                )}
+              </dl>
+            )}
+  
+            {movie?.tagline && (
+              <p className="mt-6 max-w-[54ch] text-[14px] leading-relaxed text-text-tertiary italic">
+                {movie.tagline}
+              </p>
+            )}
+  
+            <p className="mt-6 max-w-[62ch] text-[13.5px] leading-[1.75] text-text-secondary">
+              {movie?.overview || t.movie.noSynopsis}
+            </p>
+  
+            {links.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 sm:hidden">
+                {links.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-0.5 rounded-sm text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+                  >
+                    {link.label}
+                    <ArrowUpRightIcon aria-hidden className="size-2.5 opacity-60" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+  
+        <div className="mt-10 space-y-10">
+          <ScorePanel score={score} t={t} />
+
+          {(details.length > 0 || keywords.length > 0) && (
+            <section>
+              <SectionHeading>{t.movie.details}</SectionHeading>
+  
+              <dl className="mt-4 grid grid-cols-1 gap-x-10 gap-y-4 text-[12.5px] sm:grid-cols-2 lg:grid-cols-3">
+                {details.map(([label, value]) => (
+                  <div key={label} className="min-w-0">
+                    <dt className="text-[11px] text-text-quaternary">{label}</dt>
+                    <dd className="mt-1 text-text">{value}</dd>
+                  </div>
+                ))}
+  
+                {keywords.length > 0 && (
+                  <div className="min-w-0 sm:col-span-2 lg:col-span-3">
+                    <dt className="text-[11px] text-text-quaternary">
+                      {t.movie.keywords}
+                    </dt>
+                    <dd className="mt-1 flex flex-wrap gap-1.5">
+                      {keywords.map((keyword) => (
+                        <span
+                          key={keyword.id}
+                          className="rounded-xs border border-border-subtle bg-surface-2 px-1.5 py-0.5 text-[11px] text-text-tertiary"
+                        >
+                          {keyword.name}
+                        </span>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </section>
+          )}
+  
+          <RatingPanel media={media} locale={locale} t={t} />
+  
+          {awards.length > 0 && (
+            <AwardsPanel awards={awards} locale={locale} t={t} />
+          )}
+  
+          {rankings.length > 0 && (
+            <RankingsPanel rankings={rankings} locale={locale} t={t} />
+          )}
+  
+          {related.length > 0 && (
+            <section>
+              <SectionHeading>{t.movie.related}</SectionHeading>
+  
+              <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                {related.map((item) => (
+                  <MovieCard
+                    key={item.id}
+                    href={`/movie/${item.id}`}
+                    title={item.title}
+                    meta={yearOf(item.release_date) ?? ""}
+                    poster={posterUrl(item.poster_path, "w342")}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <FeedbackLink
+          label={t.common.feedback}
+          locale={locale}
+          page={`/movie/${id}`}
+          subjectType="movie"
+          subjectId={imdbId}
+          subjectTitle={title}
+        />
+      </article>    </>
+  );
+}
+
+function certificationOf(movie: TmdbMovieDetail) {
+  const origin = movie.origin_country[0];
+  // Prefer the widely recognised MPAA rating, then the film's home country.
+  const countries =
+    origin && origin !== "US" ? ["US", origin] : ["US"];
+
+  for (const country of countries) {
+    const entry = movie.release_dates.results.find(
+      (item) => item.iso_3166_1 === country,
+    );
+    const certification = entry?.release_dates.find(
+      (item) => item.certification,
+    )?.certification;
+    if (certification) return certification;
+  }
+
+  return null;
+}
+
+function writersOf(movie: TmdbMovieDetail) {
+  const writers = new Map<number, string>();
+  for (const member of movie.credits.crew) {
+    if (member.job === "Writer" || member.job === "Screenplay") {
+      writers.set(member.id, member.name);
+    }
+  }
+  return [...writers.values()].slice(0, 3);
+}
+
+function languageNames(movie: TmdbMovieDetail, locale: Locale) {
+  const names = new Intl.DisplayNames(
+    [locale === "zh" ? "zh-CN" : "en-US"],
+    { type: "language" },
+  );
+  return movie.spoken_languages
+    .map((language) => names.of(language.iso_639_1) ?? language.english_name)
+    .join(" / ");
+}
+
+function relatedOf(movie: TmdbMovieDetail) {
+  const items =
+    movie.recommendations.results.length > 0
+      ? movie.recommendations.results
+      : movie.similar.results;
+
+  return items.filter((item) => item.id !== movie.id).slice(0, 6);
+}
+
+function formatDate(value: string, locale: Locale) {
+  return new Intl.DateTimeFormat(locale === "zh" ? "zh-CN" : "en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${value}T00:00:00Z`));
+}
+
+function formatMoney(value: number, locale: Locale) {
+  return new Intl.NumberFormat(locale === "zh" ? "zh-CN" : "en-US", {
+    style: "currency",
+    currency: "USD",
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}

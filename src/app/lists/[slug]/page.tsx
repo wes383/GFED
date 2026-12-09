@@ -1,0 +1,126 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import ParamSelect from "@/components/ParamSelect";
+import { PendingDim, PendingNavProvider } from "@/components/PendingNav";
+import FeedbackLink from "@/components/FeedbackLink";
+import MovieCard from "@/components/MovieCard";
+import Pagination from "@/components/Pagination";
+import RankRange from "@/components/RankRange";
+import { getList } from "@/lib/awards";
+import { mapWithConcurrency } from "@/lib/concurrency";
+import { fill } from "@/lib/format";
+import { getI18n, getLocale } from "@/lib/i18n";
+import { getListMeta } from "@/lib/lists";
+import { findByImdbId, posterUrl } from "@/lib/tmdb";
+
+const PAGE_SIZE = 60;
+
+interface Props {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ edition?: string; page?: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const [{ slug }, locale] = await Promise.all([params, getLocale()]);
+  const meta = getListMeta(slug);
+  return { title: meta?.title[locale] ?? "GFED" };
+}
+
+export default async function ListPage({ params, searchParams }: Props) {
+  const [{ slug }, { edition, page }, { locale, t }] = await Promise.all([
+    params,
+    searchParams,
+    getI18n(),
+  ]);
+
+  const meta = getListMeta(slug);
+  if (!meta) notFound();
+
+  const current = Math.max(1, Number(page) || 1);
+  const list = await getList(slug, {
+    edition,
+    limit: PAGE_SIZE,
+    offset: (current - 1) * PAGE_SIZE,
+  });
+  if (!list) notFound();
+
+  const entries = await mapWithConcurrency(list.entries, 8, async (entry) => ({
+    entry,
+    tmdb: await findByImdbId(entry.movie.imdb_id, locale).catch(() => null),
+  }));
+
+  return (
+    <PendingNavProvider>
+      <div className="shell py-10 sm:py-12">
+        <header className="pb-6">
+          <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
+            {meta.title[locale]}
+          </h1>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <p className="text-[11.5px] tabular-nums text-text-tertiary">
+              {fill(t.lists.entries, { n: list.total })}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              {list.total > PAGE_SIZE && (
+                <RankRange
+                  basePath={`/lists/${slug}`}
+                  params={{ edition: list.edition }}
+                  total={list.total}
+                  pageSize={PAGE_SIZE}
+                  page={current}
+                  label={t.lists.rankJump}
+                />
+              )}
+              <ParamSelect
+                basePath={`/lists/${slug}`}
+                param="edition"
+                value={list.edition}
+                options={list.available_editions.map((edition) => ({
+                  value: edition,
+                  label: edition,
+                }))}
+                label={t.lists.edition}
+              />
+            </div>
+          </div>
+        </header>
+
+        <PendingDim>
+          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+            {entries.map(({ entry, tmdb }, index) => (
+              <MovieCard
+                key={`${entry.movie.imdb_id}-${entry.rank}`}
+                href={tmdb ? `/movie/${tmdb.id}` : `/movie/${entry.movie.imdb_id}`}
+                title={tmdb?.title ?? entry.movie.title}
+                meta={[entry.movie.year, entry.movie.director]
+                  .filter(Boolean)
+                  .join(" · ")}
+                poster={posterUrl(tmdb?.poster_path ?? null, "w342")}
+                badge={`#${entry.rank}`}
+                priority={index < 6}
+              />
+            ))}
+          </div>
+        </PendingDim>
+
+        <Pagination
+          basePath={`/lists/${slug}`}
+          params={{ edition: list.edition }}
+          page={current}
+          totalPages={Math.max(1, Math.ceil(list.total / PAGE_SIZE))}
+          t={t}
+        />
+
+        <FeedbackLink
+          label={t.common.feedback}
+          locale={locale}
+          page={`/lists/${slug}`}
+          subjectType="list"
+          subjectId={slug}
+          subjectTitle={meta.title[locale]}
+        />
+      </div>
+    </PendingNavProvider>
+  );
+}

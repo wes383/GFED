@@ -1,0 +1,34 @@
+"use client";
+
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Switch as SwitchPrimitive } from "radix-ui";
+
+function Switch({
+  className,
+  ...props
+}: React.ComponentProps<typeof SwitchPrimitive.Root>) {
+  return (
+    <SwitchPrimitive.Root
+      data-slot="switch"
+      className={cn(
+        "peer inline-flex h-4 w-7 shrink-0 items-center rounded-full transition-colors duration-150 outline-none",
+        "focus-visible:ring-2 focus-visible:ring-brand-ring",
+        "disabled:cursor-not-allowed disabled:opacity-50",
+        "data-[state=checked]:bg-brand data-[state=unchecked]:bg-surface-3",
+        className,
+      )}
+      {...props}
+    >
+      <SwitchPrimitive.Thumb
+        data-slot="switch-thumb"
+        className={cn(
+          "pointer-events-none block size-3 rounded-full bg-white transition-transform duration-150",
+          "data-[state=checked]:translate-x-3.5 data-[state=unchecked]:translate-x-0.5",
+        )}
+      />
+    </SwitchPrimitive.Root>
+  );
+}
+
+export { Switch };
