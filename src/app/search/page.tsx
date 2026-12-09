@@ -10,6 +10,8 @@ interface Props {
   searchParams: Promise<{ q?: string; page?: string }>;
 }
 
+const IMDB_ID = /^tt\d{7,9}$/i;
+
 export default async function SearchPage({ searchParams }: Props) {
   const [{ q, page }, { locale, t }] = await Promise.all([
     searchParams,
@@ -18,6 +20,11 @@ export default async function SearchPage({ searchParams }: Props) {
 
   const query = q?.trim() ?? "";
   if (!query) redirect("/");
+
+  // An exact IMDb ID is a lookup, not a text search.
+  if (IMDB_ID.test(query)) {
+    redirect(`/movie/${query.toLowerCase()}`);
+  }
 
   const current = Math.max(1, Number(page) || 1);
   const data = await searchMovies(query, current, locale).catch(() => null);
