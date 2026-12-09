@@ -141,9 +141,8 @@ export default async function MoviePage({ params }: Props) {
   const year = movie ? yearOf(movie.release_date) : profile?.year;
   const runtime = movie?.runtime ?? profile?.runtime_min ?? null;
   const director =
-    movie?.credits.crew.find((member) => member.job === "Director")?.name ??
-    profile?.director ??
-    null;
+    movie?.credits.crew.find((member) => member.job === "Director") ?? null;
+  const directorName = director?.name ?? profile?.director ?? null;
   const countries = (
     movie
       ? movie.production_countries.map((country) => country.name)
@@ -159,7 +158,8 @@ export default async function MoviePage({ params }: Props) {
 
   const certification = movie ? certificationOf(movie) : null;
   const writers = movie ? writersOf(movie) : [];
-  const cast = movie?.credits.cast.slice(0, 4).map((member) => member.name) ?? [];
+  const cast =
+    movie?.credits.cast.slice(0, 4).map(({ id, name }) => ({ id, name })) ?? [];
   const languages = movie ? languageNames(movie, locale) : "";
   const keywords = movie?.keywords.keywords.slice(0, 8) ?? [];
   const related = movie ? relatedOf(movie) : [];
@@ -281,24 +281,44 @@ export default async function MoviePage({ params }: Props) {
               </p>
             )}
   
-            {(director || writers.length > 0 || cast.length > 0) && (
+            {(directorName || writers.length > 0 || cast.length > 0) && (
               <dl className="mt-3.5 grid grid-cols-[3.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[12.5px]">
-                {director && (
+                {directorName && (
                   <>
                     <dt className="text-text-tertiary">{t.movie.director}</dt>
-                    <dd className="text-text">{director}</dd>
+                    <dd className="text-text">
+                      {director ? (
+                        <PersonLink person={director} />
+                      ) : (
+                        directorName
+                      )}
+                    </dd>
                   </>
                 )}
                 {writers.length > 0 && (
                   <>
                     <dt className="text-text-tertiary">{t.movie.writers}</dt>
-                    <dd className="text-text">{writers.join(" / ")}</dd>
+                    <dd className="text-text">
+                      {writers.map((writer, index) => (
+                        <span key={`${writer.id}-${index}`}>
+                          {index > 0 && " / "}
+                          <PersonLink person={writer} />
+                        </span>
+                      ))}
+                    </dd>
                   </>
                 )}
                 {cast.length > 0 && (
                   <>
                     <dt className="text-text-tertiary">{t.movie.cast}</dt>
-                    <dd className="text-text">{cast.join(" / ")}</dd>
+                    <dd className="text-text">
+                      {cast.map((member, index) => (
+                        <span key={`${member.id}-${index}`}>
+                          {index > 0 && " / "}
+                          <PersonLink person={member} />
+                        </span>
+                      ))}
+                    </dd>
                   </>
                 )}
               </dl>
@@ -436,7 +456,21 @@ function writersOf(movie: TmdbMovieDetail) {
       writers.set(member.id, member.name);
     }
   }
-  return [...writers.values()].slice(0, 3);
+  return [...writers]
+    .slice(0, 3)
+    .map(([id, name]) => ({ id, name }));
+}
+
+function PersonLink({ person }: { person: { id: number; name: string } }) {
+  return (
+    <Link
+      href={`/person/${person.id}`}
+      prefetch={false}
+      className="rounded-sm transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+    >
+      {person.name}
+    </Link>
+  );
 }
 
 function languageNames(movie: TmdbMovieDetail, locale: Locale) {

@@ -96,7 +96,7 @@ export default function RankingsPanel({ rankings, locale, t }: Props) {
                     >
                       <Link
                         href={`/lists/${slug}?edition=${encodeURIComponent(ranking.edition)}`}
-                        className="truncate rounded-sm text-[11px] tabular-nums text-text-quaternary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+                        className="truncate rounded-sm text-[11px] tabular-nums text-text-quaternary transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
                       >
                         {ranking.edition}
                       </Link>

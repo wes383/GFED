@@ -74,6 +74,43 @@ export interface TmdbTvSeason {
   show_id: number;
 }
 
+export interface TmdbPersonCredit {
+  id: number;
+  media_type?: "movie" | "tv";
+  title?: string;
+  original_title?: string;
+  poster_path: string | null;
+  release_date?: string;
+  vote_count?: number;
+  character?: string;
+  job?: string;
+  department?: string;
+}
+
+export interface TmdbPersonDetail {
+  id: number;
+  name: string;
+  biography: string;
+  birthday: string | null;
+  deathday: string | null;
+  place_of_birth: string | null;
+  known_for_department: string;
+  profile_path: string | null;
+  also_known_as: string[];
+  external_ids?: {
+    imdb_id?: string | null;
+    facebook_id?: string | null;
+    instagram_id?: string | null;
+    twitter_id?: string | null;
+    tiktok_id?: string | null;
+    youtube_id?: string | null;
+  };
+  combined_credits: {
+    cast: TmdbPersonCredit[];
+    crew: TmdbPersonCredit[];
+  };
+}
+
 interface TmdbFindResult {
   movie_results: TmdbMovie[];
   tv_results: TmdbTv[];
@@ -143,6 +180,17 @@ export function getMovie(id: number, locale: Locale) {
   );
 }
 
+export function getPerson(id: number, locale: Locale) {
+  return request<TmdbPersonDetail>(
+    `/person/${id}`,
+    {
+      language: LANGUAGE[locale],
+      append_to_response: "combined_credits,external_ids",
+    },
+    86400,
+  );
+}
+
 async function findImdb(imdbId: string, locale: Locale) {
   return request<TmdbFindResult>(
     `/find/${imdbId}`,
@@ -182,5 +230,9 @@ export function posterUrl(path: string | null, size = "w500") {
 }
 
 export function backdropUrl(path: string | null, size = "w1280") {
+  return path ? `https://image.tmdb.org/t/p/${size}${path}` : null;
+}
+
+export function profileUrl(path: string | null, size = "w300") {
   return path ? `https://image.tmdb.org/t/p/${size}${path}` : null;
 }

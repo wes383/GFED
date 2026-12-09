@@ -31,7 +31,9 @@ function limiterFor(pathname: string) {
   if (!limiters) return null;
   if (pathname === "/api/random") return limiters.random;
   if (pathname === "/search") return limiters.search;
-  if (pathname.startsWith("/movie/")) return limiters.movie;
+  if (pathname.startsWith("/movie/") || pathname.startsWith("/person/")) {
+    return limiters.movie;
+  }
   if (pathname === "/lists" || pathname.startsWith("/lists/")) {
     return limiters.catalog;
   }
@@ -87,6 +89,7 @@ export const config = {
     "/api/random",
     "/search",
     "/movie/:path*",
+    "/person/:path*",
     "/lists",
     "/lists/:path*",
     "/awards",
