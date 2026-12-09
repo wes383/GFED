@@ -58,16 +58,56 @@ export default function RankTrend({ items, label }: Props) {
     }
   });
 
+  const anchorFor = (index: number) =>
+    index === 0 ? "start" : index === points.length - 1 ? "end" : "middle";
+
+  const tickLabel = (index: number) => {
+    const edition = points[index].edition;
+    return edition.length > 4 ? edition.slice(0, 4) : edition;
+  };
+
+  // Estimate each label's rendered box and drop candidates that would collide,
+  // so shrinking the chart or gaining editions never overlaps the years. The
+  // first and last labels are always kept.
+  const TICK_FONT_SIZE = 6.5;
+  const TICK_GAP = 4;
+  const tickBox = (index: number) => {
+    const width = tickLabel(index).length * TICK_FONT_SIZE * 0.6;
+    const anchor = anchorFor(index);
+    const left =
+      anchor === "start"
+        ? x(index)
+        : anchor === "end"
+          ? x(index) - width
+          : x(index) - width / 2;
+    return [left, left + width] as const;
+  };
+  const tickOverlaps = (a: readonly number[], b: readonly number[]) =>
+    a[0] < b[1] + TICK_GAP && b[0] < a[1] + TICK_GAP;
+
   const tickStep = Math.max(1, Math.round((points.length - 1) / 3));
-  const ticks = points
+  const candidates = points
     .map((_, index) => index)
     .filter(
       (index) =>
         index === 0 || index === points.length - 1 || index % tickStep === 0,
     );
 
-  const anchorFor = (index: number) =>
-    index === 0 ? "start" : index === points.length - 1 ? "end" : "middle";
+  const firstTick = candidates[0];
+  const lastTick = candidates[candidates.length - 1];
+  const ticks = [firstTick];
+
+  for (const index of candidates.slice(1, -1)) {
+    const box = tickBox(index);
+    if (
+      ticks.some((kept) => tickOverlaps(box, tickBox(kept))) ||
+      tickOverlaps(box, tickBox(lastTick))
+    ) {
+      continue;
+    }
+    ticks.push(index);
+  }
+  if (lastTick !== firstTick) ticks.push(lastTick);
 
   return (
     <>
@@ -97,9 +137,7 @@ export default function RankTrend({ items, label }: Props) {
             fill="currentColor"
             className="text-text-quaternary"
           >
-            {points[index].edition.length > 4
-              ? points[index].edition.slice(0, 4)
-              : points[index].edition}
+            {tickLabel(index)}
           </text>
         ))}
 
