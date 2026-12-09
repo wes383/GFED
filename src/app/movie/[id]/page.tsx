@@ -327,7 +327,7 @@ export default async function MoviePage({ params }: Props) {
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-0.5 rounded-sm text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+                    className="inline-flex items-center gap-0.5 rounded-sm py-1 text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
                   >
                     {link.label}
                     <ArrowUpRightIcon aria-hidden className="size-2.5 opacity-60" />

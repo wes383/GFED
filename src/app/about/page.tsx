@@ -92,14 +92,15 @@ function SourceTable({
   head: [string, string, string, string];
   rows: [string, string, string, string][];
 }) {
-  const columns = "grid grid-cols-[minmax(0,1fr)_4.5rem_3.5rem_5.5rem] gap-x-4";
+  const columns =
+    "grid grid-cols-[minmax(0,1fr)_auto_auto_auto] gap-x-3 sm:grid-cols-[minmax(0,1fr)_4.5rem_3.5rem_5.5rem] sm:gap-x-4";
   return (
     <div className="mt-1">
       <div className={`${columns} text-[11px] text-text-quaternary`}>
         <span>{head[0]}</span>
-        <span className="text-right">{head[1]}</span>
-        <span className="text-right">{head[2]}</span>
-        <span className="text-right">{head[3]}</span>
+        <span className="text-right whitespace-nowrap">{head[1]}</span>
+        <span className="text-right whitespace-nowrap">{head[2]}</span>
+        <span className="text-right whitespace-nowrap">{head[3]}</span>
       </div>
       <dl className="mt-1 grid gap-y-1 text-[12.5px]">
         {rows.map(([label, mean, weight, votes]) => (

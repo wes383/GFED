@@ -33,7 +33,7 @@ export default function FeedbackLink({
         href={url.toString()}
         target="_blank"
         rel="noreferrer"
-        className="group inline-flex items-center gap-0.5 rounded-sm text-text-secondary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+        className="group inline-flex items-center gap-0.5 rounded-sm py-1 text-text-secondary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
       >
         {label}
         <ArrowUpRightIcon

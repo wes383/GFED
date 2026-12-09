@@ -53,7 +53,7 @@ export default function HeaderSearch({ placeholder, label }: Props) {
         aria-hidden={open || undefined}
         tabIndex={open ? -1 : undefined}
         onClick={() => setOpen(true)}
-        className={open ? "invisible" : undefined}
+        className={`size-9 sm:size-7 ${open ? "invisible" : ""}`}
       >
         <SearchIcon className="size-3.5" />
       </Button>
@@ -84,14 +84,14 @@ export default function HeaderSearch({ placeholder, label }: Props) {
             spellCheck={false}
             enterKeyHint="search"
             size="sm"
-            className="pr-8 shadow-xs [&::-webkit-search-cancel-button]:appearance-none"
+            className="h-9 pr-9 shadow-xs sm:h-7 sm:pr-8 [&::-webkit-search-cancel-button]:appearance-none"
           />
           <button
             type="submit"
             aria-label={label}
             title={label}
             onMouseDown={(event) => event.preventDefault()}
-            className="absolute top-1/2 right-1 grid size-5 -translate-y-1/2 place-items-center rounded-sm text-text-quaternary transition-colors duration-150 hover:bg-surface-3 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:outline-none"
+            className="absolute top-1/2 right-1 grid size-7 -translate-y-1/2 place-items-center rounded-sm text-text-quaternary transition-colors duration-150 hover:bg-surface-3 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:outline-none sm:size-5"
           >
             <SearchIcon className="size-3.5" />
           </button>

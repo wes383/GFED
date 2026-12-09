@@ -21,11 +21,24 @@ export default async function HomePage({ searchParams }: Props) {
           <h1 className="max-w-[26ch] text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-text sm:text-[40px]">
             {t.home.heroTitle}
           </h1>
-          <div className="ml-auto flex flex-wrap items-center gap-x-3 gap-y-2">
+
+          {/* Below the subtitle on phones, beside the title from `sm` up. */}
+          <div className="order-2 mt-1 w-full sm:order-3">
+            <p className="max-w-[46ch] text-[14px] leading-relaxed text-text-secondary">
+              {t.home.heroSubtitle}
+            </p>
+          </div>
+
+          <div className="order-3 flex w-full flex-wrap items-center gap-x-3 gap-y-2 sm:order-2 sm:ml-auto sm:w-auto">
             {randomFailed && (
               <p className="text-[11.5px] text-danger">{t.home.randomFailed}</p>
             )}
-            <Button asChild variant="outline" size="sm">
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="h-9 px-3 sm:h-7 sm:px-2.5"
+            >
               <a href="/api/random">
                 <ShuffleIcon />
                 {t.home.random}
@@ -33,10 +46,6 @@ export default async function HomePage({ searchParams }: Props) {
             </Button>
           </div>
         </div>
-
-        <p className="mt-4 max-w-[46ch] text-[14px] leading-relaxed text-text-secondary">
-          {t.home.heroSubtitle}
-        </p>
       </section>
 
       <Suspense fallback={<PopularMoviesSkeleton />}>

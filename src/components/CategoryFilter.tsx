@@ -84,7 +84,7 @@ export default function CategoryFilter({
           <button
             type="button"
             className={cn(
-              "flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-ring",
+              "flex h-9 items-center gap-1.5 rounded-md border px-3 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:h-7 sm:px-2.5",
               active
                 ? "border-brand/40 bg-brand-soft text-brand"
                 : "border-border bg-surface-1 text-text-secondary hover:border-border-strong hover:text-text",
@@ -106,7 +106,7 @@ export default function CategoryFilter({
               event.preventDefault();
               inputRef.current?.focus();
             }}
-            className="z-50 w-72 rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-pop data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
+            className="z-50 w-[min(18rem,calc(100vw-2rem))] rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-pop data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
           >
             <div className="relative">
               <SearchIcon
@@ -118,7 +118,7 @@ export default function CategoryFilter({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={searchPlaceholder}
-                className="h-7 w-full rounded-sm border border-border bg-surface-1 pr-2 pl-7 text-[12px] text-text placeholder:text-text-quaternary focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:outline-none"
+                className="h-9 w-full rounded-sm border border-border bg-surface-1 pr-2 pl-7 text-[12px] text-text placeholder:text-text-quaternary focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:outline-none sm:h-7"
               />
             </div>
 
@@ -132,7 +132,7 @@ export default function CategoryFilter({
                       type="button"
                       onClick={() => toggle(option.value)}
                       aria-pressed={checked}
-                      className="flex w-full items-center gap-2 rounded-sm px-1.5 py-1.5 text-left outline-none hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-brand-ring"
+                      className="flex w-full items-center gap-2 rounded-sm px-1.5 py-2 text-left outline-none hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-brand-ring sm:py-1.5"
                     >
                       <span
                         className={cn(

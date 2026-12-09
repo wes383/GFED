@@ -19,7 +19,10 @@ export default function HeaderNav({ items, label }: Props) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label={label} className="flex items-center gap-2 font-medium">
+    <nav
+      aria-label={label}
+      className="flex items-center gap-1 font-medium sm:gap-2"
+    >
       {items.map((item) => {
         const active =
           pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -31,7 +34,7 @@ export default function HeaderNav({ items, label }: Props) {
             data-tone-region={item.toneRegion}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex h-7 items-center rounded-md px-2 text-[13px] transition-colors duration-150 ease-soft",
+              "flex h-9 items-center rounded-md px-1.5 text-[13px] transition-colors duration-150 ease-soft sm:h-7 sm:px-2",
               "outline-none focus-visible:ring-2 focus-visible:ring-brand-ring",
               active
                 ? "bg-surface-3 text-text"

@@ -42,7 +42,7 @@ export default function Pagination({
     >
       <div className="w-28">
         {page > 1 ? (
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline" size="sm" className="h-9 sm:h-7">
             <Link href={href(page - 1)}>
               <ArrowLeftIcon />
               {t.common.prev}
@@ -50,7 +50,7 @@ export default function Pagination({
             </Link>
           </Button>
         ) : (
-          <Button variant="outline" size="sm" disabled>
+          <Button variant="outline" size="sm" disabled className="h-9 sm:h-7">
             <ArrowLeftIcon />
             {t.common.prev}
           </Button>
@@ -63,7 +63,7 @@ export default function Pagination({
 
       <div className="flex w-28 justify-end">
         {page < totalPages ? (
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline" size="sm" className="h-9 sm:h-7">
             <Link href={href(page + 1)}>
               {t.common.next}
               <RoutePending />
@@ -71,7 +71,7 @@ export default function Pagination({
             </Link>
           </Button>
         ) : (
-          <Button variant="outline" size="sm" disabled>
+          <Button variant="outline" size="sm" disabled className="h-9 sm:h-7">
             {t.common.next}
             <ArrowRightIcon />
           </Button>

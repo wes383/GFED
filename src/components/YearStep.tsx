@@ -24,6 +24,7 @@ export default function YearStep({ href, label, direction }: Props) {
       size="icon-sm"
       aria-label={label}
       disabled={!href}
+      className="size-9 sm:size-7"
       onClick={() => {
         if (href) run(() => router.push(href, { scroll: false }));
       }}

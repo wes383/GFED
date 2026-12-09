@@ -47,7 +47,7 @@ function SelectTrigger({
         "data-[state=open]:border-border-strong",
         "disabled:cursor-not-allowed disabled:opacity-40",
         "aria-invalid:border-danger aria-invalid:ring-2 aria-invalid:ring-danger/20",
-        "data-placeholder:text-text-quaternary data-[size=default]:h-8 data-[size=sm]:h-7",
+        "data-placeholder:text-text-quaternary data-[size=default]:h-9 data-[size=sm]:h-9 sm:data-[size=default]:h-8 sm:data-[size=sm]:h-7",
         "*:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5",
         "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3.5",
         className,
@@ -120,7 +120,7 @@ function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default select-none items-center gap-1.5 rounded-sm py-1 pr-7 pl-2 text-[13px] text-text-secondary outline-hidden",
+        "relative flex w-full cursor-default select-none items-center gap-1.5 rounded-sm py-2 pr-7 pl-2 text-[13px] text-text-secondary outline-hidden sm:py-1",
         "data-highlighted:bg-surface-3 data-highlighted:text-text",
         "data-[state=checked]:text-text",
         "data-disabled:pointer-events-none data-disabled:opacity-40",

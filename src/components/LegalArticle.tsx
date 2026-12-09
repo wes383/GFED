@@ -25,9 +25,9 @@ export default function LegalArticle({ doc }: { doc: LegalDocument }) {
           ))}
         </div>
 
-        <div className="mt-10 grid gap-9">
+        <div className="mt-10 grid grid-cols-1 gap-9">
           {doc.sections.map((section) => (
-            <section key={section.title}>
+            <section key={section.title} className="min-w-0">
               <h2 className="text-[15px] font-medium text-text">
                 {section.title}
               </h2>
@@ -49,7 +49,7 @@ export default function LegalArticle({ doc }: { doc: LegalDocument }) {
               )}
 
               {section.table && (
-                <div className="mt-3 overflow-x-auto">
+                <div className="mt-3 w-full max-w-full overflow-x-auto">
                   <table className="w-full min-w-[32rem] border-collapse text-left text-[12.5px]">
                     <thead>
                       <tr className="border-b border-border text-[11px] text-text-quaternary">

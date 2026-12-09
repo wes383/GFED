@@ -21,6 +21,7 @@ export default function LocaleSwitch({ locale, label }: Props) {
       aria-label={label}
       title={label}
       aria-busy={pending || undefined}
+      className="size-9 sm:size-7"
       onClick={() => {
         const next = locale === "zh" ? "en" : "zh";
         document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=31536000; samesite=lax`;

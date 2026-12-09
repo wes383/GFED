@@ -70,112 +70,122 @@ export default function RankTrend({ items, label }: Props) {
     index === 0 ? "start" : index === points.length - 1 ? "end" : "middle";
 
   return (
-    <svg
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      className="mt-2 w-full text-brand/60"
-      role="img"
-      aria-label={label}
-    >
-      <line
-        x1={0}
-        x2={WIDTH}
-        y1={AXIS_Y}
-        y2={AXIS_Y}
-        stroke="currentColor"
-        strokeWidth={0.6}
-        className="text-border-subtle"
-      />
-
-      {ticks.map((index) => (
-        <text
-          key={`tick-${index}`}
-          x={x(index)}
-          y={LABEL_Y}
-          textAnchor={anchorFor(index)}
-          fontSize={6.5}
-          fill="currentColor"
-          className="text-text-quaternary"
-        >
-          {points[index].edition.length > 4
-            ? points[index].edition.slice(0, 4)
-            : points[index].edition}
-        </text>
-      ))}
-
-      <path
-        d={line}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={1.25}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-
-      {points.map((point, index) => (
-        <circle
-          key={`dot-${point.edition}-${index}`}
-          cx={x(index)}
-          cy={y(point.rank)}
-          r={1.7}
-          className="fill-current text-brand"
+    <>
+      <svg
+        viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+        className="mt-2 w-full text-brand/60"
+        role="img"
+        aria-label={label}
+      >
+        <line
+          x1={0}
+          x2={WIDTH}
+          y1={AXIS_Y}
+          y2={AXIS_Y}
+          stroke="currentColor"
+          strokeWidth={0.6}
+          className="text-border-subtle"
         />
-      ))}
 
-      {points.map((point, index) => {
-        const cx = x(index);
-        const cy = y(point.rank);
-
-        return (
-          <g key={`hit-${point.edition}-${index}`} className="group">
-            <rect
-              x={columnLeft(index)}
-              y={PLOT_TOP - 6}
-              width={columnRight(index) - columnLeft(index)}
-              height={AXIS_Y - PLOT_TOP + 6}
-              fill="transparent"
-            />
-
-            <line
-              x1={cx}
-              x2={cx}
-              y1={PLOT_TOP - 4}
-              y2={AXIS_Y}
-              stroke="currentColor"
-              strokeWidth={0.6}
-              strokeDasharray="2 2"
-              className="text-border-strong opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-            />
-
-
-            <text
-              x={cx}
-              y={READOUT_Y}
-              textAnchor={anchorFor(index)}
-              fontSize={6.5}
-              fill="currentColor"
-              className="pointer-events-none text-text opacity-0 transition-opacity duration-150 group-hover:opacity-100"
-            >
-              {`${point.edition} · #${point.rank}`}
-            </text>
-          </g>
-        );
-      })}
-
-      <g className="pointer-events-none">
-        {labelled.map((index) => (
+        {ticks.map((index) => (
           <text
-            key={`rank-${index}`}
+            key={`tick-${index}`}
             x={x(index)}
-            y={y(points[index].rank) - 3.5}
-            textAnchor="middle"
+            y={LABEL_Y}
+            textAnchor={anchorFor(index)}
             fontSize={6.5}
             fill="currentColor"
             className="text-text-quaternary"
           >
-            {points[index].rank}
+            {points[index].edition.length > 4
+              ? points[index].edition.slice(0, 4)
+              : points[index].edition}
           </text>
         ))}
-      </g>
-    </svg>
+
+        <path
+          d={line}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={1.25}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {points.map((point, index) => (
+          <circle
+            key={`dot-${point.edition}-${index}`}
+            cx={x(index)}
+            cy={y(point.rank)}
+            r={1.7}
+            className="fill-current text-brand"
+          />
+        ))}
+
+        {points.map((point, index) => {
+          const cx = x(index);
+          const cy = y(point.rank);
+
+          return (
+            <g key={`hit-${point.edition}-${index}`} className="group">
+              <rect
+                x={columnLeft(index)}
+                y={PLOT_TOP - 6}
+                width={columnRight(index) - columnLeft(index)}
+                height={AXIS_Y - PLOT_TOP + 6}
+                fill="transparent"
+              />
+
+              <line
+                x1={cx}
+                x2={cx}
+                y1={PLOT_TOP - 4}
+                y2={AXIS_Y}
+                stroke="currentColor"
+                strokeWidth={0.6}
+                strokeDasharray="2 2"
+                className="text-border-strong opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+              />
+
+              <text
+                x={cx}
+                y={READOUT_Y}
+                textAnchor={anchorFor(index)}
+                fontSize={6.5}
+                fill="currentColor"
+                className="pointer-events-none text-text opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+              >
+                {`${point.edition} · #${point.rank}`}
+              </text>
+            </g>
+          );
+        })}
+
+        <g className="pointer-events-none">
+          {labelled.map((index) => (
+            <text
+              key={`rank-${index}`}
+              x={x(index)}
+              y={y(points[index].rank) - 3.5}
+              textAnchor="middle"
+              fontSize={6.5}
+              fill="currentColor"
+              className="text-text-quaternary"
+            >
+              {points[index].rank}
+            </text>
+          ))}
+        </g>
+      </svg>
+
+      {/* Hover read-outs are unavailable on touch, so repeat the series as text. */}
+      <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[10.5px] tabular-nums text-text-quaternary sm:hidden">
+        {points.map((point, index) => (
+          <span key={`${point.edition}-${index}`}>
+            {point.edition} · #{point.rank}
+          </span>
+        ))}
+      </div>
+    </>
   );
 }

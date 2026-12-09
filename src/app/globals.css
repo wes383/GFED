@@ -317,6 +317,13 @@
     }
   }
 
+  /* Reclaim side space on very narrow phones so dense headers still fit. */
+  @media (max-width: 359px) {
+    .shell {
+      padding-inline: 0.75rem;
+    }
+  }
+
   /* Micro label used above sections and data groups. */
   .eyebrow {
     font-size: 0.6875rem;
