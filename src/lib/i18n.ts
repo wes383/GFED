@@ -24,7 +24,6 @@ const zh = {
   },
   search: {
     placeholder: "搜索片名…",
-    clear: "清除搜索",
     resultsFor: "「{q}」的搜索结果",
     total: "共 {n} 部影片",
     noResults: "没有找到相关影片",
@@ -56,6 +55,9 @@ const zh = {
     confidenceMedium: "数据较全",
     confidenceLow: "数据有限",
     noScore: "数据不足，暂无法评分",
+    tvNotice:
+      "GFED 暂不支持电视剧评分与影片资料，以下仅展示其在榜单与奖项中的记录。",
+    tvEmpty: "暂无可展示的榜单或获奖记录。",
     awards: "获奖记录",
     awardsCount: "{n} 项获奖",
     rankings: "榜单排名",
@@ -207,7 +209,6 @@ const en: Dictionary = {
   },
   search: {
     placeholder: "Search titles…",
-    clear: "Clear search",
     resultsFor: 'Results for "{q}"',
     total: "{n} films",
     noResults: "No matching films",
@@ -240,6 +241,9 @@ const en: Dictionary = {
     confidenceMedium: "Partial data",
     confidenceLow: "Limited data",
     noScore: "Not enough data to score",
+    tvNotice:
+      "GFED does not provide ratings or film details for TV series; only list rankings and awards are shown below.",
+    tvEmpty: "No list rankings or awards are available.",
     awards: "Awards",
     awardsCount: "{n} awards",
     rankings: "List rankings",

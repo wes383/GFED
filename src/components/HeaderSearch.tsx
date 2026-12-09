@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchIcon, XIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -10,14 +10,9 @@ import { Input } from "@/components/ui/input";
 interface Props {
   placeholder: string;
   label: string;
-  clearLabel: string;
 }
 
-export default function HeaderSearch({
-  placeholder,
-  label,
-  clearLabel,
-}: Props) {
+export default function HeaderSearch({ placeholder, label }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -73,10 +68,6 @@ export default function HeaderSearch({
           }}
           className="absolute top-1/2 right-0 z-50 w-[min(15rem,calc(100vw-6rem))] -translate-y-1/2"
         >
-          <SearchIcon
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-text-quaternary"
-          />
           <Input
             ref={inputRef}
             type="search"
@@ -93,15 +84,16 @@ export default function HeaderSearch({
             spellCheck={false}
             enterKeyHint="search"
             size="sm"
-            className="pr-8 pl-8 shadow-xs [&::-webkit-search-cancel-button]:appearance-none"
+            className="pr-8 shadow-xs [&::-webkit-search-cancel-button]:appearance-none"
           />
           <button
-            type="button"
-            onClick={close}
-            aria-label={clearLabel}
+            type="submit"
+            aria-label={label}
+            title={label}
+            onMouseDown={(event) => event.preventDefault()}
             className="absolute top-1/2 right-1 grid size-5 -translate-y-1/2 place-items-center rounded-sm text-text-quaternary transition-colors duration-150 hover:bg-surface-3 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:outline-none"
           >
-            <XIcon className="size-3" />
+            <SearchIcon className="size-3.5" />
           </button>
         </form>
       )}

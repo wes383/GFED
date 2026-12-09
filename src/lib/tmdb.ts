@@ -56,6 +56,38 @@ export interface TmdbSearchResult {
   total_results: number;
 }
 
+export interface TmdbTv {
+  id: number;
+  name: string;
+  first_air_date?: string;
+}
+
+export interface TmdbTvEpisode {
+  id: number;
+  name: string;
+  show_id: number;
+}
+
+export interface TmdbTvSeason {
+  id: number;
+  name: string;
+  show_id: number;
+}
+
+interface TmdbFindResult {
+  movie_results: TmdbMovie[];
+  tv_results: TmdbTv[];
+  tv_episode_results: TmdbTvEpisode[];
+  tv_season_results: TmdbTvSeason[];
+}
+
+export type TmdbTitleKind = "movie" | "tv" | "episode" | "season";
+
+export interface TmdbTitleMatch {
+  kind: TmdbTitleKind;
+  title: string;
+}
+
 async function request<T>(
   path: string,
   params: Record<string, string | number | undefined>,
@@ -111,13 +143,38 @@ export function getMovie(id: number, locale: Locale) {
   );
 }
 
-export async function findByImdbId(imdbId: string, locale: Locale) {
-  const data = await request<{ movie_results: TmdbMovie[] }>(
+async function findImdb(imdbId: string, locale: Locale) {
+  return request<TmdbFindResult>(
     `/find/${imdbId}`,
     { external_source: "imdb_id", language: LANGUAGE[locale] },
     86400,
   );
+}
+
+export async function findByImdbId(imdbId: string, locale: Locale) {
+  const data = await findImdb(imdbId, locale);
   return data.movie_results[0] ?? null;
+}
+
+export async function findTitleKind(
+  imdbId: string,
+  locale: Locale,
+): Promise<TmdbTitleMatch | null> {
+  const data = await findImdb(imdbId, locale);
+
+  if (data.movie_results.length > 0) {
+    return { kind: "movie", title: data.movie_results[0].title };
+  }
+  if (data.tv_results.length > 0) {
+    return { kind: "tv", title: data.tv_results[0].name };
+  }
+  if (data.tv_episode_results.length > 0) {
+    return { kind: "episode", title: data.tv_episode_results[0].name };
+  }
+  if (data.tv_season_results.length > 0) {
+    return { kind: "season", title: data.tv_season_results[0].name };
+  }
+  return null;
 }
 
 export function posterUrl(path: string | null, size = "w500") {

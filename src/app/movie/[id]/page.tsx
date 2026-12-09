@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRightIcon } from "lucide-react";
 import AwardsPanel from "@/components/AwardsPanel";
@@ -11,6 +12,7 @@ import RankingsPanel from "@/components/RankingsPanel";
 import RatingPanel from "@/components/RatingPanel";
 import ScorePanel from "@/components/ScorePanel";
 import SectionHeading from "@/components/SectionHeading";
+import { Button } from "@/components/ui/button";
 import { getMovieProfile } from "@/lib/awards";
 import { countryName } from "@/lib/countries";
 import { fill, yearOf } from "@/lib/format";
@@ -22,6 +24,7 @@ import { cn } from "@/lib/utils";
 import {
   backdropUrl,
   findByImdbId,
+  findTitleKind,
   getMovie,
   posterUrl,
   type TmdbMovieDetail,
@@ -50,7 +53,18 @@ async function loadMovie(id: string, locale: Locale) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const [{ id }, locale] = await Promise.all([params, getLocale()]);
   const movie = await loadMovie(id, locale);
-  if (!movie) return { title: "GFED" };
+  if (!movie) {
+    if (IMDB_ID.test(id)) {
+      const match = await findTitleKind(id, locale).catch(() => null);
+      if (match && match.kind !== "movie") {
+        return {
+          title: match.title,
+          robots: { index: false, follow: false },
+        };
+      }
+    }
+    return { title: "GFED" };
+  }
   const year = yearOf(movie.release_date);
   return { title: year ? `${movie.title} (${year})` : movie.title };
 }
@@ -60,10 +74,64 @@ export default async function MoviePage({ params }: Props) {
 
   const movie = await loadMovie(id, locale);
   const imdbId = movie?.imdb_id ?? (IMDB_ID.test(id) ? id : null);
+  const tvMatch =
+    !movie && imdbId
+      ? await findTitleKind(imdbId, locale).catch(() => null)
+      : null;
+  const isTv = Boolean(tvMatch && tvMatch.kind !== "movie");
+
   const [profile, media] = await Promise.all([
     imdbId ? getMovieProfile(imdbId).catch(() => null) : null,
-    imdbId ? getMediaByImdbId(imdbId).catch(() => null) : null,
+    isTv || !imdbId ? null : getMediaByImdbId(imdbId).catch(() => null),
   ]);
+
+  if (tvMatch && tvMatch.kind !== "movie") {
+    const tvTitle = profile?.title ?? tvMatch.title;
+    const tvYear = profile?.year ?? null;
+    const tvRankings = profile?.rankings ?? [];
+    const tvAwards = profile?.awards ?? [];
+
+    return (
+      <div className="shell py-10 sm:py-14">
+        <header className="max-w-2xl">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
+              {tvTitle}
+            </h1>
+            {tvYear != null && (
+              <span className="text-[13px] tabular-nums text-text-tertiary">
+                {tvYear}
+              </span>
+            )}
+          </div>
+          <p className="mt-4 text-[13.5px] leading-[1.75] text-text-secondary">
+            {t.movie.tvNotice}
+          </p>
+        </header>
+
+        <div className="mt-10 max-w-3xl space-y-10">
+          {tvRankings.length > 0 && (
+            <RankingsPanel rankings={tvRankings} locale={locale} t={t} />
+          )}
+          {tvAwards.length > 0 && (
+            <AwardsPanel awards={tvAwards} locale={locale} t={t} />
+          )}
+          {tvRankings.length === 0 && tvAwards.length === 0 && (
+            <p className="text-[13px] text-text-tertiary">{t.movie.tvEmpty}</p>
+          )}
+        </div>
+
+        <div className="mt-10 flex flex-wrap gap-2">
+          <Button asChild size="sm" variant="outline">
+            <Link href="/">{t.common.backHome}</Link>
+          </Button>
+          <Button asChild size="sm" variant="ghost">
+            <Link href="/lists">{t.nav.lists}</Link>
+          </Button>
+        </div>
+      </div>
+    );
+  }
 
   if (!movie && !profile) notFound();
 

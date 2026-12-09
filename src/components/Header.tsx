@@ -41,7 +41,6 @@ export default async function Header() {
           <HeaderSearch
             placeholder={t.search.placeholder}
             label={t.nav.search}
-            clearLabel={t.search.clear}
           />
           <ThemeSwitch label={t.prefs.theme} />
           <LocaleSwitch locale={locale} label={t.prefs.language} />
