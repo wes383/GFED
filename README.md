@@ -22,6 +22,7 @@ Requires Node.js >= 20.9.
    - `AWARDS_API_KEY` — key for the privately operated GFED awards API
    - `MDBLIST_API_KEY`
    - `NEXT_PUBLIC_SITE_URL` — public origin, e.g. `https://example.com`
+   - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` — enable per-IP rate limiting and the MDBList cache/budget
 
 3. Start the development server:
 
