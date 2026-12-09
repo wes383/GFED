@@ -1,7 +1,7 @@
 import { redis } from "./redis";
 
 const BASE = "https://api.mdblist.com";
-const CACHE_TTL_SECONDS = 7 * 24 * 60 * 60;
+const CACHE_TTL_SECONDS = 24 * 60 * 60;
 const DAILY_CALL_BUDGET = 900;
 const CACHE_PREFIX = "gfed:mdb:rating:";
 const BUDGET_PREFIX = "gfed:mdb:calls:";
