@@ -347,6 +347,30 @@
   }
 }
 
+/* Fade the hero image by alpha rather than blending it into a solid colour.
+   A colour gradient between `transparent` and `--bg` can leave a grey band on
+   light backgrounds; an alpha mask reveals the real page background. */
+.hero-backdrop-image {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 52%,
+    rgba(0, 0, 0, 0.8) 68%,
+    rgba(0, 0, 0, 0.35) 86%,
+    transparent 100%
+  );
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 52%,
+    rgba(0, 0, 0, 0.8) 68%,
+    rgba(0, 0, 0, 0.35) 86%,
+    transparent 100%
+  );
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+
 /* Detail-page backdrops run underneath the header, so the header drops its
    opaque surface. HeroTone samples the image behind each header control and
    flips that control's ink to whichever tone wins on WCAG contrast, so no

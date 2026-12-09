@@ -213,7 +213,7 @@ export default async function MoviePage({ params }: Props) {
       {backdrop && backdropProbe && (
         <div
           data-hero-backdrop
-          className="relative -mt-14 h-[calc(clamp(220px,34vw,420px)_+_3.5rem)] overflow-hidden bg-surface-2"
+          className="relative -mt-14 h-[calc(clamp(220px,34vw,420px)_+_3.5rem)] overflow-hidden bg-bg"
         >
           <Image
             src={backdrop}
@@ -221,9 +221,8 @@ export default async function MoviePage({ params }: Props) {
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="hero-backdrop-image object-cover"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,var(--bg))]" />
           <HeroTone src={backdropProbe} />
         </div>
       )}
