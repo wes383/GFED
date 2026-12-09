@@ -14,7 +14,7 @@ export default function Loading() {
     <>
       <div
         data-hero-backdrop
-        className="relative -mt-14 h-[calc(clamp(220px,34vw,420px)_+_3.5rem)] overflow-hidden bg-surface-2"
+        className="relative -mt-14 h-[calc(clamp(220px,34vw,520px)_+_3.5rem)] overflow-hidden bg-surface-2 lg:h-[calc(60vh_+_3.5rem)]"
       >
         <div className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_55%,var(--bg))]" />
       </div>

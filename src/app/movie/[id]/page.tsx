@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRightIcon } from "lucide-react";
 import AwardsPanel from "@/components/AwardsPanel";
 import FeedbackLink from "@/components/FeedbackLink";
+import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroTone from "@/components/HeroTone";
 import MovieCard from "@/components/MovieCard";
 import Poster from "@/components/Poster";
@@ -152,8 +152,10 @@ export default async function MoviePage({ params }: Props) {
   const genres = movie?.genres.map((genre) => genre.name) ?? [];
   const awards = profile?.awards ?? [];
   const rankings = profile?.rankings ?? [];
-  const backdrop = backdropUrl(movie?.backdrop_path ?? null);
-  const backdropProbe = backdropUrl(movie?.backdrop_path ?? null, "w300");
+  const backdropPath = movie?.backdrop_path ?? null;
+  const backdrop = backdropUrl(backdropPath, "original");
+  const backdropLow = backdropUrl(backdropPath, "w780");
+  const backdropProbe = backdropUrl(backdropPath, "w300");
 
   const certification = movie ? certificationOf(movie) : null;
   const writers = movie ? writersOf(movie) : [];
@@ -210,19 +212,12 @@ export default async function MoviePage({ params }: Props) {
 
   return (
     <>
-      {backdrop && backdropProbe && (
+      {backdrop && backdropLow && backdropProbe && (
         <div
           data-hero-backdrop
-          className="relative -mt-14 h-[calc(clamp(220px,34vw,420px)_+_3.5rem)] overflow-hidden bg-bg"
+          className="relative -mt-14 h-[calc(clamp(220px,34vw,520px)_+_3.5rem)] overflow-hidden bg-bg lg:h-[calc(60vh_+_3.5rem)]"
         >
-          <Image
-            src={backdrop}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="hero-backdrop-image object-cover"
-          />
+          <HeroBackdrop low={backdropLow} high={backdrop} />
           <HeroTone src={backdropProbe} />
         </div>
       )}
