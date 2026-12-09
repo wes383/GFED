@@ -19,7 +19,7 @@ export default function HeaderNav({ items, label }: Props) {
   const pathname = usePathname();
 
   return (
-    <nav aria-label={label} className="flex items-center gap-0.5">
+    <nav aria-label={label} className="flex items-center gap-2 font-medium">
       {items.map((item) => {
         const active =
           pathname === item.href || pathname.startsWith(`${item.href}/`);

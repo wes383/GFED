@@ -388,6 +388,43 @@ body:has([data-hero-backdrop]) header button:is(:hover, :active) {
   background-color: var(--hero-header-hover-bg);
 }
 
+/* One weak control makes all three controls on that side use the active
+   theme's ink and a shared translucent background; the opacity is computed
+   from the side's darkest/brightest backdrop pixel. */
+body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="weak"] {
+  --hero-header-fg: #141517;
+  --hero-header-muted: rgba(20, 21, 23, 0.78);
+  --hero-header-hover-bg: rgba(20, 21, 23, 0.08);
+  --hero-header-bg: var(
+    --hero-header-bg-light,
+    rgba(255, 255, 255, 0.72)
+  );
+}
+
+html.dark body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="weak"] {
+  --hero-header-fg: #ffffff;
+  --hero-header-muted: rgba(255, 255, 255, 0.9);
+  --hero-header-hover-bg: rgba(255, 255, 255, 0.16);
+  --hero-header-bg: var(
+    --hero-header-bg-dark,
+    rgba(0, 0, 0, 0.56)
+  );
+}
+
+body:has([data-hero-backdrop]) header :is(a, button)[data-tone-region][data-hero-contrast="weak"],
+body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="weak"] > :is(a, button) {
+  background-color: var(--hero-header-bg);
+  border-radius: var(--radius-sm);
+}
+
+body:has([data-hero-backdrop]) header :is(a, button)[data-tone-region][data-hero-contrast="weak"]:hover,
+body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="weak"] > :is(a, button):hover {
+  background-image: linear-gradient(
+    rgba(0, 0, 0, 0.08),
+    rgba(0, 0, 0, 0.08)
+  );
+}
+
 /* The expanded search field brings its own surface, so its controls keep the
    normal ink instead of the tone-matched header colours. */
 body:has([data-hero-backdrop]) header [role="search"] button {

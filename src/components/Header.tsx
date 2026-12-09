@@ -16,7 +16,7 @@ export default async function Header() {
             href="/"
             aria-label="GFED"
             data-tone-region="logo"
-            className="-ml-1 rounded-sm px-1 py-1 font-logo text-[13px] font-semibold text-text outline-none focus-visible:ring-2 focus-visible:ring-brand-ring"
+            className="-ml-2 rounded-sm px-2 py-1 font-logo text-[13px] font-semibold text-text outline-none focus-visible:ring-2 focus-visible:ring-brand-ring"
           >
             GFED
           </Link>
@@ -43,7 +43,7 @@ export default async function Header() {
           />
         </div>
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-1 [&_svg]:stroke-[2.25]">
           <HeaderSearch
             placeholder={t.search.placeholder}
             label={t.nav.search}
