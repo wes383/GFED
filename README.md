@@ -19,7 +19,7 @@ Requires Node.js >= 20.9.
 
 2. Create `.env.local` from `.env.example` and fill in:
    - `TMDB_ACCESS_TOKEN` or `TMDB_API_KEY`
-   - `AWARDS_API_KEY`
+   - `AWARDS_API_KEY` — key for the privately operated GFED awards API
    - `MDBLIST_API_KEY`
    - `NEXT_PUBLIC_SITE_URL` — public origin, e.g. `https://example.com`
 
