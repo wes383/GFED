@@ -274,10 +274,20 @@ export default async function MoviePage({ params }: Props) {
         <div className="mt-10 space-y-10">
           <ScorePanel score={score} t={t} />
 
+          <RatingPanel media={media} locale={locale} t={t} />
+  
+          {awards.length > 0 && (
+            <AwardsPanel awards={awards} locale={locale} t={t} />
+          )}
+  
+          {rankings.length > 0 && (
+            <RankingsPanel rankings={rankings} locale={locale} t={t} />
+          )}
+  
           {(details.length > 0 || keywords.length > 0) && (
             <section>
               <SectionHeading>{t.movie.details}</SectionHeading>
-  
+
               <dl className="mt-4 grid grid-cols-1 gap-x-10 gap-y-4 text-[12.5px] sm:grid-cols-2 lg:grid-cols-3">
                 {details.map(([label, value]) => (
                   <div key={label} className="min-w-0">
@@ -285,7 +295,7 @@ export default async function MoviePage({ params }: Props) {
                     <dd className="mt-1 text-text">{value}</dd>
                   </div>
                 ))}
-  
+
                 {keywords.length > 0 && (
                   <div className="min-w-0 sm:col-span-2 lg:col-span-3">
                     <dt className="text-[11px] text-text-quaternary">
@@ -306,17 +316,7 @@ export default async function MoviePage({ params }: Props) {
               </dl>
             </section>
           )}
-  
-          <RatingPanel media={media} locale={locale} t={t} />
-  
-          {awards.length > 0 && (
-            <AwardsPanel awards={awards} locale={locale} t={t} />
-          )}
-  
-          {rankings.length > 0 && (
-            <RankingsPanel rankings={rankings} locale={locale} t={t} />
-          )}
-  
+
           {related.length > 0 && (
             <section>
               <SectionHeading>{t.movie.related}</SectionHeading>
