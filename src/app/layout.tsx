@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_SC, Outfit } from "next/font/google";
 import { cookies } from "next/headers";
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import HomeFooter from "@/components/HomeFooter";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { THEME_COOKIE } from "@/lib/prefs";
 import "./globals.css";
@@ -58,6 +60,9 @@ export default async function RootLayout({
         <main id="content" className="flex-1">
           {children}
         </main>
+        <HomeFooter>
+          <Footer />
+        </HomeFooter>
       </body>
     </html>
   );

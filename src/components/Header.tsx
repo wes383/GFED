@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { getI18n } from "@/lib/i18n";
 import HeaderNav from "./HeaderNav";
 import HeaderSearch from "./HeaderSearch";
@@ -46,9 +45,6 @@ export default async function Header() {
           />
           <ThemeSwitch label={t.prefs.theme} />
           <LocaleSwitch locale={locale} label={t.prefs.language} />
-          <Button asChild variant="ghost" size="sm">
-            <Link href="/about">{t.nav.about}</Link>
-          </Button>
         </div>
       </div>
     </header>

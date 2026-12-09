@@ -114,6 +114,12 @@ const zh = {
     theme: "切换明暗主题",
     language: "切换语言",
   },
+  footer: {
+    nav: "页脚导航",
+    privacy: "隐私政策",
+    terms: "用户协议",
+    rights: "保留所有权利",
+  },
   about: {
     scoreTitle: "评分算法",
     scoreLead:
@@ -292,6 +298,12 @@ const en: Dictionary = {
     theme: "Toggle colour theme",
     language: "Switch language",
   },
+  footer: {
+    nav: "Footer",
+    privacy: "Privacy Policy",
+    terms: "Terms of Use",
+    rights: "All rights reserved",
+  },
   about: {
     scoreTitle: "How the score works",
     scoreLead:
@@ -361,7 +373,7 @@ export function getDictionary(locale: Locale): Dictionary {
 
 export async function getLocale(): Promise<Locale> {
   const store = await cookies();
-  return store.get(LOCALE_COOKIE)?.value === "en" ? "en" : "zh";
+  return store.get(LOCALE_COOKIE)?.value === "zh" ? "zh" : "en";
 }
 
 export async function getI18n() {
