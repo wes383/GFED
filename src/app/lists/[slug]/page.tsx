@@ -6,6 +6,7 @@ import FeedbackLink from "@/components/FeedbackLink";
 import MovieCard from "@/components/MovieCard";
 import Pagination from "@/components/Pagination";
 import RankRange from "@/components/RankRange";
+import YearStep from "@/components/YearStep";
 import { getList } from "@/lib/awards";
 import { mapWithConcurrency } from "@/lib/concurrency";
 import { fill } from "@/lib/format";
@@ -49,6 +50,33 @@ export default async function ListPage({ params, searchParams }: Props) {
     tmdb: await findByImdbId(entry.movie.imdb_id, locale).catch(() => null),
   }));
 
+  // Decade entries such as `2010s` sit between the years in the dropdown, so
+  // they step into the first two years of the decade instead of by one year.
+  const years = meta.annual
+    ? list.available_editions
+        .filter((edition) => /^\d{4}$/.test(edition))
+        .sort((a, b) => Number(a) - Number(b))
+    : [];
+  const yearHref = (year: string | undefined) =>
+    year ? `/lists/${slug}?edition=${encodeURIComponent(year)}` : null;
+  const decade = /^(\d{4})s$/.exec(list.edition);
+  const yearIndex = years.indexOf(list.edition);
+
+  let prevYear: string | undefined;
+  let nextYear: string | undefined;
+  if (decade) {
+    const first = decade[1];
+    const second = String(Number(first) + 1);
+    prevYear = years.includes(first) ? first : undefined;
+    nextYear = years.includes(second) ? second : undefined;
+  } else {
+    prevYear = yearIndex > 0 ? years[yearIndex - 1] : undefined;
+    nextYear =
+      yearIndex >= 0 && yearIndex < years.length - 1
+        ? years[yearIndex + 1]
+        : undefined;
+  }
+
   return (
     <PendingNavProvider>
       <div className="shell py-10 sm:py-12">
@@ -72,16 +100,32 @@ export default async function ListPage({ params, searchParams }: Props) {
                   label={t.lists.rankJump}
                 />
               )}
-              <ParamSelect
-                basePath={`/lists/${slug}`}
-                param="edition"
-                value={list.edition}
-                options={list.available_editions.map((edition) => ({
-                  value: edition,
-                  label: edition,
-                }))}
-                label={t.lists.edition}
-              />
+              <div className="flex items-center gap-2">
+                {meta.annual && (
+                  <YearStep
+                    href={yearHref(prevYear)}
+                    label={t.lists.prevYear}
+                    direction="prev"
+                  />
+                )}
+                <ParamSelect
+                  basePath={`/lists/${slug}`}
+                  param="edition"
+                  value={list.edition}
+                  options={list.available_editions.map((edition) => ({
+                    value: edition,
+                    label: edition,
+                  }))}
+                  label={meta.annual ? t.lists.year : t.lists.edition}
+                />
+                {meta.annual && (
+                  <YearStep
+                    href={yearHref(nextYear)}
+                    label={t.lists.nextYear}
+                    direction="next"
+                  />
+                )}
+              </div>
             </div>
           </div>
         </header>

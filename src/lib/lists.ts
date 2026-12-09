@@ -7,6 +7,8 @@ export interface ListMeta {
   publisher: string;
   editions: number;
   yearRange: string;
+  /** Editions are single years, so the detail page switches years instead of editions. */
+  annual?: boolean;
 }
 
 // Curated by editorial importance, not by publisher grouping.
@@ -57,6 +59,7 @@ export const LISTS: ListMeta[] = [
     publisher: "Cahiers du Cinéma",
     editions: 64,
     yearRange: "1951 – 2026",
+    annual: true,
   },
   {
     slug: "afi-100",
@@ -82,6 +85,7 @@ export const LISTS: ListMeta[] = [
     publisher: "BFI",
     editions: 22,
     yearRange: "2005 – 2026",
+    annual: true,
   },
   {
     slug: "tspdt-21st-century",
@@ -107,6 +111,7 @@ export const LISTS: ListMeta[] = [
     publisher: "National Society of Film Critics",
     editions: 60,
     yearRange: "1966 – 2025",
+    annual: true,
   },
   {
     slug: "tspdt-1001-2500",

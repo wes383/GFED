@@ -91,6 +91,9 @@ const zh = {
     editionsOne: "1 个版本",
     entries: "{n} 部影片",
     edition: "版本",
+    year: "年份",
+    prevYear: "上一年",
+    nextYear: "下一年",
     rankJump: "位次",
   },
   awards: {
@@ -266,6 +269,9 @@ const en: Dictionary = {
     editionsOne: "1 edition",
     entries: "{n} films",
     edition: "Edition",
+    year: "Year",
+    prevYear: "Previous year",
+    nextYear: "Next year",
     rankJump: "Rank",
   },
   awards: {
