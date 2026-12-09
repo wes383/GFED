@@ -44,7 +44,7 @@ export default function HeaderSearch({ placeholder, label }: Props) {
   };
 
   return (
-    <div className="relative">
+    <div data-tone-region="search" className="relative">
       <Button
         variant="ghost"
         size="icon-sm"

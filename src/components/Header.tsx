@@ -11,10 +11,11 @@ export default async function Header() {
   return (
     <header className="relative z-40 bg-bg">
       <div className="shell flex h-14 items-center gap-2">
-        <div data-tone-region="left" className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
           <Link
             href="/"
             aria-label="GFED"
+            data-tone-region="logo"
             className="-ml-1 rounded-sm px-1 py-1 font-logo text-[13px] font-semibold text-text outline-none focus-visible:ring-2 focus-visible:ring-brand-ring"
           >
             GFED
@@ -28,22 +29,31 @@ export default async function Header() {
           <HeaderNav
             label={t.nav.primary}
             items={[
-              { href: "/awards", label: t.nav.awards },
-              { href: "/lists", label: t.nav.lists },
+              {
+                href: "/awards",
+                label: t.nav.awards,
+                toneRegion: "awards",
+              },
+              {
+                href: "/lists",
+                label: t.nav.lists,
+                toneRegion: "lists",
+              },
             ]}
           />
         </div>
 
-        <div
-          data-tone-region="right"
-          className="ml-auto flex items-center gap-1"
-        >
+        <div className="ml-auto flex items-center gap-1">
           <HeaderSearch
             placeholder={t.search.placeholder}
             label={t.nav.search}
           />
-          <ThemeSwitch label={t.prefs.theme} />
-          <LocaleSwitch locale={locale} label={t.prefs.language} />
+          <div data-tone-region="theme" className="flex">
+            <ThemeSwitch label={t.prefs.theme} />
+          </div>
+          <div data-tone-region="locale" className="flex">
+            <LocaleSwitch locale={locale} label={t.prefs.language} />
+          </div>
         </div>
       </div>
     </header>

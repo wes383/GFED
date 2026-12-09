@@ -348,8 +348,8 @@
 }
 
 /* Detail-page backdrops run underneath the header, so the header drops its
-   opaque surface. HeroTone samples the image behind each side of the header
-   and flips that side's ink to whichever tone wins on WCAG contrast, so no
+   opaque surface. HeroTone samples the image behind each header control and
+   flips that control's ink to whichever tone wins on WCAG contrast, so no
    scrim or halo is needed. */
 body:has([data-hero-backdrop]) header {
   background-color: transparent;
@@ -358,15 +358,13 @@ body:has([data-hero-backdrop]) header {
   --hero-header-hover-bg: var(--surface-3);
 }
 
-html[data-hero-tone-left="dark"] body:has([data-hero-backdrop]) header [data-tone-region="left"],
-html[data-hero-tone-right="dark"] body:has([data-hero-backdrop]) header [data-tone-region="right"] {
+body:has([data-hero-backdrop]) header [data-tone-region][data-hero-tone="dark"] {
   --hero-header-fg: #ffffff;
   --hero-header-muted: rgba(255, 255, 255, 0.78);
   --hero-header-hover-bg: rgba(255, 255, 255, 0.14);
 }
 
-html[data-hero-tone-left="light"] body:has([data-hero-backdrop]) header [data-tone-region="left"],
-html[data-hero-tone-right="light"] body:has([data-hero-backdrop]) header [data-tone-region="right"] {
+body:has([data-hero-backdrop]) header [data-tone-region][data-hero-tone="light"] {
   --hero-header-fg: #141517;
   --hero-header-muted: rgba(20, 21, 23, 0.72);
   --hero-header-hover-bg: rgba(20, 21, 23, 0.08);

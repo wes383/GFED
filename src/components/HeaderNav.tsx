@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 interface Item {
   href: string;
   label: string;
+  toneRegion?: string;
 }
 
 interface Props {
@@ -27,6 +28,7 @@ export default function HeaderNav({ items, label }: Props) {
           <Link
             key={item.href}
             href={item.href}
+            data-tone-region={item.toneRegion}
             aria-current={active ? "page" : undefined}
             className={cn(
               "flex h-7 items-center rounded-md px-2 text-[13px] transition-colors duration-150 ease-soft",

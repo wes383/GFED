@@ -6,19 +6,96 @@ const SAMPLE_WIDTH = 24;
 const SAMPLE_HEIGHT = 12;
 /** Relative luminance of the ink colour used by the light-tone header. */
 const INK_LUMINANCE = 0.0575;
-const REGIONS = ["left", "right"] as const;
+/** Ignore the most extreme 2% of pixels when judging the text area. */
+const CONTRAST_PERCENTILE = 0.02;
 
-const toneKey = (region: (typeof REGIONS)[number]) =>
-  `heroTone${region[0].toUpperCase()}${region.slice(1)}`;
+/** Viewport rects covered by actual text nodes and icons, not empty padding. */
+function inkRects(element: HTMLElement) {
+  const rects: DOMRect[] = [];
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+  let node = walker.nextNode();
+
+  while (node) {
+    if (node.textContent?.trim()) {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      for (const rect of Array.from(range.getClientRects())) {
+        if (rect.width > 0 && rect.height > 0) rects.push(rect);
+      }
+    }
+    node = walker.nextNode();
+  }
+
+  for (const icon of element.querySelectorAll("svg")) {
+    const rect = icon.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) rects.push(rect);
+  }
+
+  return rects;
+}
+
+function sampleRect(
+  context: CanvasRenderingContext2D,
+  image: HTMLImageElement,
+  rect: DOMRect,
+  heroRect: DOMRect,
+  scale: number,
+  cropX: number,
+  cropY: number,
+  whiteContrasts: number[],
+  inkContrasts: number[],
+) {
+  const left = Math.max(0, rect.left - heroRect.left);
+  const top = Math.max(0, rect.top - heroRect.top);
+  const right = Math.min(heroRect.width, rect.right - heroRect.left);
+  const bottom = Math.min(heroRect.height, rect.bottom - heroRect.top);
+  if (right <= left || bottom <= top) return;
+
+  const sourceX = (cropX + left) / scale;
+  const sourceY = (cropY + top) / scale;
+  const sourceWidth = (right - left) / scale;
+  const sourceHeight = (bottom - top) / scale;
+
+  context.clearRect(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
+  context.drawImage(
+    image,
+    sourceX,
+    sourceY,
+    Math.max(1, sourceWidth),
+    Math.max(1, sourceHeight),
+    0,
+    0,
+    SAMPLE_WIDTH,
+    SAMPLE_HEIGHT,
+  );
+
+  const { data } = context.getImageData(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
+
+  for (let i = 0; i < data.length; i += 4) {
+    const value = luminance(data[i], data[i + 1], data[i + 2]);
+    whiteContrasts.push(1.05 / (value + 0.05));
+    inkContrasts.push((value + 0.05) / (INK_LUMINANCE + 0.05));
+  }
+}
+
+/** Nearest-rank percentile; the input array is sorted in place. */
+function percentile(values: number[], rank: number) {
+  values.sort((a, b) => a - b);
+  const index = Math.min(
+    values.length - 1,
+    Math.max(0, Math.floor((values.length - 1) * rank)),
+  );
+  return values[index];
+}
 
 /**
- * Samples the backdrop behind each side of the header and flips that side's
- * ink to whichever of white/near-black has the higher WCAG contrast. The two
- * sides often sit on very different parts of the still.
+ * Samples the backdrop behind each header control and gives that control its
+ * own white or near-black ink. Each candidate is judged by its low-percentile
+ * contrast over the pixels under the control's text and icons, so compression
+ * noise and tiny highlights cannot flip the whole control.
  */
 export default function HeroTone({ src }: { src: string }) {
   useEffect(() => {
-    const root = document.documentElement;
     const image = new Image();
     image.crossOrigin = "anonymous";
 
@@ -49,70 +126,50 @@ export default function HeroTone({ src }: { src: string }) {
       const context = canvas.getContext("2d", { willReadFrequently: true });
       if (!context) return;
 
-      for (const region of REGIONS) {
-        const container = header.querySelector<HTMLElement>(
-          `[data-tone-region="${region}"]`,
-        );
-        if (!container) continue;
-
-        const samples: number[] = [];
-
-        for (const element of container.querySelectorAll<HTMLElement>(
-          "a, button",
+      try {
+        for (const region of header.querySelectorAll<HTMLElement>(
+          "[data-tone-region]",
         )) {
-          const rect = element.getBoundingClientRect();
-          if (rect.width === 0 || rect.height === 0) continue;
+          const controls = region.matches("a, button")
+            ? [region]
+            : Array.from(region.querySelectorAll<HTMLElement>("a, button"));
 
-          const left = Math.max(0, rect.left - heroRect.left);
-          const top = Math.max(0, rect.top - heroRect.top);
-          const right = Math.min(heroRect.width, rect.right - heroRect.left);
-          const bottom = Math.min(heroRect.height, rect.bottom - heroRect.top);
-          if (right <= left || bottom <= top) continue;
+          const whiteContrasts: number[] = [];
+          const inkContrasts: number[] = [];
 
-          const sourceX = (cropX + left) / scale;
-          const sourceY = (cropY + top) / scale;
-          const sourceWidth = (right - left) / scale;
-          const sourceHeight = (bottom - top) / scale;
+          for (const control of controls) {
+            // The expanded search field has its own surface and palette.
+            if (control.closest('[role="search"]')) continue;
 
-          context.clearRect(0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
-          context.drawImage(
-            image,
-            sourceX,
-            sourceY,
-            Math.max(1, sourceWidth),
-            Math.max(1, sourceHeight),
-            0,
-            0,
-            SAMPLE_WIDTH,
-            SAMPLE_HEIGHT,
-          );
-
-          try {
-            const { data } = context.getImageData(
-              0,
-              0,
-              SAMPLE_WIDTH,
-              SAMPLE_HEIGHT,
-            );
-            let sum = 0;
-            for (let i = 0; i < data.length; i += 4) {
-              sum += luminance(data[i], data[i + 1], data[i + 2]);
+            const style = getComputedStyle(control);
+            if (style.visibility === "hidden" || style.display === "none") {
+              continue;
             }
-            samples.push(sum / (data.length / 4));
-          } catch {
-            // Canvas tainted despite CORS; keep the theme-coloured fallback.
-            return;
+
+            for (const rect of inkRects(control)) {
+              sampleRect(
+                context,
+                image,
+                rect,
+                heroRect,
+                scale,
+                cropX,
+                cropY,
+                whiteContrasts,
+                inkContrasts,
+              );
+            }
           }
+
+          if (whiteContrasts.length === 0) continue;
+
+          const white = percentile(whiteContrasts, CONTRAST_PERCENTILE);
+          const ink = percentile(inkContrasts, CONTRAST_PERCENTILE);
+
+          region.dataset.heroTone = white >= ink ? "dark" : "light";
         }
-
-        if (samples.length === 0) continue;
-
-        const background =
-          samples.reduce((total, value) => total + value, 0) / samples.length;
-        const withWhite = 1.05 / (background + 0.05);
-        const withInk = (background + 0.05) / INK_LUMINANCE;
-
-        root.dataset[toneKey(region)] = withWhite >= withInk ? "dark" : "light";
+      } catch {
+        // Canvas tainted despite CORS; keep the theme-coloured fallback.
       }
     };
 
@@ -129,7 +186,12 @@ export default function HeroTone({ src }: { src: string }) {
       cancelled = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
-      for (const region of REGIONS) delete root.dataset[toneKey(region)];
+
+      for (const region of document.querySelectorAll<HTMLElement>(
+        "header [data-tone-region]",
+      )) {
+        delete region.dataset.heroTone;
+      }
     };
   }, [src]);
 
