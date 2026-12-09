@@ -46,7 +46,7 @@ function clientIp(request: NextRequest) {
     request.headers.get("cf-connecting-ip") ??
     request.headers.get("x-real-ip") ??
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown"
+    null
   );
 }
 
@@ -54,10 +54,13 @@ export async function proxy(request: NextRequest) {
   const limiter = limiterFor(request.nextUrl.pathname);
   if (!limiter) return NextResponse.next();
 
+  const ip = clientIp(request);
+  // Without a trusted client IP, skip limiting rather than sharing one bucket
+  // across every visitor.
+  if (!ip) return NextResponse.next();
+
   try {
-    const { success, limit, remaining, reset } = await limiter.limit(
-      clientIp(request),
-    );
+    const { success, limit, remaining, reset } = await limiter.limit(ip);
 
     if (!success) {
       return new NextResponse("Too Many Requests", {

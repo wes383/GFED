@@ -21,6 +21,7 @@ export default function MovieCard({
   return (
     <Link
       href={href}
+      prefetch={false}
       className="group block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
     >
       <div className="relative aspect-[2/3] overflow-hidden rounded-md border border-border-subtle bg-surface-2 transition-[border-color] duration-200 ease-soft group-hover:border-border-strong">
