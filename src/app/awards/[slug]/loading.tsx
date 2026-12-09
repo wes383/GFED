@@ -4,8 +4,7 @@ export default function Loading() {
   return (
     <div className="shell py-10 sm:py-12" aria-busy="true">
       <div className="pb-6">
-        <Skeleton className="h-3 w-28" />
-        <Skeleton className="mt-3 h-7 w-64 max-w-full" />
+        <Skeleton className="h-7 w-64 max-w-full" />
         <Skeleton className="mt-5 h-3 w-40" />
       </div>
 
