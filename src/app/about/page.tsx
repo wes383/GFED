@@ -200,6 +200,12 @@ export default async function AboutPage() {
           {fill(a.scoreLead, {
             audience: percent(WEIGHTS.audience),
             critic: percent(WEIGHTS.critic),
+            audienceShare: percent(
+              WEIGHTS.audience / (WEIGHTS.audience + WEIGHTS.critic),
+            ),
+            criticShare: percent(
+              WEIGHTS.critic / (WEIGHTS.audience + WEIGHTS.critic),
+            ),
             bonus: Math.round(HONOUR_BONUS * 100),
           })}
         </p>
@@ -209,7 +215,10 @@ export default async function AboutPage() {
         <h2 className="text-[15px] font-medium text-text">{a.scoreTitle}</h2>
 
         <div className="mt-4 grid gap-6">
-          <Dimension title={a.audienceTitle} aside={percent(WEIGHTS.audience)}>
+          <Dimension
+            title={a.audienceTitle}
+            aside={`${a.rawWeight} ${percent(WEIGHTS.audience)}`}
+          >
             <p className={body}>{a.audienceBody}</p>
             <SourceTable
               head={sourceHead}
@@ -217,7 +226,10 @@ export default async function AboutPage() {
             />
           </Dimension>
 
-          <Dimension title={a.criticTitle} aside={percent(WEIGHTS.critic)}>
+          <Dimension
+            title={a.criticTitle}
+            aside={`${a.rawWeight} ${percent(WEIGHTS.critic)}`}
+          >
             <p className={body}>{a.criticBody}</p>
             <SourceTable head={sourceHead} rows={sourceRows(CRITIC_SOURCES)} />
           </Dimension>

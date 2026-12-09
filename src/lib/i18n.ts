@@ -125,7 +125,8 @@ const zh = {
   about: {
     scoreTitle: "评分算法",
     scoreLead:
-      "GFED 综合评分为 0–100 分。先由观众口碑 {audience} 与影评人口碑 {critic} 加权得到基础分，某个维度没有数据时按其余维度的权重重新归一；荣誉地位作为加分项，最高加 {bonus} 分，总分封顶 100。",
+      "GFED 综合评分为 0–100 分。观众与影评人的原始权重为 {audience} / {critic}（4:3），归一化后约为观众 {audienceShare}、影评人 {criticShare}，构成基础分；某个维度没有数据时，按其余维度归一。荣誉分作为加分项，最高加 {bonus} 分，总分封顶 100。",
+    rawWeight: "原始权重",
     audienceTitle: "观众口碑",
     audienceBody:
       "来自 IMDb、Letterboxd、TMDB、烂番茄观众、Trakt 与 Metacritic 用户评分。各来源先统一换算到 0–100，再按评价人数向该平台的常见均值收缩，最后按有效样本量加权平均：票数多的来源主导，票数少的自动让位。",
@@ -311,7 +312,8 @@ const en: Dictionary = {
   about: {
     scoreTitle: "How the score works",
     scoreLead:
-      "The GFED score runs from 0 to 100. Audience {audience} and critics {critic} are weighted into a base score, re-weighted when one of them is missing; honours then add a bonus of up to {bonus} points, and the total is capped at 100.",
+      "The GFED score runs from 0 to 100. Audience and critics carry raw weights of {audience} / {critic} (a 4:3 ratio); after normalisation they form the base score at roughly {audienceShare} audience and {criticShare} critics. If one side is missing, the base is re-weighted to the remaining side. Honours add a bonus of up to {bonus} points, and the total is capped at 100.",
+    rawWeight: "Raw weight",
     audienceTitle: "Audience",
     audienceBody:
       "From IMDb, Letterboxd, TMDB, Rotten Tomatoes audience, Trakt and Metacritic user ratings. Every source is rescaled to 0–100, pulled toward that platform's typical value according to how many people rated the film, and then averaged by effective sample size: the better-sampled source dominates and thin ones step back.",
