@@ -173,16 +173,16 @@ export default async function PersonPage({ params }: Props) {
           </h1>
 
           {(knownFor || person.birthday || person.deathday || person.place_of_birth) && (
-            <dl className="mt-3.5 grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[12.5px]">
+            <dl className="mt-3.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[12.5px]">
               {knownFor && (
                 <>
-                  <dt className="text-text-tertiary">{t.person.knownFor}</dt>
+                  <dt className="whitespace-nowrap text-text-tertiary">{t.person.knownFor}</dt>
                   <dd className="text-text">{knownFor}</dd>
                 </>
               )}
               {person.birthday && (
                 <>
-                  <dt className="text-text-tertiary">{t.person.birthday}</dt>
+                  <dt className="whitespace-nowrap text-text-tertiary">{t.person.birthday}</dt>
                   <dd className="tabular-nums text-text">
                     {formatDate(person.birthday, locale)}
                   </dd>
@@ -190,7 +190,7 @@ export default async function PersonPage({ params }: Props) {
               )}
               {person.deathday && (
                 <>
-                  <dt className="text-text-tertiary">{t.person.died}</dt>
+                  <dt className="whitespace-nowrap text-text-tertiary">{t.person.died}</dt>
                   <dd className="tabular-nums text-text">
                     {formatDate(person.deathday, locale)}
                   </dd>
@@ -198,7 +198,7 @@ export default async function PersonPage({ params }: Props) {
               )}
               {person.place_of_birth && (
                 <>
-                  <dt className="text-text-tertiary">{t.person.placeOfBirth}</dt>
+                  <dt className="whitespace-nowrap text-text-tertiary">{t.person.placeOfBirth}</dt>
                   <dd className="text-text">{person.place_of_birth}</dd>
                 </>
               )}
