@@ -146,9 +146,6 @@ export default async function PersonPage({ params }: Props) {
     person.known_for_department;
   const links = personLinks(person.external_ids);
   const biography = person.biography.trim();
-  const alternatives = person.also_known_as
-    .filter((name) => name !== person.name)
-    .slice(0, 2);
 
   return (
     <div className="shell py-10 sm:py-14">
@@ -174,12 +171,6 @@ export default async function PersonPage({ params }: Props) {
           <h1 className="font-title text-[26px] leading-[1.15] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
             {person.name}
           </h1>
-
-          {alternatives.length > 0 && (
-            <p className="mt-1.5 text-ui text-text-tertiary">
-              {alternatives.join(" / ")}
-            </p>
-          )}
 
           {(knownFor || person.birthday || person.deathday || person.place_of_birth) && (
             <dl className="mt-3.5 grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[12.5px]">
