@@ -172,8 +172,8 @@ export default async function MoviePage({ params }: Props) {
     movie && movie.original_title !== movie.title ? movie.original_title : null;
   const year = movie ? yearOf(movie.release_date) : profile?.year;
   const runtime = movie?.runtime ?? profile?.runtime_min ?? null;
-  const director =
-    movie?.credits.crew.find((member) => member.job === "Director") ?? null;
+  const directors = movie ? directorsOf(movie) : [];
+  const director = directors[0] ?? null;
   const directorName = director?.name ?? profile?.director ?? null;
   const countries = (
     movie
@@ -424,11 +424,14 @@ export default async function MoviePage({ params }: Props) {
                   <>
                     <dt className="text-text-tertiary">{t.movie.director}</dt>
                     <dd className="text-text">
-                      {director ? (
-                        <PersonLink person={director} />
-                      ) : (
-                        directorName
-                      )}
+                      {directors.length > 0
+                        ? directors.map((member, index) => (
+                            <span key={`${member.id}-${index}`}>
+                              {index > 0 && " / "}
+                              <PersonLink person={member} />
+                            </span>
+                          ))
+                        : directorName}
                     </dd>
                   </>
                 )}
@@ -597,6 +600,14 @@ function certificationOf(movie: TmdbMovieDetail) {
   }
 
   return null;
+}
+
+function directorsOf(movie: TmdbMovieDetail) {
+  const directors = new Map<number, string>();
+  for (const member of movie.credits.crew) {
+    if (member.job === "Director") directors.set(member.id, member.name);
+  }
+  return [...directors].map(([id, name]) => ({ id, name }));
 }
 
 function writersOf(movie: TmdbMovieDetail) {
