@@ -18,6 +18,7 @@ import WatchProviders from "@/components/WatchProviders";
 import { Button } from "@/components/ui/button";
 import { getMovieProfile } from "@/lib/awards";
 import { countryName } from "@/lib/countries";
+import { isCrawlerRequest } from "@/lib/crawler";
 import { fill, yearOf } from "@/lib/format";
 import { getI18n, getLocale } from "@/lib/i18n";
 import { getMediaByImdbId } from "@/lib/mdblist";
@@ -96,7 +97,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function MoviePage({ params }: Props) {
-  const [{ id }, { locale, t }] = await Promise.all([params, getI18n()]);
+  const [{ id }, { locale, t }, crawler] = await Promise.all([
+    params,
+    getI18n(),
+    isCrawlerRequest(),
+  ]);
 
   // IMDb URLs are aliases; send them to the canonical TMDB URL for good.
   if (IMDB_ID.test(id)) {
@@ -114,7 +119,9 @@ export default async function MoviePage({ params }: Props) {
 
   const [profile, media] = await Promise.all([
     imdbId ? getMovieProfile(imdbId).catch(() => null) : null,
-    isTv || !imdbId ? null : getMediaByImdbId(imdbId).catch(() => null),
+    isTv || !imdbId
+      ? null
+      : getMediaByImdbId(imdbId, { cacheOnly: crawler }).catch(() => null),
   ]);
 
   if (tvMatch && tvMatch.kind !== "movie") {
