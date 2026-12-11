@@ -7,6 +7,7 @@ import Poster from "@/components/Poster";
 import SectionHeading from "@/components/SectionHeading";
 import { fill, yearOf } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
+import { JOB_RANK, jobLabel } from "@/lib/jobs";
 import type { Locale } from "@/lib/prefs";
 import { SITE_URL } from "@/lib/site";
 import {
@@ -21,24 +22,6 @@ interface Props {
   params: Promise<{ id: string }>;
 }
 
-const JOB_LABELS: Record<string, Record<Locale, string>> = {
-  Director: { zh: "导演", en: "Director" },
-  Writer: { zh: "编剧", en: "Writer" },
-  Screenplay: { zh: "编剧", en: "Screenplay" },
-  Story: { zh: "故事", en: "Story" },
-  Producer: { zh: "制片人", en: "Producer" },
-  "Executive Producer": { zh: "执行制片人", en: "Executive Producer" },
-  Editor: { zh: "剪辑", en: "Editor" },
-  "Director of Photography": { zh: "摄影", en: "Director of Photography" },
-  "Original Music Composer": { zh: "配乐", en: "Original Music Composer" },
-  "Production Design": { zh: "艺术指导", en: "Production Design" },
-  "Costume Design": { zh: "服装设计", en: "Costume Design" },
-  "Visual Effects Supervisor": {
-    zh: "视觉特效",
-    en: "Visual Effects Supervisor",
-  },
-};
-
 const DEPARTMENT_LABELS: Record<string, Record<Locale, string>> = {
   Acting: { zh: "演员", en: "Acting" },
   Directing: { zh: "导演", en: "Directing" },
@@ -51,15 +34,6 @@ const DEPARTMENT_LABELS: Record<string, Record<Locale, string>> = {
   "Costume & Make-Up": { zh: "服装与化妆", en: "Costume & Make-Up" },
   "Visual Effects": { zh: "视觉特效", en: "Visual Effects" },
   Crew: { zh: "剧组", en: "Crew" },
-};
-
-const JOB_RANK: Record<string, number> = {
-  Director: 0,
-  Writer: 1,
-  Screenplay: 1,
-  Story: 2,
-  Producer: 3,
-  "Executive Producer": 4,
 };
 
 async function loadPerson(id: string, locale: Locale) {
@@ -281,9 +255,7 @@ export default async function PersonPage({ params }: Props) {
                   {credits.map((credit, index) => {
                     const role = credit.roles
                       .map((item) =>
-                        key === "crew"
-                          ? (JOB_LABELS[item]?.[locale] ?? item)
-                          : item,
+                        key === "crew" ? jobLabel(item, locale) : item,
                       )
                       .slice(0, 2)
                       .join(" / ");

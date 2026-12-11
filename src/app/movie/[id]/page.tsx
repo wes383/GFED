@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowUpRightIcon } from "lucide-react";
 import AwardsPanel from "@/components/AwardsPanel";
+import CastCrewPanel from "@/components/CastCrewPanel";
 import FeedbackLink from "@/components/FeedbackLink";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroTone from "@/components/HeroTone";
@@ -13,6 +14,7 @@ import RankingsPanel from "@/components/RankingsPanel";
 import RatingPanel from "@/components/RatingPanel";
 import ScorePanel from "@/components/ScorePanel";
 import SectionHeading from "@/components/SectionHeading";
+import WatchProviders from "@/components/WatchProviders";
 import { Button } from "@/components/ui/button";
 import { getMovieProfile } from "@/lib/awards";
 import { countryName } from "@/lib/countries";
@@ -33,6 +35,15 @@ import {
 } from "@/lib/tmdb";
 
 const IMDB_ID = /^tt\d{7,9}$/;
+
+const STATUS_LABELS: Record<string, Record<Locale, string>> = {
+  Released: { zh: "已上映", en: "Released" },
+  "Post Production": { zh: "后期制作", en: "Post Production" },
+  "In Production": { zh: "制作中", en: "In Production" },
+  Planned: { zh: "计划中", en: "Planned" },
+  Canceled: { zh: "已取消", en: "Canceled" },
+  Rumored: { zh: "传闻", en: "Rumored" },
+};
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -187,6 +198,40 @@ export default async function MoviePage({ params }: Props) {
   const related = movie ? relatedOf(movie) : [];
   const score = scoreMovie(profile, media);
 
+  const videos = movie?.videos?.results ?? [];
+  const trailer =
+    videos.find(
+      (video) =>
+        video.site === "YouTube" &&
+        video.type === "Trailer" &&
+        video.official,
+    ) ??
+    videos.find(
+      (video) =>
+        video.site === "YouTube" &&
+        (video.type === "Trailer" || video.type === "Teaser"),
+    ) ??
+    null;
+
+  const watchRegions = movie?.["watch/providers"]?.results ?? {};
+
+  const statusLabel = movie?.status
+    ? (STATUS_LABELS[movie.status]?.[locale] ?? movie.status)
+    : null;
+
+  const originalLanguage = movie?.original_language
+    ? (languageName(movie.original_language, locale) ??
+      movie.original_language)
+    : null;
+
+  const premiereDate = movie
+    ? (movie.release_dates.results
+        .flatMap((entry) => entry.release_dates)
+        .map((entry) => entry.release_date.slice(0, 10))
+        .filter(Boolean)
+        .sort()[0] ?? null)
+    : null;
+
   const movieJsonLd: Record<string, unknown> | null = movie
     ? {
         "@context": "https://schema.org",
@@ -250,7 +295,14 @@ export default async function MoviePage({ params }: Props) {
         formatDate(movie.release_date, locale),
       ]);
     }
+    if (premiereDate && premiereDate !== movie.release_date) {
+      details.push([t.movie.premiere, formatDate(premiereDate, locale)]);
+    }
     if (languages) details.push([t.movie.languages, languages]);
+    if (originalLanguage) {
+      details.push([t.movie.originalLanguage, originalLanguage]);
+    }
+    if (statusLabel) details.push([t.movie.status, statusLabel]);
     if (movie.budget > 0) {
       details.push([t.movie.budget, formatMoney(movie.budget, locale)]);
     }
@@ -277,6 +329,12 @@ export default async function MoviePage({ params }: Props) {
     .join("  ·  ");
 
   const links = [
+    trailer
+      ? {
+          label: t.movie.trailer,
+          href: `https://www.youtube.com/watch?v=${trailer.key}`,
+        }
+      : null,
     imdbId ? { label: "IMDb", href: `https://www.imdb.com/title/${imdbId}/` } : null,
     movie ? { label: "TMDB", href: `https://www.themoviedb.org/movie/${movie.id}` } : null,
     movie
@@ -436,6 +494,10 @@ export default async function MoviePage({ params }: Props) {
           <ScorePanel score={score} t={t} />
 
           <RatingPanel media={media} locale={locale} t={t} />
+
+          {Object.keys(watchRegions).length > 0 && (
+            <WatchProviders regions={watchRegions} locale={locale} t={t} />
+          )}
   
           {awards.length > 0 && (
             <AwardsPanel awards={awards} locale={locale} t={t} />
@@ -443,6 +505,15 @@ export default async function MoviePage({ params }: Props) {
   
           {rankings.length > 0 && (
             <RankingsPanel rankings={rankings} locale={locale} t={t} />
+          )}
+
+          {movie && (
+            <CastCrewPanel
+              cast={movie.credits.cast}
+              crew={movie.credits.crew}
+              locale={locale}
+              t={t}
+            />
           )}
   
           {(details.length > 0 || keywords.length > 0) && (
@@ -552,14 +623,23 @@ function PersonLink({ person }: { person: { id: number; name: string } }) {
   );
 }
 
-function languageNames(movie: TmdbMovieDetail, locale: Locale) {
+function languageName(code: string, locale: Locale) {
+  // TMDB occasionally returns "cn" for Chinese, which is not a valid
+  // ISO 639-1 language code and would otherwise stay untranslated.
+  const normalized = code === "cn" ? "zh" : code;
   const names = new Intl.DisplayNames(
     [locale === "zh" ? "zh-CN" : "en-US"],
     { type: "language" },
   );
-  return movie.spoken_languages
-    .map((language) => names.of(language.iso_639_1) ?? language.english_name)
-    .join(" / ");
+  return names.of(normalized) ?? null;
+}
+
+function languageNames(movie: TmdbMovieDetail, locale: Locale) {
+  const names = movie.spoken_languages.map(
+    (language) =>
+      languageName(language.iso_639_1, locale) ?? language.english_name,
+  );
+  return [...new Set(names)].join(" / ");
 }
 
 function relatedOf(movie: TmdbMovieDetail) {

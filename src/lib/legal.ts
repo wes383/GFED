@@ -50,7 +50,7 @@ const zh: LegalTexts = {
         ],
         items: [
           "你主动提供的信息：当你通过本站的「意见反馈」表单提交反馈时，你填写的内容（包括反馈正文及你自愿提供的联系方式）以及表单自动附带的信息（当前页面地址、影片、榜单或奖项标识及界面语言），将由第三方表单服务商 Tally 收集并向我们提供。请勿在反馈中填写与反馈事项无关的敏感个人信息。",
-          "自动收集的信息：为记住你的界面偏好，本站使用必要 Cookie（gfed-locale、gfed-theme）和浏览器本地存储（gfed:latest-only）。Cookie 存储于你的设备，并会在你访问本站时随请求发送至本站服务器，仅用于渲染对应的语言与主题；本地存储仅保留在你所使用的浏览器中，不会随请求发送。",
+          "自动收集的信息：为记住你的界面偏好，本站使用必要 Cookie（gfed-locale、gfed-theme）和浏览器本地存储（gfed:latest-only、gfed:watch-region）。Cookie 存储于你的设备，并会在你访问本站时随请求发送至本站服务器，仅用于渲染对应的语言与主题；本地存储仅保留在你所使用的浏览器中，不会随请求发送。",
           "日志信息：本站的托管服务商可能按照行业惯例记录访问日志，包括 IP 地址、浏览器类型与版本、访问时间、请求地址及错误信息，用于保障服务安全、排查故障和防止滥用。",
           "安全防护信息：为防止高频请求、滥用和攻击，我们会短期处理请求来源的 IP 地址，并通过 Upstash Redis 记录请求频率计数。该信息仅用于安全防护，在对应限流窗口结束后即失效，不用于识别或画像。",
         ],
@@ -89,6 +89,12 @@ const zh: LegalTexts = {
             [
               "gfed:latest-only",
               "记住「只看最新」开关状态",
+              "浏览器本地存储",
+              "直至你清除",
+            ],
+            [
+              "gfed:watch-region",
+              "记住观看渠道的地区偏好",
               "浏览器本地存储",
               "直至你清除",
             ],
@@ -296,7 +302,7 @@ const en: LegalTexts = {
         ],
         items: [
           "Information you provide: When you submit feedback through the Site's “Feedback” form, the content you enter (including your feedback and any contact details you choose to provide) and information automatically attached by the form (the current page address, film, list or award identifier, and interface language) are collected by Tally, a third-party form provider, and made available to us. Please do not include sensitive personal information unrelated to your feedback.",
-          "Information collected automatically: To remember your interface preferences, the Site uses strictly necessary cookies (gfed-locale and gfed-theme) and browser local storage (gfed:latest-only). Cookies are stored on your device and sent to our servers with your requests when you visit the Site, solely to render the corresponding language and theme. Local storage remains in your browser and is not sent with requests.",
+          "Information collected automatically: To remember your interface preferences, the Site uses strictly necessary cookies (gfed-locale and gfed-theme) and browser local storage (gfed:latest-only and gfed:watch-region). Cookies are stored on your device and sent to our servers with your requests when you visit the Site, solely to render the corresponding language and theme. Local storage remains in your browser and is not sent with requests.",
           "Log information: Our hosting provider may keep access logs in the ordinary course of business, including IP address, browser type and version, time of access, requested URL and error information, for security, troubleshooting and abuse prevention.",
           "Security information: To prevent high-frequency requests, abuse and attacks, we briefly process the IP address of the requesting client and keep request counters in Upstash Redis. This information is used solely for security, expires after the relevant rate-limit window, and is not used to identify or profile you.",
         ],
@@ -340,6 +346,12 @@ const en: LegalTexts = {
             [
               "gfed:latest-only",
               "Remembers the “Latest only” toggle",
+              "Browser local storage",
+              "Until you clear it",
+            ],
+            [
+              "gfed:watch-region",
+              "Remembers your preferred watch-provider region",
               "Browser local storage",
               "Until you clear it",
             ],

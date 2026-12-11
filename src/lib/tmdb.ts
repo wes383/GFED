@@ -19,6 +19,31 @@ export interface TmdbMovie {
   vote_count: number;
 }
 
+export interface TmdbVideo {
+  id: string;
+  key: string;
+  name: string;
+  site: string;
+  type: string;
+  official: boolean;
+}
+
+export interface TmdbWatchProvider {
+  provider_id: number;
+  provider_name: string;
+  logo_path: string | null;
+  display_priority?: number;
+}
+
+export interface TmdbWatchRegion {
+  link?: string;
+  flatrate?: TmdbWatchProvider[];
+  free?: TmdbWatchProvider[];
+  ads?: TmdbWatchProvider[];
+  rent?: TmdbWatchProvider[];
+  buy?: TmdbWatchProvider[];
+}
+
 export interface TmdbMovieDetail extends TmdbMovie {
   imdb_id: string | null;
   tagline: string;
@@ -35,9 +60,22 @@ export interface TmdbMovieDetail extends TmdbMovie {
   spoken_languages: { iso_639_1: string; english_name: string; name: string }[];
   belongs_to_collection: { id: number; name: string } | null;
   credits: {
-    cast: { id: number; name: string; character: string }[];
-    crew: { id: number; name: string; job: string }[];
+    cast: {
+      id: number;
+      name: string;
+      character: string;
+      profile_path: string | null;
+    }[];
+    crew: {
+      id: number;
+      name: string;
+      job: string;
+      department?: string;
+      profile_path: string | null;
+    }[];
   };
+  videos: { results: TmdbVideo[] };
+  "watch/providers": { results: Record<string, TmdbWatchRegion> };
   release_dates: {
     results: {
       iso_3166_1: string;
@@ -181,7 +219,7 @@ export function getMovie(id: number, locale: Locale) {
     {
       language: LANGUAGE[locale],
       append_to_response:
-        "credits,release_dates,keywords,recommendations,similar",
+        "credits,release_dates,keywords,recommendations,similar,videos,watch/providers",
     },
     86400,
   );

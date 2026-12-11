@@ -20,6 +20,26 @@ export function writeLatestOnly(value: boolean) {
   window.dispatchEvent(new Event(EVENT));
 }
 
+const REGION_KEY = "gfed:watch-region";
+
+export function readWatchRegion() {
+  if (typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(REGION_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function writeWatchRegion(region: string) {
+  try {
+    window.localStorage.setItem(REGION_KEY, region);
+  } catch {
+    // Storage can be unavailable (private mode, blocked cookies); the
+    // selection still applies to the current page.
+  }
+}
+
 /** Keeps every consumer of the preference in sync, across tabs as well. */
 export function subscribeLatestOnly(onChange: () => void) {
   const listener = (event: Event) => {
