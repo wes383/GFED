@@ -28,9 +28,9 @@ const CRAWLER_UA = new RegExp(
     "apis-google",
     "google-read-aloud",
     // AI crawlers
-    "gptbot",
+    "gptbot/",
     "oai-searchbot",
-    "claudebot",
+    "claudebot/",
     "claude-searchbot",
     "ccbot",
     "perplexitybot",

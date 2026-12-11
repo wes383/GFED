@@ -52,6 +52,14 @@ const IMDB_MOVIE = /^\/movie\/(tt\d{7,9})$/i;
 const LOOKUP_TTL = 60 * 60 * 1000;
 const lookupCache = new Map<string, { id: number | null; expires: number }>();
 
+/**
+ * Training crawlers refused outright. robots.txt states the policy, this makes
+ * it enforced for clients that keep requesting pages anyway. Search agents such
+ * as OAI-SearchBot and Claude-SearchBot are intentionally not listed.
+ */
+const BLOCKED_UA =
+  /gptbot\/|claudebot\/|meta-externalagent|ccbot|cohere-ai|ai2bot/i;
+
 /** Resolve an IMDb movie ID so the alias URL can redirect before rendering. */
 async function resolveImdbMovie(imdbId: string) {
   const now = Date.now();
@@ -111,6 +119,14 @@ function clientIp(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
+  const userAgent = request.headers.get("user-agent") ?? "";
+  if (BLOCKED_UA.test(userAgent)) {
+    return new NextResponse("Forbidden", {
+      status: 403,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+
   const pathname = request.nextUrl.pathname;
   const imdbMatch = IMDB_MOVIE.exec(pathname);
 
@@ -156,14 +172,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
+  // Every page, so training crawlers are refused site-wide, while static
+  // assets and the crawl directives themselves stay reachable.
   matcher: [
-    "/api/random",
-    "/search",
-    "/movie/:path*",
-    "/person/:path*",
-    "/lists",
-    "/lists/:path*",
-    "/awards",
-    "/awards/:path*",
+    "/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|robots.txt|sitemap.xml).*)",
   ],
 };
