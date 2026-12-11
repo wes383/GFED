@@ -76,6 +76,7 @@ interface FilmCredit {
   title: string;
   poster: string | null;
   date: string;
+  votes: number;
   roles: string[];
 }
 
@@ -83,7 +84,12 @@ interface FilmCredit {
 function collectCredits(items: TmdbPersonCredit[], kind: "cast" | "crew") {
   const map = new Map<
     number,
-    { credit: TmdbPersonCredit; title: string; roles: Set<string> }
+    {
+      credit: TmdbPersonCredit;
+      title: string;
+      votes: number;
+      roles: Set<string>;
+    }
   >();
 
   for (const item of items) {
@@ -94,9 +100,11 @@ function collectCredits(items: TmdbPersonCredit[], kind: "cast" | "crew") {
     const entry = map.get(item.id) ?? {
       credit: item,
       title: item.title,
+      votes: item.vote_count ?? 0,
       roles: new Set<string>(),
     };
 
+    entry.votes = Math.max(entry.votes, item.vote_count ?? 0);
     const role = kind === "cast" ? item.character?.trim() : item.job?.trim();
     if (role) entry.roles.add(role);
     // Prefer an entry that actually has artwork.
@@ -105,16 +113,19 @@ function collectCredits(items: TmdbPersonCredit[], kind: "cast" | "crew") {
   }
 
   return [...map.values()]
-    .map<FilmCredit>(({ credit, title, roles }) => ({
+    .map<FilmCredit>(({ credit, title, votes, roles }) => ({
       id: credit.id,
       title,
       poster: credit.poster_path,
       date: credit.release_date ?? "",
+      votes,
       roles: [...roles].sort(
         (a, b) => (JOB_RANK[a] ?? 99) - (JOB_RANK[b] ?? 99) || a.localeCompare(b),
       ),
     }))
-    .sort((a, b) => (b.date || "0").localeCompare(a.date || "0"));
+    .sort(
+      (a, b) => b.votes - a.votes || (b.date || "0").localeCompare(a.date || "0"),
+    );
 }
 
 export default async function PersonPage({ params }: Props) {
