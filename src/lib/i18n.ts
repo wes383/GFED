@@ -175,7 +175,7 @@ const zh = {
       "把影片在权威榜单上的名次与所获奖项折算成证据量 E，累加后经饱和曲线映射到 0–100。曲线是递减收益的：上榜与获奖越多，每一项新增的分数越少；证据量达到 {half} 时，荣誉分为 50 分。",
     acclaimFormula: "荣誉分 = 100 × E / (E + {half})",
     acclaimRule:
-      "荣誉是加分项：总分 = 基础分 + {bonus} × 荣誉分，封顶 100。没有任何榜单与奖项记录的影片不加分，只要有一点记录就只会更高，不会低于完全没有记录的影片。",
+      "荣誉是加分项：总分 = 基础分 + {bonus} × 荣誉分，封顶 100。没有任何榜单与奖项记录的影片不加分，只要有一点记录就只会更高，不会低于完全没有记录的影片。若一部影片既没有观众口碑、也没有影评人口碑，即使有榜单与奖项记录，GFED 评分也留空——荣誉不单独构成评分。",
     conversionTitle: "榜单与奖项如何折算",
     listsTitle: "榜单",
     listsBody:
@@ -390,7 +390,7 @@ const en: Dictionary = {
       "List placements and awards are converted into evidence E, summed and mapped onto 0–100 through a saturating curve. The curve has diminishing returns: the more honours a film has, the less each additional one adds. At evidence {half} the honours score is 50.",
     acclaimFormula: "honours = 100 × E / (E + {half})",
     acclaimRule:
-      "Honours are a bonus: total = base + {bonus} × honours, capped at 100. A film with no list placement and no award record gains nothing, and any record at all can only help — a film with a little recognition never ranks below one with none.",
+      "Honours are a bonus: total = base + {bonus} × honours, capped at 100. A film with no list placement and no award record gains nothing, and any record at all can only help — a film with a little recognition never ranks below one with none. When a film has neither audience nor critic ratings, the GFED score stays empty even if it has list placements or awards: honours never stand in as a score of their own.",
     conversionTitle: "How lists and awards are converted",
     listsTitle: "Lists",
     listsBody:

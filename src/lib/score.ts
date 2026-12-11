@@ -204,13 +204,14 @@ export function scoreMovie(
     (critic ? WEIGHTS.critic * critic.score : 0);
 
   // Honours are a bonus on top of the ratings-only score, so a thin honour
-  // record can never rank a film below one that has no records at all.
+  // record can never rank a film below one that has no records at all. With no
+  // audience and no critic ratings there is no score to bonus, so honours alone
+  // leave the total empty rather than standing in as a score of their own.
   const base = ratingWeight > 0 ? ratingSum / ratingWeight : null;
-  const score =
+  const total =
     base === null
-      ? acclaim
-      : clamp(base + HONOUR_BONUS * (acclaim ?? 0), 0, 100);
-  const total = score === null ? null : Math.round(score);
+      ? null
+      : Math.round(clamp(base + HONOUR_BONUS * (acclaim ?? 0), 0, 100));
   const dimensions =
     (audience ? 1 : 0) + (critic ? 1 : 0) + (hasHonours ? 1 : 0);
 
