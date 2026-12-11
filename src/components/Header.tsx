@@ -16,15 +16,10 @@ export default async function Header() {
             href="/"
             aria-label="GFED"
             data-tone-region="logo"
-            className="-ml-2 rounded-sm px-2 py-1.5 font-logo text-[13px] font-semibold text-text outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:py-1"
+            className="-ml-2 rounded-sm py-1.5 pr-1.5 pl-2 font-logo text-[13px] font-semibold text-text outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:py-1 sm:pr-2"
           >
             GFED
           </Link>
-
-          <span
-            aria-hidden
-            className="mx-1.5 hidden h-4 w-px bg-border-subtle sm:block"
-          />
 
           <HeaderNav
             label={t.nav.primary}

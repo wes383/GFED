@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { ArrowUpRightIcon } from "lucide-react";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import MovieCard from "@/components/MovieCard";
 import Poster from "@/components/Poster";
 import SectionHeading from "@/components/SectionHeading";
 import { fill, yearOf } from "@/lib/format";
-import { getI18n, getLocale } from "@/lib/i18n";
+import { getI18n } from "@/lib/i18n";
 import type { Locale } from "@/lib/prefs";
+import { SITE_URL } from "@/lib/site";
 import {
   getPerson,
   posterUrl,
@@ -71,9 +73,28 @@ async function loadPerson(id: string, locale: Locale) {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const [{ id }, locale] = await Promise.all([params, getLocale()]);
+  const [{ id }, { locale, t }] = await Promise.all([params, getI18n()]);
   const person = await loadPerson(id, locale);
-  return { title: person?.name ?? "GFED" };
+  if (!person) return { title: "GFED" };
+
+  const bio = person.biography.trim();
+  const description = bio
+    ? bio.length > 160
+      ? `${bio.slice(0, 157)}…`
+      : bio
+    : fill(t.person.description, { name: person.name });
+
+  return {
+    title: person.name,
+    description,
+    alternates: { canonical: `/person/${person.id}` },
+    openGraph: {
+      title: `${person.name} · GFED`,
+      description,
+      type: "profile",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 interface FilmCredit {
@@ -146,14 +167,35 @@ export default async function PersonPage({ params }: Props) {
     person.known_for_department;
   const links = personLinks(person.external_ids);
   const biography = person.biography.trim();
+  const portrait = profileUrl(person.profile_path, "w500");
+
+  const personJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: person.name,
+    url: `${SITE_URL}/person/${person.id}`,
+    ...(portrait ? { image: portrait } : {}),
+    ...(biography ? { description: biography.slice(0, 500) } : {}),
+    ...(person.birthday ? { birthDate: person.birthday } : {}),
+    ...(person.deathday ? { deathDate: person.deathday } : {}),
+    ...(person.place_of_birth
+      ? { birthPlace: { "@type": "Place", name: person.place_of_birth } }
+      : {}),
+    ...(knownFor ? { jobTitle: knownFor } : {}),
+    ...(links.length > 0
+      ? { sameAs: links.map((link) => link.href) }
+      : {}),
+  };
 
   return (
     <div className="shell py-10 sm:py-14">
+      <JsonLd data={personJsonLd} />
+
       <div className="grid gap-8 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-10 lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-14">
         <div className="sm:sticky sm:top-8 sm:self-start">
           <div className="relative aspect-[2/3] w-36 overflow-hidden rounded-md border border-border-subtle bg-surface-2 sm:w-full">
             <Poster
-              src={profileUrl(person.profile_path, "w500")}
+              src={portrait}
               alt={person.name}
               sizes="(max-width: 640px) 144px, (max-width: 1024px) 176px, 236px"
               priority

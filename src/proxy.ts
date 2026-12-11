@@ -24,6 +24,11 @@ const limiters = redis
         limiter: Ratelimit.slidingWindow(60, "1 m"),
         prefix: "gfed:rl:catalog",
       }),
+      redirect: new Ratelimit({
+        redis,
+        limiter: Ratelimit.slidingWindow(30, "1 m"),
+        prefix: "gfed:rl:redirect",
+      }),
     }
   : null;
 
@@ -43,6 +48,59 @@ function limiterFor(pathname: string) {
   return null;
 }
 
+const IMDB_MOVIE = /^\/movie\/(tt\d{7,9})$/i;
+const LOOKUP_TTL = 60 * 60 * 1000;
+const lookupCache = new Map<string, { id: number | null; expires: number }>();
+
+/** Resolve an IMDb movie ID so the alias URL can redirect before rendering. */
+async function resolveImdbMovie(imdbId: string) {
+  const now = Date.now();
+  const cached = lookupCache.get(imdbId);
+  if (cached && cached.expires > now) return cached.id;
+
+  const token = process.env.TMDB_ACCESS_TOKEN;
+  const apiKey = process.env.TMDB_API_KEY;
+  if (!token && !apiKey) return null;
+
+  const url = new URL(`https://api.themoviedb.org/3/find/${imdbId}`);
+  url.searchParams.set("external_source", "imdb_id");
+  if (!token) url.searchParams.set("api_key", apiKey!);
+
+  try {
+    const res = await fetch(url, {
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      cache: "no-store",
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!res.ok) return null;
+
+    const data = (await res.json()) as {
+      movie_results?: { id?: number }[];
+    };
+    const id = data.movie_results?.[0]?.id ?? null;
+
+    if (lookupCache.size >= 500) lookupCache.clear();
+    lookupCache.set(imdbId, { id, expires: now + LOOKUP_TTL });
+    return id;
+  } catch {
+    return null;
+  }
+}
+
+function tooMany(reset: number, limit: number, remaining: number) {
+  return new NextResponse("Too Many Requests", {
+    status: 429,
+    headers: {
+      "Cache-Control": "no-store",
+      "Retry-After": String(
+        Math.max(1, Math.ceil((reset - Date.now()) / 1000)),
+      ),
+      "X-RateLimit-Limit": String(limit),
+      "X-RateLimit-Remaining": String(remaining),
+    },
+  });
+}
+
 function clientIp(request: NextRequest) {
   return (
     request.headers.get("cf-connecting-ip") ??
@@ -53,7 +111,32 @@ function clientIp(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
-  const limiter = limiterFor(request.nextUrl.pathname);
+  const pathname = request.nextUrl.pathname;
+  const imdbMatch = IMDB_MOVIE.exec(pathname);
+
+  if (imdbMatch) {
+    const redirectLimiter = limiters?.redirect;
+    const ip = clientIp(request);
+    if (redirectLimiter && ip) {
+      try {
+        const { success, limit, remaining, reset } =
+          await redirectLimiter.limit(ip);
+        if (!success) return tooMany(reset, limit, remaining);
+      } catch {
+        // Fail open: a Redis outage should not break the redirect.
+      }
+    }
+
+    const tmdbId = await resolveImdbMovie(imdbMatch[1].toLowerCase());
+    if (tmdbId) {
+      const target = request.nextUrl.clone();
+      target.pathname = `/movie/${tmdbId}`;
+      target.search = "";
+      return NextResponse.redirect(target, 308);
+    }
+  }
+
+  const limiter = limiterFor(pathname);
   if (!limiter) return NextResponse.next();
 
   const ip = clientIp(request);
@@ -64,19 +147,7 @@ export async function proxy(request: NextRequest) {
   try {
     const { success, limit, remaining, reset } = await limiter.limit(ip);
 
-    if (!success) {
-      return new NextResponse("Too Many Requests", {
-        status: 429,
-        headers: {
-          "Cache-Control": "no-store",
-          "Retry-After": String(
-            Math.max(1, Math.ceil((reset - Date.now()) / 1000)),
-          ),
-          "X-RateLimit-Limit": String(limit),
-          "X-RateLimit-Remaining": String(remaining),
-        },
-      });
-    }
+    if (!success) return tooMany(reset, limit, remaining);
   } catch {
     // Fail open: a Redis outage should not take the site down.
   }

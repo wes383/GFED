@@ -31,7 +31,7 @@ export default function ScorePanel({ score, t }: Props) {
           <div className="mt-4 flex flex-wrap items-center gap-x-12 gap-y-6">
             <p className="flex items-baseline gap-3">
               <span className="text-[44px] leading-none font-semibold tracking-[-0.02em] tabular-nums text-text">
-                {score.total.toFixed(1)}
+                {score.total}
               </span>
               <span className="text-[13px] font-medium text-text-tertiary">
                 / 100
@@ -51,7 +51,7 @@ export default function ScorePanel({ score, t }: Props) {
                 >
                   <dt className="text-text-tertiary">{row.label}</dt>
                   <dd className="text-right tabular-nums text-text">
-                    {row.value === null ? "—" : row.value.toFixed(1)}
+                    {row.value === null ? "—" : Math.round(row.value)}
                   </dd>
                   <dd
                     aria-hidden

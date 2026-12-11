@@ -1,9 +1,14 @@
 import type { MetadataRoute } from "next";
-import { getAwards } from "@/lib/awards";
+import { getAwards, getList } from "@/lib/awards";
 import { LISTS } from "@/lib/lists";
 import { SITE_URL } from "@/lib/site";
+import { getPopularPeople } from "@/lib/tmdb";
 
 const url = (path: string) => `${SITE_URL}${path}`;
+
+/** Top entries per list; enough to cover the site's most important films. */
+const LIST_MOVIE_LIMIT = 500;
+const POPULAR_PERSON_PAGES = 5;
 
 export const revalidate = 3600;
 
@@ -36,5 +41,58 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // API is unavailable at build time.
   }
 
-  return [...staticRoutes, ...listRoutes, ...awardRoutes];
+  const [listPages, personPages] = await Promise.all([
+    Promise.all(
+      LISTS.map((list) =>
+        getList(list.slug, {
+          limit: LIST_MOVIE_LIMIT,
+          offset: 0,
+        }).catch(() => null),
+      ),
+    ),
+    Promise.all(
+      Array.from({ length: POPULAR_PERSON_PAGES }, (_, index) =>
+        getPopularPeople(index + 1).catch(() => null),
+      ),
+    ),
+  ]);
+
+  const seenMovies = new Set<string>();
+  const movieRoutes: MetadataRoute.Sitemap = [];
+  for (const list of listPages) {
+    for (const entry of list?.entries ?? []) {
+      const imdbId = entry.movie.imdb_id;
+      if (!imdbId || seenMovies.has(imdbId)) continue;
+      seenMovies.add(imdbId);
+      // The list API only exposes IMDb IDs; the movie page canonicalises each
+      // of these entries to its TMDB URL.
+      movieRoutes.push({
+        url: url(`/movie/${imdbId}`),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
+  }
+
+  const seenPeople = new Set<number>();
+  const personRoutes: MetadataRoute.Sitemap = [];
+  for (const page of personPages) {
+    for (const person of page?.results ?? []) {
+      if (seenPeople.has(person.id)) continue;
+      seenPeople.add(person.id);
+      personRoutes.push({
+        url: url(`/person/${person.id}`),
+        changeFrequency: "weekly",
+        priority: 0.5,
+      });
+    }
+  }
+
+  return [
+    ...staticRoutes,
+    ...listRoutes,
+    ...awardRoutes,
+    ...movieRoutes,
+    ...personRoutes,
+  ];
 }

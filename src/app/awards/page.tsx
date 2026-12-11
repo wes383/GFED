@@ -8,7 +8,22 @@ import { getI18n } from "@/lib/i18n";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return { title: t.awards.title };
+  const data = await getAwards().catch(() => null);
+  const description = data
+    ? fill(t.awards.subtitle, { n: data.awards.length })
+    : t.site.description;
+
+  return {
+    title: t.awards.title,
+    description,
+    alternates: { canonical: "/awards" },
+    openGraph: {
+      title: `${t.awards.title} · GFED`,
+      description,
+      type: "website",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function AwardsPage() {

@@ -1,4 +1,5 @@
 import { ShuffleIcon } from "lucide-react";
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import PopularMovies, {
   PopularMoviesSkeleton,
@@ -8,6 +9,24 @@ import { getI18n } from "@/lib/i18n";
 
 interface Props {
   searchParams: Promise<{ random?: string }>;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, t } = await getI18n();
+  const title = `GFED · ${t.home.heroTitle}`;
+
+  return {
+    title: { absolute: title },
+    description: t.home.heroSubtitle,
+    alternates: { canonical: "/" },
+    openGraph: {
+      title,
+      description: t.home.heroSubtitle,
+      type: "website",
+      locale: locale === "zh" ? "zh_CN" : "en_US",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function HomePage({ searchParams }: Props) {

@@ -17,6 +17,7 @@ const zh = {
     prev: "上一页",
     next: "下一页",
     pageOf: "第 {page} / {total} 页",
+    pageNumber: "第 {n} 页",
     viewAll: "查看全部",
     notFound: "页面不存在",
     backHome: "返回首页",
@@ -96,6 +97,7 @@ const zh = {
     credits: "{n} 部",
     creditsOne: "{n} 部",
     noCredits: "暂无作品记录",
+    description: "{name} 的人物资料、生平简介、作品年表与外部链接。",
   },
   lists: {
     eyebrow: "目录",
@@ -173,7 +175,7 @@ const zh = {
     classesWeights: "各类目权重",
     bodiesWeights: "各机构权重",
     gradeTitle: "评级与数据完整度",
-    gradeBody: "综合分按下列区间折算成评级：",
+    gradeBody: "综合分四舍五入为整数后，按下列区间折算成评级：",
     gradeHeader: "评级",
     rangeHeader: "综合分",
     noteCoverage:
@@ -215,6 +217,7 @@ const en: Dictionary = {
     prev: "Previous",
     next: "Next",
     pageOf: "Page {page} of {total}",
+    pageNumber: "Page {n}",
     viewAll: "View all",
     notFound: "Page not found",
     backHome: "Back home",
@@ -295,6 +298,7 @@ const en: Dictionary = {
     credits: "{n} films",
     creditsOne: "{n} film",
     noCredits: "No credits available",
+    description: "{name} — biography, filmography and links on GFED.",
   },
   lists: {
     eyebrow: "Index",
@@ -373,7 +377,8 @@ const en: Dictionary = {
     classesWeights: "Category weights",
     bodiesWeights: "Body weights",
     gradeTitle: "Grades and data coverage",
-    gradeBody: "The total converts to a grade by these ranges:",
+    gradeBody:
+      "The total is rounded to a whole number, then converted to a grade by these ranges:",
     gradeHeader: "Grade",
     rangeHeader: "Score",
     noteCoverage:

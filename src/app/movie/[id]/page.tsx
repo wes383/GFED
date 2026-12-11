@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowUpRightIcon } from "lucide-react";
 import AwardsPanel from "@/components/AwardsPanel";
 import FeedbackLink from "@/components/FeedbackLink";
 import HeroBackdrop from "@/components/HeroBackdrop";
 import HeroTone from "@/components/HeroTone";
+import JsonLd from "@/components/JsonLd";
 import MovieCard from "@/components/MovieCard";
 import Poster from "@/components/Poster";
 import RankingsPanel from "@/components/RankingsPanel";
@@ -20,6 +21,7 @@ import { getI18n, getLocale } from "@/lib/i18n";
 import { getMediaByImdbId } from "@/lib/mdblist";
 import type { Locale } from "@/lib/prefs";
 import { scoreMovie } from "@/lib/score";
+import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import {
   backdropUrl,
@@ -66,11 +68,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "GFED" };
   }
   const year = yearOf(movie.release_date);
-  return { title: year ? `${movie.title} (${year})` : movie.title };
+  const title = year ? `${movie.title} (${year})` : movie.title;
+  const description = movie.overview || undefined;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/movie/${movie.id}` },
+    openGraph: {
+      title,
+      description,
+      type: "video.movie",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function MoviePage({ params }: Props) {
   const [{ id }, { locale, t }] = await Promise.all([params, getI18n()]);
+
+  // IMDb URLs are aliases; send them to the canonical TMDB URL for good.
+  if (IMDB_ID.test(id)) {
+    const found = await findByImdbId(id, locale).catch(() => null);
+    if (found) permanentRedirect(`/movie/${found.id}`);
+  }
 
   const movie = await loadMovie(id, locale);
   const imdbId = movie?.imdb_id ?? (IMDB_ID.test(id) ? id : null);
@@ -155,6 +176,7 @@ export default async function MoviePage({ params }: Props) {
   const backdrop = backdropUrl(backdropPath, "original");
   const backdropLow = backdropUrl(backdropPath, "w780");
   const backdropProbe = backdropUrl(backdropPath, "w300");
+  const posterImage = posterUrl(movie?.poster_path ?? null, "w500");
 
   const certification = movie ? certificationOf(movie) : null;
   const writers = movie ? writersOf(movie) : [];
@@ -164,6 +186,61 @@ export default async function MoviePage({ params }: Props) {
   const keywords = movie?.keywords.keywords.slice(0, 8) ?? [];
   const related = movie ? relatedOf(movie) : [];
   const score = scoreMovie(profile, media);
+
+  const movieJsonLd: Record<string, unknown> | null = movie
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Movie",
+        name: movie.title,
+        ...(originalTitle ? { alternateName: originalTitle } : {}),
+        url: `${SITE_URL}/movie/${movie.id}`,
+        ...(posterImage ? { image: posterImage } : {}),
+        ...(movie.overview ? { description: movie.overview } : {}),
+        ...(movie.release_date ? { datePublished: movie.release_date } : {}),
+        ...(movie.runtime ? { duration: `PT${movie.runtime}M` } : {}),
+        ...(movie.genres.length > 0
+          ? { genre: movie.genres.map((genre) => genre.name) }
+          : {}),
+        ...(countries.length > 0 ? { countryOfOrigin: countries } : {}),
+        ...(director
+          ? {
+              director: {
+                "@type": "Person",
+                name: director.name,
+                url: `${SITE_URL}/person/${director.id}`,
+              },
+            }
+          : {}),
+        ...(movie.credits.cast.length > 0
+          ? {
+              actor: movie.credits.cast.slice(0, 8).map((member) => ({
+                "@type": "Person",
+                name: member.name,
+                url: `${SITE_URL}/person/${member.id}`,
+              })),
+            }
+          : {}),
+        ...(score.total !== null
+          ? {
+              review: {
+                "@type": "Review",
+                name: "GFED Score",
+                author: {
+                  "@type": "Organization",
+                  name: "GFED",
+                  url: SITE_URL,
+                },
+                reviewRating: {
+                  "@type": "Rating",
+                  ratingValue: score.total,
+                  bestRating: 100,
+                  worstRating: 0,
+                },
+              },
+            }
+          : {}),
+      }
+    : null;
 
   const details: [string, string][] = [];
   if (movie) {
@@ -212,6 +289,8 @@ export default async function MoviePage({ params }: Props) {
 
   return (
     <>
+      {movieJsonLd && <JsonLd data={movieJsonLd} />}
+
       {backdrop && backdropLow && backdropProbe && (
         <div
           data-hero-backdrop
@@ -232,7 +311,7 @@ export default async function MoviePage({ params }: Props) {
           <div className="sm:sticky sm:top-8 sm:self-start">
             <div className="relative aspect-[2/3] w-36 overflow-hidden rounded-md border border-border-subtle bg-surface-2 sm:w-full">
               <Poster
-                src={posterUrl(movie?.poster_path ?? null)}
+                src={posterImage}
                 alt={title}
                 sizes="(max-width: 640px) 144px, (max-width: 1024px) 176px, 236px"
                 priority

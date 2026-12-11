@@ -99,12 +99,13 @@ export async function generateMetadata({
   params,
   searchParams,
 }: Props): Promise<Metadata> {
-  const [{ slug }, { year, page, category }, { t }] = await Promise.all([
+  const [{ slug }, { year, page, category }, { locale, t }] = await Promise.all([
     params,
     searchParams,
     getI18n(),
   ]);
   const current = Math.max(1, Number(page) || 1);
+  const yearFilter = year && YEAR.test(year) ? year : undefined;
   const requested = category
     ? Array.isArray(category)
       ? category
@@ -113,12 +114,56 @@ export async function generateMetadata({
 
   const result = await loadWins(
     slug,
-    year && YEAR.test(year) ? year : undefined,
+    yearFilter,
     categoryKey(requested),
     current,
   );
+  if (!result) return { title: t.awards.title };
 
-  return { title: result?.detail.name ?? t.awards.title };
+  const selected = requested.filter((value) =>
+    (result.detail.categories ?? []).includes(value),
+  );
+  const categoryLabel =
+    selected.length > 0
+      ? `${categoryName(selected[0], locale)}${
+          selected.length > 1 ? ` +${selected.length - 1}` : ""
+        }`
+      : null;
+  const title = [
+    result.detail.name,
+    yearFilter,
+    categoryLabel,
+    current > 1 ? fill(t.common.pageNumber, { n: current }) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const query = new URLSearchParams();
+  if (yearFilter) query.set("year", yearFilter);
+  for (const value of selected) query.append("category", value);
+  if (current > 1) query.set("page", String(current));
+  const search = query.toString();
+
+  const description = [
+    fill(t.awards.records, { n: formatNumber(result.total, locale) }),
+    result.detail.first_year && result.detail.last_year
+      ? `${result.detail.first_year} – ${result.detail.last_year}`
+      : null,
+  ]
+    .filter(Boolean)
+    .join("  ·  ");
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/awards/${slug}${search ? `?${search}` : ""}` },
+    openGraph: {
+      title: `${title} · GFED`,
+      description,
+      type: "website",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function AwardPage({ params, searchParams }: Props) {

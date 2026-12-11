@@ -6,8 +6,20 @@ import { getI18n, getLocale } from "@/lib/i18n";
 import { LISTS } from "@/lib/lists";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { title } = (await getI18n()).t.lists;
-  return { title };
+  const { t } = await getI18n();
+  const title = t.lists.title;
+
+  return {
+    title,
+    description: t.lists.subtitle,
+    alternates: { canonical: "/lists" },
+    openGraph: {
+      title: `${title} · GFED`,
+      description: t.lists.subtitle,
+      type: "website",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function ListsPage() {

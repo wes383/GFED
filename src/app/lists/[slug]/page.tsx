@@ -10,7 +10,7 @@ import YearStep from "@/components/YearStep";
 import { getList } from "@/lib/awards";
 import { mapWithConcurrency } from "@/lib/concurrency";
 import { fill } from "@/lib/format";
-import { getI18n, getLocale } from "@/lib/i18n";
+import { getI18n } from "@/lib/i18n";
 import { getListMeta } from "@/lib/lists";
 import { findByImdbId, posterUrl } from "@/lib/tmdb";
 
@@ -21,10 +21,45 @@ interface Props {
   searchParams: Promise<{ edition?: string; page?: string }>;
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const [{ slug }, locale] = await Promise.all([params, getLocale()]);
+export async function generateMetadata({
+  params,
+  searchParams,
+}: Props): Promise<Metadata> {
+  const [{ slug }, { edition, page }, { locale, t }] = await Promise.all([
+    params,
+    searchParams,
+    getI18n(),
+  ]);
   const meta = getListMeta(slug);
-  return { title: meta?.title[locale] ?? "GFED" };
+  if (!meta) return { title: "GFED" };
+
+  const current = Math.max(1, Number(page) || 1);
+  const editionLabel = edition?.trim() || null;
+  const title = [
+    meta.title[locale],
+    editionLabel,
+    current > 1 ? fill(t.common.pageNumber, { n: current }) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const query = new URLSearchParams();
+  if (editionLabel) query.set("edition", editionLabel);
+  if (current > 1) query.set("page", String(current));
+  const search = query.toString();
+  const description = meta.description[locale];
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/lists/${slug}${search ? `?${search}` : ""}` },
+    openGraph: {
+      title: `${title} · GFED`,
+      description,
+      type: "website",
+    },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 export default async function ListPage({ params, searchParams }: Props) {

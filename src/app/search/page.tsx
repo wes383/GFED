@@ -4,7 +4,7 @@ import MovieCard from "@/components/MovieCard";
 import Pagination from "@/components/Pagination";
 import { fill, yearOf } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
-import { posterUrl, searchMovies } from "@/lib/tmdb";
+import { findByImdbId, posterUrl, searchMovies } from "@/lib/tmdb";
 
 interface Props {
   searchParams: Promise<{ q?: string; page?: string }>;
@@ -23,7 +23,9 @@ export default async function SearchPage({ searchParams }: Props) {
 
   // An exact IMDb ID is a lookup, not a text search.
   if (IMDB_ID.test(query)) {
-    redirect(`/movie/${query.toLowerCase()}`);
+    const imdbId = query.toLowerCase();
+    const found = await findByImdbId(imdbId, locale).catch(() => null);
+    redirect(found ? `/movie/${found.id}` : `/movie/${imdbId}`);
   }
 
   const current = Math.max(1, Number(page) || 1);

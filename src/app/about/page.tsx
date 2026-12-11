@@ -184,10 +184,12 @@ export default async function AboutPage() {
     );
 
   const gradeRows = GRADES.map((entry, index) => {
-    const upper = index === 0 ? 100 : GRADES[index - 1].min;
+    const upper = index === 0 ? 100 : GRADES[index - 1].min - 1;
     return [
       entry.grade,
-      entry.min === 0 ? `< ${upper}` : `${entry.min} – ${upper}`,
+      entry.min === 0
+        ? `< ${GRADES[index - 1].min}`
+        : `${entry.min} – ${upper}`,
     ] as [string, string];
   });
 

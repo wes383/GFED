@@ -430,6 +430,8 @@ body:has([data-hero-backdrop]) header a[aria-current="page"],
 body:has([data-hero-backdrop]) header a:not([aria-label="GFED"]):hover,
 body:has([data-hero-backdrop]) header button:is(:hover, :active) {
   background-color: var(--hero-header-hover-bg);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
 }
 
 /* One weak control makes all three controls on that side use the active
@@ -443,6 +445,8 @@ body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="wea
     --hero-header-bg-light,
     rgba(255, 255, 255, 0.72)
   );
+  --hero-header-glass-shadow: 0 2px 6px rgba(20, 21, 23, 0.14),
+    0 14px 32px -10px rgba(20, 21, 23, 0.42);
 }
 
 html.dark body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="weak"] {
@@ -453,12 +457,17 @@ html.dark body:has([data-hero-backdrop]) header [data-tone-region][data-hero-con
     --hero-header-bg-dark,
     rgba(0, 0, 0, 0.56)
   );
+  --hero-header-glass-shadow: 0 2px 6px rgba(0, 0, 0, 0.55),
+    0 18px 40px -10px rgba(0, 0, 0, 0.8);
 }
 
 body:has([data-hero-backdrop]) header :is(a, button)[data-tone-region][data-hero-contrast="weak"],
 body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="weak"] > :is(a, button) {
   background-color: var(--hero-header-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
   border-radius: var(--radius-sm);
+  box-shadow: var(--hero-header-glass-shadow);
 }
 
 body:has([data-hero-backdrop]) header :is(a, button)[data-tone-region][data-hero-contrast="weak"]:hover,

@@ -87,6 +87,13 @@ export interface TmdbPersonCredit {
   department?: string;
 }
 
+export interface TmdbPersonListResult {
+  page: number;
+  results: { id: number }[];
+  total_pages: number;
+  total_results: number;
+}
+
 export interface TmdbPersonDetail {
   id: number;
   name: string;
@@ -189,6 +196,10 @@ export function getPerson(id: number, locale: Locale) {
     },
     86400,
   );
+}
+
+export function getPopularPeople(page = 1) {
+  return request<TmdbPersonListResult>("/person/popular", { page }, 86400);
 }
 
 async function findImdb(imdbId: string, locale: Locale) {

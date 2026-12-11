@@ -210,12 +210,13 @@ export function scoreMovie(
     base === null
       ? acclaim
       : clamp(base + HONOUR_BONUS * (acclaim ?? 0), 0, 100);
+  const total = score === null ? null : Math.round(score);
   const dimensions =
     (audience ? 1 : 0) + (critic ? 1 : 0) + (hasHonours ? 1 : 0);
 
   return {
-    total: score,
-    grade: score === null ? null : gradeOf(score),
+    total,
+    grade: total === null ? null : gradeOf(total),
     audience: audience?.score ?? null,
     critic: critic?.score ?? null,
     acclaim,
