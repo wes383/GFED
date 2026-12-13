@@ -38,7 +38,7 @@ export default async function Header() {
           />
         </div>
 
-        <div className="ml-auto flex items-center gap-0.5 [&_svg]:stroke-[2.25] sm:gap-1">
+        <div className="ml-auto flex items-center gap-1 [&_svg]:stroke-[2.25] sm:gap-2">
           <HeaderSearch
             placeholder={t.search.placeholder}
             label={t.nav.search}
