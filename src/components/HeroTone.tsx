@@ -193,6 +193,14 @@ export default function HeroTone({ src }: { src: string }) {
     let cancelled = false;
     let frame = 0;
 
+    // The pending glass stays until sampling settles; from then on the header
+    // either keeps a computed background or drops it entirely.
+    delete document.body.dataset.heroReady;
+
+    const finish = () => {
+      document.body.dataset.heroReady = "true";
+    };
+
     const analyze = () => {
       if (cancelled || !image.complete || image.naturalWidth === 0) return;
 
@@ -347,7 +355,11 @@ export default function HeroTone({ src }: { src: string }) {
       }
     };
 
-    image.onload = analyze;
+    image.onload = () => {
+      analyze();
+      finish();
+    };
+    image.onerror = finish;
     image.src = src;
 
     const onResize = () => {
@@ -360,6 +372,7 @@ export default function HeroTone({ src }: { src: string }) {
       cancelled = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", onResize);
+      delete document.body.dataset.heroReady;
 
       for (const region of document.querySelectorAll<HTMLElement>(
         "header [data-tone-region]",

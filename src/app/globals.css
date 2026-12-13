@@ -478,6 +478,22 @@ body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="wea
   );
 }
 
+/* Until the backdrop has been sampled, header controls keep a neutral glass so
+   their labels stay readable on any artwork. Once sampling finishes the glass
+   is removed unless that side actually needs contrast support. */
+body:has([data-hero-backdrop]):not([data-hero-ready]) header :is(a, button)[data-tone-region],
+body:has([data-hero-backdrop]):not([data-hero-ready]) header [data-tone-region] > :is(a, button) {
+  background-color: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border-radius: var(--radius-sm);
+}
+
+html.dark body:has([data-hero-backdrop]):not([data-hero-ready]) header :is(a, button)[data-tone-region],
+html.dark body:has([data-hero-backdrop]):not([data-hero-ready]) header [data-tone-region] > :is(a, button) {
+  background-color: rgba(0, 0, 0, 0.56);
+}
+
 /* The expanded search field brings its own surface, so its controls keep the
    normal ink instead of the tone-matched header colours. */
 body:has([data-hero-backdrop]) header [role="search"] button {
