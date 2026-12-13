@@ -85,6 +85,14 @@ export default async function ListPage({ params, searchParams }: Props) {
     tmdb: await findByImdbId(entry.movie.imdb_id, locale).catch(() => null),
   }));
 
+  // Some lists start at #1001 (TSPDT's second half), so the range labels are
+  // shifted by the rank of the first entry on the first page.
+  const firstRank = list.entries[0]?.rank;
+  const rankOffset =
+    firstRank == null
+      ? 0
+      : Math.max(0, firstRank - 1 - (current - 1) * PAGE_SIZE);
+
   // Decade entries such as `2010s` sit between the years in the dropdown, so
   // they step into the first two years of the decade instead of by one year.
   const years = meta.annual
@@ -132,6 +140,7 @@ export default async function ListPage({ params, searchParams }: Props) {
                   total={list.total}
                   pageSize={PAGE_SIZE}
                   page={current}
+                  offset={rankOffset}
                   label={t.lists.rankJump}
                 />
               )}

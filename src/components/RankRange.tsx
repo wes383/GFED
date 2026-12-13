@@ -16,6 +16,8 @@ interface Props {
   total: number;
   pageSize: number;
   page: number;
+  /** Rank of the list's first entry; 1 for lists that start at #1. */
+  offset?: number;
   label: string;
 }
 
@@ -26,6 +28,7 @@ export default function RankRange({
   total,
   pageSize,
   page,
+  offset = 0,
   label,
 }: Props) {
   const router = useRouter();
@@ -33,8 +36,8 @@ export default function RankRange({
 
   const pages = Math.max(1, Math.ceil(total / pageSize));
   const ranges = Array.from({ length: pages }, (_, index) => {
-    const start = index * pageSize + 1;
-    const end = Math.min((index + 1) * pageSize, total);
+    const start = offset + index * pageSize + 1;
+    const end = Math.min(offset + (index + 1) * pageSize, offset + total);
     return { value: String(index + 1), label: `${start}–${end}` };
   });
 
