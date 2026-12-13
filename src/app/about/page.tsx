@@ -338,6 +338,7 @@ export default async function AboutPage() {
         <ul className={`mt-4 grid gap-2 ${body}`}>
           <li>{a.noteCoverage}</li>
           <li>{a.noteSources}</li>
+          <li>{a.noteUpdates}</li>
         </ul>
       </section>
 

@@ -194,6 +194,7 @@ const zh = {
     rangeHeader: "综合分",
     noteCoverage:
       "评分板块右侧会标注数据完整度：三个维度齐备且评分来源充足为「数据完整」，只有两个维度为「数据较全」，其余为「数据有限」。",
+    noteUpdates: "奖项与榜单数据通常每周更新。",
     noteSources:
       "平台评分来自 MDBList 对各平台公开评分的聚合，榜单与奖项数据由 GFED 整理维护，可能存在疏漏或错误。",
     awardClasses: {
@@ -411,6 +412,7 @@ const en: Dictionary = {
     rangeHeader: "Score",
     noteCoverage:
       "The score panel labels its coverage: full data when all three dimensions are present and enough rating sources agree, partial data when only two dimensions exist, limited data otherwise.",
+    noteUpdates: "Award and list data is refreshed weekly.",
     noteSources:
       "Platform ratings come from MDBList's aggregation of public scores; list and award data is maintained by GFED and may contain errors or omissions.",
     awardClasses: {
