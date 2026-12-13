@@ -12,9 +12,20 @@ import { mapWithConcurrency } from "@/lib/concurrency";
 import { fill } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
 import { getListMeta } from "@/lib/lists";
+import type { Locale } from "@/lib/prefs";
 import { findByImdbId, posterUrl } from "@/lib/tmdb";
+import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 60;
+
+/** Sections used by split lists such as Kinema Junpo's two annual top tens. */
+const SECTION_LABELS: Record<string, Record<Locale, string>> = {
+  "Japanese films": { zh: "日本电影", en: "Japanese films" },
+  "Foreign films": { zh: "外国电影", en: "Foreign films" },
+};
+
+/** Display order for split lists; unknown sections keep API order after these. */
+const SECTION_ORDER = ["Japanese films", "Foreign films"];
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -92,6 +103,33 @@ export default async function ListPage({ params, searchParams }: Props) {
     firstRank == null
       ? 0
       : Math.max(0, firstRank - 1 - (current - 1) * PAGE_SIZE);
+
+  // Split lists such as Kinema Junpo's two annual top tens are shown as
+  // separate blocks instead of interleaving their ranks.
+  const sections: {
+    key: string;
+    label: string | null;
+    items: typeof entries;
+  }[] = [];
+  for (const item of entries) {
+    const key = item.entry.section ?? "";
+    let group = sections.find((section) => section.key === key);
+    if (!group) {
+      group = {
+        key,
+        label: key ? (SECTION_LABELS[key]?.[locale] ?? key) : null,
+        items: [],
+      };
+      sections.push(group);
+    }
+    group.items.push(item);
+  }
+
+  sections.sort(
+    (a, b) =>
+      (SECTION_ORDER.indexOf(a.key) + 1 || 99) -
+      (SECTION_ORDER.indexOf(b.key) + 1 || 99),
+  );
 
   // Decade entries such as `2010s` sit between the years in the dropdown, so
   // they step into the first two years of the decade instead of by one year.
@@ -175,19 +213,40 @@ export default async function ListPage({ params, searchParams }: Props) {
         </header>
 
         <PendingDim>
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {entries.map(({ entry, tmdb }, index) => (
-              <MovieCard
-                key={`${entry.movie.imdb_id}-${entry.rank}`}
-                href={tmdb ? `/movie/${tmdb.id}` : `/movie/${entry.movie.imdb_id}`}
-                title={tmdb?.title ?? entry.movie.title}
-                meta={[entry.movie.year, entry.movie.director]
-                  .filter(Boolean)
-                  .join(" · ")}
-                poster={posterUrl(tmdb?.poster_path ?? null, "w342")}
-                badge={`#${entry.rank}`}
-                priority={index < 6}
-              />
+          <div className="mt-8 space-y-10">
+            {sections.map((section) => (
+              <section key={section.key || "all"}>
+                {section.label && (
+                  <h2 className="text-[13.5px] font-medium text-text">
+                    {section.label}
+                  </h2>
+                )}
+
+                <div
+                  className={cn(
+                    "grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6",
+                    section.label && "mt-4",
+                  )}
+                >
+                  {section.items.map(({ entry, tmdb }, index) => (
+                    <MovieCard
+                      key={`${entry.movie.imdb_id}-${entry.rank}`}
+                      href={
+                        tmdb
+                          ? `/movie/${tmdb.id}`
+                          : `/movie/${entry.movie.imdb_id}`
+                      }
+                      title={tmdb?.title ?? entry.movie.title}
+                      meta={[entry.movie.year, entry.movie.director]
+                        .filter(Boolean)
+                        .join(" · ")}
+                      poster={posterUrl(tmdb?.poster_path ?? null, "w342")}
+                      badge={`#${entry.rank}`}
+                      priority={section === sections[0] && index < 6}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </PendingDim>

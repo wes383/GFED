@@ -102,6 +102,34 @@ export const LISTS: ListMeta[] = [
     yearRange: "2008 – 2026",
   },
   {
+    slug: "bbc-21st-century-100",
+    title: {
+      zh: "BBC 二十一世纪百大佳片",
+      en: "The 21st Century's 100 Greatest Films",
+    },
+    description: {
+      zh: "BBC Culture 于 2016 年邀请全球影评人评选的二十一世纪最伟大影片。",
+      en: "BBC Culture's 2016 poll of critics worldwide for the greatest films of the 21st century.",
+    },
+    publisher: "BBC Culture",
+    editions: 1,
+    yearRange: "2016",
+  },
+  {
+    slug: "bbc-foreign-language-100",
+    title: {
+      zh: "BBC 百大外语片",
+      en: "The 100 Greatest Foreign-Language Films",
+    },
+    description: {
+      zh: "BBC Culture 于 2018 年邀请影评人评选的影史最佳外语片。",
+      en: "BBC Culture's 2018 critics' poll of the greatest foreign-language films.",
+    },
+    publisher: "BBC Culture",
+    editions: 1,
+    yearRange: "2018",
+  },
+  {
     slug: "nscf-top3",
     title: { zh: "美国影评人协会年度前三", en: "NSFC Best Picture Top 3" },
     description: {
@@ -111,6 +139,18 @@ export const LISTS: ListMeta[] = [
     publisher: "National Society of Film Critics",
     editions: 60,
     yearRange: "1966 – 2025",
+    annual: true,
+  },
+  {
+    slug: "kinema-junpo-best-ten",
+    title: { zh: "电影旬报年度十佳", en: "Kinema Junpo Best Ten" },
+    description: {
+      zh: "日本最权威的电影杂志《电影旬报》自 1924 年起评选的年度十佳，分日本电影与外国电影两组。",
+      en: "Kinema Junpo's annual top ten since 1924, split into Japanese and foreign films.",
+    },
+    publisher: "Kinema Junpo",
+    editions: 99,
+    yearRange: "1924 – 2025",
     annual: true,
   },
   {

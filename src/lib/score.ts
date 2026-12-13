@@ -62,6 +62,9 @@ export const LISTS: Record<string, ListConfig> = {
   "sight-and-sound-annual": { family: "ssa", weight: 0.25 },
   "cahiers-top10": { family: "cahiers", weight: 0.25 },
   "nscf-top3": { family: "nscf", weight: 0.25 },
+  "kinema-junpo-best-ten": { family: "kinema", weight: 0.3, scale: 10 },
+  "bbc-21st-century-100": { family: "bbc21", weight: 0.5 },
+  "bbc-foreign-language-100": { family: "bbcfl", weight: 0.5 },
 };
 
 /** Being listed at all is evidence; the curve only ranks how deep it sits. */

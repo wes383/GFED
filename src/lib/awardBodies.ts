@@ -141,6 +141,14 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     },
   },
   {
+    slug: "asian_film_awards",
+    name: { zh: "亚洲电影大奖", en: "Asian Film Awards" },
+    description: {
+      zh: "亚洲电影学院主办的年度奖项，覆盖全亚洲的影片与影人。",
+      en: "Pan-Asian awards presented by the Asian Film Academy.",
+    },
+  },
+  {
     slug: "blue_dragon_film_awards",
     name: { zh: "韩国青龙电影奖", en: "Blue Dragon Film Awards" },
     description: {
@@ -181,6 +189,14 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     },
   },
   {
+    slug: "independent_spirit_awards",
+    name: { zh: "美国独立精神奖", en: "Film Independent Spirit Awards" },
+    description: {
+      zh: "表彰美国独立电影的年度奖项，颁奖礼通常在奥斯卡前一天举行。",
+      en: "US awards for independent film, handed out the day before the Oscars.",
+    },
+  },
+  {
     slug: "sundance_film_festival",
     name: { zh: "圣丹斯电影节", en: "Sundance Film Festival" },
     description: {
@@ -210,6 +226,14 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     description: {
       zh: "西班牙语世界最重要的影展，最高奖为金贝壳奖。",
       en: "The Spanish-speaking world's leading festival, awarding the Golden Shell.",
+    },
+  },
+  {
+    slug: "karlovy_vary_film_festival",
+    name: { zh: "卡罗维发利国际电影节", en: "Karlovy Vary International Film Festival" },
+    description: {
+      zh: "捷克历史最悠久的国际 A 类电影节，最高奖为水晶地球仪奖。",
+      en: "The Czech Republic's A-list festival, awarding the Crystal Globe.",
     },
   },
   {

@@ -2,7 +2,7 @@ import type { Locale } from "./prefs";
 
 /**
  * Award categories come from the API in English only. This is an exact-match
- * map (489 entries, every category in the dataset) rather than generated
+ * map (504 entries, every category in the dataset) rather than generated
  * composition, because names like "Best Supporting Actress" cannot be built
  * word-by-word without producing unnatural Chinese.
  */
@@ -497,6 +497,29 @@ export const AWARD_CATEGORIES: Record<string, string> = {
   "Silver Goblet for Best Feature Film": "最佳影片银爵奖",
   "Best Written Low-budget Film": "最佳低成本影片剧本",
   "Special Jury Award (Screenplay)": "评审团特别奖（剧本）",
+
+  // Karlovy Vary International Film Festival
+  "Crystal Globe": "水晶地球仪奖",
+  "Main Prize": "主竞赛大奖",
+  "Grand Special Prize": "评委会特别大奖",
+  "East of the West Grand Prix": "东方之西大奖",
+  "East of the West Special Jury Prize": "东方之西评审团特别奖",
+  "Proxima Grand Prix": "Proxima 大奖",
+  "Proxima Special Jury Prize": "Proxima 评审团特别奖",
+  "Proxima Best Director": "Proxima 最佳导演",
+
+  // Film Independent Spirit Awards
+  "Best Feature": "最佳影片",
+  "Best Female Lead": "最佳女主角",
+  "Best Male Lead": "最佳男主角",
+  "Best Supporting Female": "最佳女配角",
+  "Best Supporting Male": "最佳男配角",
+  "Best First Screenplay": "最佳处女作剧本",
+  "Best Debut Performance": "最佳处女作表演",
+  "John Cassavetes Award": "约翰·卡萨维茨奖",
+
+  // Asian Film Awards
+  "Best Newcomer": "最佳新演员",
 };
 
 /** Localises an award category; unknown names fall through unchanged. */

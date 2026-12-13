@@ -22,6 +22,8 @@ interface Props {
 const SECTIONS: Record<string, Record<Locale, string>> = {
   top: { zh: "主榜", en: "Top" },
   "runner-up": { zh: "次选", en: "Runner-up" },
+  "Japanese films": { zh: "日本电影", en: "Japanese films" },
+  "Foreign films": { zh: "外国电影", en: "Foreign films" },
 };
 
 export default function RankingsPanel({ rankings, locale, t }: Props) {
