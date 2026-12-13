@@ -18,15 +18,19 @@ const ImageProxyContext = createContext<ImageProxyValue | null>(null);
 
 /**
  * Per-visit image fallback state. It lives in memory only, so a reload or a
- * new visit starts with direct TMDB images again.
+ * new visit starts with direct TMDB images again, unless the server already
+ * knows the visit comes from a region where those images are unreliable.
  */
 export default function ImageProxyProvider({
+  defaultUseProxy = false,
   children,
 }: {
+  defaultUseProxy?: boolean;
   children: ReactNode;
 }) {
-  const [useProxy, setUseProxy] = useState(false);
+  const [useProxy, setUseProxy] = useState(defaultUseProxy);
   const engageProxy = useCallback(() => setUseProxy(true), []);
+
   const value = useMemo(
     () => ({ useProxy, engageProxy }),
     [useProxy, engageProxy],

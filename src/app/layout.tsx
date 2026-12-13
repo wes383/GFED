@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_SC, Plus_Jakarta_Sans } from "next/font/google";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import HomeFooter from "@/components/HomeFooter";
@@ -57,6 +57,16 @@ export default async function RootLayout({
 }) {
   const [locale, store] = await Promise.all([getLocale(), cookies()]);
   const theme = store.get(THEME_COOKIE)?.value === "dark" ? "dark" : "";
+  const headerStore = await headers();
+  // TMDB's image host is unreliable from mainland China, so those visits start
+  // on the proxy instead of waiting for a failed direct request. Cloudflare's
+  // header comes first: behind its proxy Vercel only sees Cloudflare's IP.
+  const country = (
+    headerStore.get("cf-ipcountry") ??
+    headerStore.get("x-vercel-ip-country") ??
+    ""
+  ).toUpperCase();
+  const preferProxy = country === "CN";
   const t = getDictionary(locale);
   const website = {
     "@context": "https://schema.org",
@@ -73,7 +83,7 @@ export default async function RootLayout({
       className={`${inter.variable} ${plusJakarta.variable} ${notoSansSC.variable} ${theme}`}
     >
       <body className="flex min-h-screen flex-col bg-bg font-sans text-ui text-text antialiased">
-        <ImageProxyProvider>
+        <ImageProxyProvider defaultUseProxy={preferProxy}>
           <JsonLd data={website} />
           <a
             href="#content"

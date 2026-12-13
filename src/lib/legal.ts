@@ -36,7 +36,7 @@ const FEEDBACK_FORM = "https://tally.so/r/0Vxljy";
 const zh: LegalTexts = {
   privacy: {
     title: "隐私政策",
-    updated: "最后更新与生效日期：2026 年 12 月 12 日",
+    updated: "最后更新与生效日期：2026 年 12 月 13 日",
     intro: [
       "GFED（以下简称「本站」或「我们」）是一款电影资料与评价索引网站。我们重视你的个人信息与隐私保护，并依据适用的法律法规处理你的个人信息。",
       "本政策说明你在访问或使用本站时，我们如何收集、使用、存储、共享和保护相关信息，以及你依法享有的权利。请在使用本站前仔细阅读并充分理解本政策。",
@@ -113,7 +113,7 @@ const zh: LegalTexts = {
         items: [
           "Tally：本站的意见反馈表单由 Tally 提供。你提交反馈时，表单内容、IP 地址及浏览器信息由 Tally 按其隐私政策处理，并向我们提供反馈内容。",
           "TMDB：本站的影片海报与剧照由 image.tmdb.org 直接向你的浏览器提供。加载图片时，你的 IP 地址、User-Agent 等请求信息会发送至 TMDB。本站服务端亦调用 TMDB API 获取影片资料。",
-          "wsrv.nl：当 TMDB 图片直连失败时，本站会改用 wsrv.nl 图片代理加载海报、剧照和人物头像。此时你的 IP 地址、User-Agent、所请求的图片地址等请求信息会发送至 wsrv.nl，由其按自身隐私政策处理。该代理仅在直连失败后启用。",
+          "wsrv.nl：当 TMDB 图片直连失败，或检测到你的访问来自图片访问受限的地区（如中国大陆）时，本站会使用 wsrv.nl 图片代理加载海报、剧照和人物头像。此时你的 IP 地址、User-Agent、所请求的图片地址等请求信息会发送至 wsrv.nl，由其按自身隐私政策处理。该代理仅在直连失败或上述地区访问时启用。",
           "MDBList 与 Supabase：本站服务端分别调用其接口获取公开评分、榜单与奖项数据。该等请求不包含你的个人信息，我们不会向其传输访客信息。",
           "Upstash：本站使用 Upstash Redis 存储短期限流计数和影片评分缓存。限流计数包含请求来源的 IP 地址，仅在对应限流窗口内有效；评分缓存不包含你的个人信息。Upstash 作为基础设施服务商，按其自身隐私政策处理相关数据。",
           "法律要求：根据法律法规、司法或行政机关的强制性要求，或为保护本站、用户及公众的合法权益所必需时，我们可能依法提供必要信息。",
@@ -288,7 +288,7 @@ const zh: LegalTexts = {
 const en: LegalTexts = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated and effective: 12 December 2026",
+    updated: "Last updated and effective: 13 December 2026",
     intro: [
       "GFED (the “Site”, “we”, “us” or “our”) is a film data and ratings index. We respect your privacy and process personal information in accordance with applicable laws and regulations.",
       "This Privacy Policy explains how we collect, use, store, share and protect information when you access or use the Site, and the rights you have under applicable law. Please read it carefully before using the Site.",
@@ -370,7 +370,7 @@ const en: LegalTexts = {
         items: [
           "Tally: The Site's feedback form is provided by Tally. When you submit feedback, the form content, IP address and browser information are processed by Tally under its own privacy policy, and the feedback content is made available to us.",
           "TMDB: Film posters and stills on the Site are served directly to your browser by image.tmdb.org. When these images load, request information such as your IP address and User-Agent is sent to TMDB. Our servers also call the TMDB API to retrieve film data.",
-          "wsrv.nl: When a TMDB image cannot be loaded directly, the Site may load posters, stills and profile photos through the wsrv.nl image proxy. In that case, request information such as your IP address, User-Agent and the requested image URL is sent to wsrv.nl and processed under its own privacy policy. The proxy is only used after a direct load fails.",
+          "wsrv.nl: When a TMDB image cannot be loaded directly, or when your visit is detected as coming from a region where those images are unreliable (such as mainland China), the Site may load posters, stills and profile photos through the wsrv.nl image proxy. In that case, request information such as your IP address, User-Agent and the requested image URL is sent to wsrv.nl and processed under its own privacy policy. The proxy is only used after a direct load fails or for visits from those regions.",
           "MDBList and Supabase: Our servers call their APIs to retrieve public ratings, list rankings and award data. These requests do not contain your personal information, and we do not transmit visitor information to them.",
           "Upstash: The Site uses Upstash Redis to store short-lived rate-limit counters and film rating caches. Rate-limit counters contain the requesting IP address and remain valid only for the relevant rate-limit window; rating caches do not contain your personal information. Upstash processes the relevant data as an infrastructure provider under its own privacy policy.",
           "Legal requirements: We may disclose necessary information where required by laws, regulations or mandatory orders of judicial or administrative authorities, or where necessary to protect the lawful rights and interests of the Site, our users or the public.",
