@@ -21,24 +21,31 @@ interface Props {
 export default function HeroBackdrop({ low, high }: Props) {
   const { useProxy, engageProxy } = useImageProxy();
   const [loaded, setLoaded] = useState(false);
+  const [loadedViaProxy, setLoadedViaProxy] = useState(false);
   const [failed, setFailed] = useState(false);
   const highRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     setLoaded(false);
+    setLoadedViaProxy(false);
     setFailed(false);
   }, [high]);
 
-  const useProxied = useProxy && !loaded;
-  const lowSrc = useProxy ? proxiedImage(low) : low;
+  // Once a layer arrives through the proxy it stays there; flipping back to the
+  // direct host after loading is what made the artwork flash.
+  const useProxied = loadedViaProxy || (useProxy && !loaded);
+  const lowSrc = useProxied ? proxiedImage(low) : low;
   const highSrc = useProxied ? proxiedImage(high) : high;
 
   useEffect(() => {
     // A cached original can finish before hydration, in which case onLoad
     // never fires and the high-resolution layer would stay invisible.
     const image = highRef.current;
-    if (image?.complete && image.naturalWidth > 0) setLoaded(true);
-  }, [highSrc]);
+    if (image?.complete && image.naturalWidth > 0) {
+      setLoaded(true);
+      setLoadedViaProxy(useProxied);
+    }
+  }, [highSrc, useProxied]);
 
   return (
     <>
@@ -58,7 +65,10 @@ export default function HeroBackdrop({ low, high }: Props) {
           alt=""
           fill
           sizes="100vw"
-          onLoad={() => setLoaded(true)}
+          onLoad={() => {
+            setLoaded(true);
+            setLoadedViaProxy(useProxied);
+          }}
           onError={() => {
             // A single failure switches the whole visit to the proxy.
             if (useProxied) {

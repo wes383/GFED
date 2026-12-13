@@ -15,10 +15,12 @@ interface Props {
 export default function Poster({ src, alt, sizes, priority }: Props) {
   const { useProxy, engageProxy } = useImageProxy();
   const [loaded, setLoaded] = useState(false);
+  const [loadedViaProxy, setLoadedViaProxy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setLoaded(false);
+    setLoadedViaProxy(false);
     setFailed(false);
   }, [src]);
 
@@ -36,7 +38,9 @@ export default function Poster({ src, alt, sizes, priority }: Props) {
     );
   }
 
-  const useProxied = useProxy && !loaded;
+  // A poster that arrived through the proxy stays on it; otherwise the URL
+  // would flip back to the direct host the moment loading finishes.
+  const useProxied = loadedViaProxy || (useProxy && !loaded);
   const url = useProxied ? proxiedImage(src) : src;
 
   return (
@@ -47,7 +51,10 @@ export default function Poster({ src, alt, sizes, priority }: Props) {
       fill
       sizes={sizes}
       priority={priority}
-      onLoad={() => setLoaded(true)}
+      onLoad={() => {
+        setLoaded(true);
+        setLoadedViaProxy(useProxied);
+      }}
       onError={() => {
         // A single failure switches the whole visit to the proxy.
         if (useProxied) {

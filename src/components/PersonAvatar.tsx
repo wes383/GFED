@@ -14,6 +14,7 @@ export default function PersonAvatar({
 }) {
   const { useProxy, engageProxy } = useImageProxy();
   const [loaded, setLoaded] = useState(false);
+  const [loadedViaProxy, setLoadedViaProxy] = useState(false);
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -24,7 +25,8 @@ export default function PersonAvatar({
     );
   }
 
-  const useProxied = useProxy && !loaded;
+  // Keep avatars that arrived through the proxy on it after loading.
+  const useProxied = loadedViaProxy || (useProxy && !loaded);
 
   return (
     <div className="relative size-10 shrink-0 overflow-hidden rounded-full bg-surface-2">
@@ -34,7 +36,10 @@ export default function PersonAvatar({
         alt=""
         fill
         sizes="40px"
-        onLoad={() => setLoaded(true)}
+        onLoad={() => {
+          setLoaded(true);
+          setLoadedViaProxy(useProxied);
+        }}
         onError={() => {
           // A single failure switches the whole visit to the proxy.
           if (useProxied) {
