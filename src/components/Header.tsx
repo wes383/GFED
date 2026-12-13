@@ -16,7 +16,7 @@ export default async function Header() {
             href="/"
             aria-label="GFED"
             data-tone-region="logo"
-            className="-ml-2 rounded-sm py-1.5 pr-1.5 pl-2 font-logo text-[13px] font-semibold text-text outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:py-1 sm:pr-2"
+            className="-ml-2 flex h-9 items-center rounded-sm pr-1.5 pl-2 font-logo text-[13px] font-semibold text-text outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:h-7 sm:pr-2"
           >
             GFED
           </Link>
