@@ -44,11 +44,12 @@ export async function getMediaByImdbId(
   // Ratings are an optional enrichment; a missing key degrades to "no data".
   if (!apiKey) return null;
 
+  // Crawlers skip ratings entirely. Most of what they fetch is long-tail and
+  // not cached anyway, so the lookup would only spend a Redis command.
+  if (cacheOnly) return null;
+
   // Without Redis, keep the existing fetch cache with a longer lifetime.
   if (!redis) {
-    // There is no separate cache to read here, so crawlers are skipped
-    // entirely rather than risking an upstream call.
-    if (cacheOnly) return null;
     const res = await fetch(`${BASE}/imdb/movie/${imdbId}/?apikey=${apiKey}`, {
       next: { revalidate: CACHE_TTL_SECONDS },
     });
@@ -62,9 +63,6 @@ export async function getMediaByImdbId(
   try {
     const cached = await redis.get<MdblistMedia>(cacheKey);
     if (cached && Array.isArray(cached.ratings)) return cached;
-
-    // Crawlers read cached ratings only, so their traffic never spends quota.
-    if (cacheOnly) return null;
 
     // Count only real upstream calls, not cached page views.
     const dailyKey = budgetKey();
