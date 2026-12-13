@@ -11,7 +11,7 @@ export default async function Header() {
   return (
     <header className="relative z-40 bg-bg">
       <div className="shell flex h-14 items-center gap-2">
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div data-header-left className="flex items-center gap-1 sm:gap-2">
           <Link
             href="/"
             aria-label="GFED"

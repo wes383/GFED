@@ -489,3 +489,21 @@ body:has([data-hero-backdrop]) header [role="search"] button:is(:hover, :active)
   color: var(--text);
   background-color: var(--surface-3);
 }
+
+/* iOS Safari zooms the page when a focused field is smaller than 16px, so
+   every mobile form control is lifted to 16px. Desktop sizes are unchanged. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* On phones the expanded search takes the full width of the bar, so the
+   logo, awards and lists controls step aside while it is open. */
+@media (max-width: 639px) {
+  header:has([role="search"]) [data-header-left] {
+    display: none;
+  }
+}
