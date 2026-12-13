@@ -60,13 +60,15 @@ export default async function RootLayout({
   const headerStore = await headers();
   // TMDB's image host is unreliable from mainland China, so those visits start
   // on the proxy instead of waiting for a failed direct request. Cloudflare's
-  // header comes first: behind its proxy Vercel only sees Cloudflare's IP.
+  // header comes first: behind its proxy Vercel only sees Cloudflare's IP. An
+  // unknown country is treated the same way, otherwise hosts without a geo
+  // header (local dev, other platforms) would flash while switching.
   const country = (
     headerStore.get("cf-ipcountry") ??
     headerStore.get("x-vercel-ip-country") ??
     ""
   ).toUpperCase();
-  const preferProxy = country === "CN";
+  const preferProxy = country === "CN" || country === "";
   const t = getDictionary(locale);
   const website = {
     "@context": "https://schema.org",
