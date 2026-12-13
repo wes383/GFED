@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { IMAGE_RETRIES, proxiedImage, retriedImage } from "@/lib/images";
+import { proxiedImage } from "@/lib/images";
 import { useImageProxy } from "./ImageProxyProvider";
 
 interface Props {
@@ -14,21 +14,13 @@ interface Props {
 
 export default function Poster({ src, alt, sizes, priority }: Props) {
   const { useProxy, engageProxy } = useImageProxy();
-  const [retries, setRetries] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [proxyMode, setProxyMode] = useState(false);
 
   useEffect(() => {
-    setRetries(0);
     setLoaded(false);
     setFailed(false);
-    setProxyMode(false);
   }, [src]);
-
-  useEffect(() => {
-    if (useProxy && !loaded) setProxyMode(true);
-  }, [useProxy, loaded]);
 
   if (!src || failed) {
     return (
@@ -44,16 +36,12 @@ export default function Poster({ src, alt, sizes, priority }: Props) {
     );
   }
 
-  const useProxied = proxyMode || (useProxy && !loaded);
-  const url = useProxied
-    ? proxiedImage(src)
-    : retries > 0
-      ? retriedImage(src, retries)
-      : src;
+  const useProxied = useProxy && !loaded;
+  const url = useProxied ? proxiedImage(src) : src;
 
   return (
     <Image
-      key={`${useProxied ? "proxy" : "direct"}-${retries}`}
+      key={useProxied ? "proxy" : "direct"}
       src={url}
       alt={alt}
       fill
@@ -61,12 +49,9 @@ export default function Poster({ src, alt, sizes, priority }: Props) {
       priority={priority}
       onLoad={() => setLoaded(true)}
       onError={() => {
+        // A single failure switches the whole visit to the proxy.
         if (useProxied) {
           setFailed(true);
-          return;
-        }
-        if (retries < IMAGE_RETRIES) {
-          setRetries((current) => current + 1);
           return;
         }
         engageProxy();

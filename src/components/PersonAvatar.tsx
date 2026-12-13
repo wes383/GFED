@@ -12,7 +12,7 @@ export default function PersonAvatar({
   src: string | null;
   name: string;
 }) {
-  const { useProxy } = useImageProxy();
+  const { useProxy, engageProxy } = useImageProxy();
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -24,15 +24,25 @@ export default function PersonAvatar({
     );
   }
 
+  const useProxied = useProxy && !loaded;
+
   return (
     <div className="relative size-10 shrink-0 overflow-hidden rounded-full bg-surface-2">
       <Image
-        src={useProxy && !loaded ? proxiedImage(src) : src}
+        key={useProxied ? "proxy" : "direct"}
+        src={useProxied ? proxiedImage(src) : src}
         alt=""
         fill
         sizes="40px"
         onLoad={() => setLoaded(true)}
-        onError={() => setFailed(true)}
+        onError={() => {
+          // A single failure switches the whole visit to the proxy.
+          if (useProxied) {
+            setFailed(true);
+            return;
+          }
+          engageProxy();
+        }}
         className="object-cover"
       />
     </div>

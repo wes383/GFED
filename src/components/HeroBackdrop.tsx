@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { IMAGE_RETRIES, proxiedImage, retriedImage } from "@/lib/images";
+import { proxiedImage } from "@/lib/images";
 import { cn } from "@/lib/utils";
 import { useImageProxy } from "./ImageProxyProvider";
 
@@ -20,30 +20,18 @@ interface Props {
  */
 export default function HeroBackdrop({ low, high }: Props) {
   const { useProxy, engageProxy } = useImageProxy();
-  const [retries, setRetries] = useState(0);
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [proxyMode, setProxyMode] = useState(false);
   const highRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    setRetries(0);
     setLoaded(false);
     setFailed(false);
-    setProxyMode(false);
   }, [high]);
 
-  useEffect(() => {
-    if (useProxy && !loaded) setProxyMode(true);
-  }, [useProxy, loaded]);
-
-  const useProxied = proxyMode || (useProxy && !loaded);
+  const useProxied = useProxy && !loaded;
   const lowSrc = useProxy ? proxiedImage(low) : low;
-  const highSrc = useProxied
-    ? proxiedImage(high)
-    : retries > 0
-      ? retriedImage(high, retries)
-      : high;
+  const highSrc = useProxied ? proxiedImage(high) : high;
 
   useEffect(() => {
     // A cached original can finish before hydration, in which case onLoad
@@ -65,19 +53,16 @@ export default function HeroBackdrop({ low, high }: Props) {
       {!failed && (
         <Image
           ref={highRef}
-          key={`${useProxied ? "proxy" : "direct"}-${retries}`}
+          key={useProxied ? "proxy" : "direct"}
           src={highSrc}
           alt=""
           fill
           sizes="100vw"
           onLoad={() => setLoaded(true)}
           onError={() => {
+            // A single failure switches the whole visit to the proxy.
             if (useProxied) {
               setFailed(true);
-              return;
-            }
-            if (retries < IMAGE_RETRIES) {
-              setRetries((current) => current + 1);
               return;
             }
             engageProxy();
