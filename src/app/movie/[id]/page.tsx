@@ -22,6 +22,7 @@ import { isCrawlerRequest } from "@/lib/crawler";
 import { fill, yearOf } from "@/lib/format";
 import { getI18n, getLocale } from "@/lib/i18n";
 import { getMediaByImdbId } from "@/lib/mdblist";
+import { loadMovie } from "@/lib/movieData";
 import type { Locale } from "@/lib/prefs";
 import { scoreMovie } from "@/lib/score";
 import { SITE_URL } from "@/lib/site";
@@ -30,7 +31,6 @@ import {
   backdropUrl,
   findByImdbId,
   findTitleKind,
-  getMovie,
   posterUrl,
   type TmdbMovieDetail,
 } from "@/lib/tmdb";
@@ -48,20 +48,6 @@ const STATUS_LABELS: Record<string, Record<Locale, string>> = {
 
 interface Props {
   params: Promise<{ id: string }>;
-}
-
-async function loadMovie(id: string, locale: Locale) {
-  try {
-    if (IMDB_ID.test(id)) {
-      const found = await findByImdbId(id, locale);
-      return found ? await getMovie(found.id, locale) : null;
-    }
-    const tmdbId = Number(id);
-    if (!Number.isInteger(tmdbId)) return null;
-    return await getMovie(tmdbId, locale);
-  } catch {
-    return null;
-  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

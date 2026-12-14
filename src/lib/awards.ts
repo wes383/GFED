@@ -1,3 +1,5 @@
+import { unstable_cache } from "next/cache";
+
 const BASE =
   process.env.AWARDS_API_BASE ??
   "https://fxorvldvwsivvlrovxqx.supabase.co/functions/v1/api";
@@ -161,9 +163,16 @@ async function request<T>(
   return res.json() as Promise<T>;
 }
 
-export function getMovieProfile(imdbId: string) {
-  return request<MovieProfile>(`/movies/${imdbId}`);
-}
+/**
+ * Also caches the 404 answer as `null`: `fetch` only persists 200 responses, so
+ * without this every render of a film missing from the awards database would
+ * query Supabase again.
+ */
+export const getMovieProfile = unstable_cache(
+  (imdbId: string) => request<MovieProfile>(`/movies/${imdbId}`),
+  ["movie-profile"],
+  { revalidate: 3600 },
+);
 
 /** Picks a random film; must bypass the shared cache so every visit differs. */
 export async function getRandomMovie(): Promise<string | null> {

@@ -2,12 +2,11 @@ import { ImageResponse } from "next/og";
 import { getMovieProfile } from "@/lib/awards";
 import { yearOf } from "@/lib/format";
 import { getMediaByImdbId } from "@/lib/mdblist";
+import { loadMovie } from "@/lib/movieData";
 import { OG_FONT, OG_FONTS } from "@/lib/og";
 import { scoreMovie } from "@/lib/score";
 import {
   backdropUrl,
-  findByImdbId,
-  getMovie,
   posterUrl,
   type TmdbMovieDetail,
 } from "@/lib/tmdb";
@@ -23,29 +22,13 @@ const TEXT = "#f2f3f5";
 const MUTED = "#a4a9b0";
 const FAINT = "#7b8087";
 
-const IMDB_ID = /^tt\d{7,9}$/i;
-
-async function loadMovie(id: string) {
-  try {
-    if (IMDB_ID.test(id)) {
-      const found = await findByImdbId(id, "en");
-      return found ? await getMovie(found.id, "en") : null;
-    }
-    const tmdbId = Number(id);
-    if (!Number.isInteger(tmdbId)) return null;
-    return await getMovie(tmdbId, "en");
-  } catch {
-    return null;
-  }
-}
-
 export default async function Image({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const movie = await loadMovie(id);
+  const movie = await loadMovie(id, "en");
 
   if (!movie) {
     return new ImageResponse(<FallbackCard />, { ...size, fonts: OG_FONTS });

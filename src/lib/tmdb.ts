@@ -170,6 +170,17 @@ export interface TmdbTitleMatch {
   title: string;
 }
 
+/** Carries the upstream status so callers can tell "missing" from "outage". */
+export class TmdbRequestError extends Error {
+  readonly status: number;
+
+  constructor(status: number, path: string) {
+    super(`TMDB request failed with ${status}: ${path}`);
+    this.name = "TmdbRequestError";
+    this.status = status;
+  }
+}
+
 async function request<T>(
   path: string,
   params: Record<string, string | number | undefined>,
@@ -192,7 +203,7 @@ async function request<T>(
     next: { revalidate },
   });
   if (!res.ok) {
-    throw new Error(`TMDB request failed with ${res.status}: ${path}`);
+    throw new TmdbRequestError(res.status, path);
   }
   return res.json() as Promise<T>;
 }

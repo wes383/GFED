@@ -2,6 +2,8 @@ import { redis } from "./redis";
 
 const BASE = "https://api.mdblist.com";
 const CACHE_TTL_SECONDS = 24 * 60 * 60;
+/** Shorter than a hit: the film may gain ratings later. */
+const MISS_TTL_SECONDS = 6 * 60 * 60;
 const DAILY_CALL_BUDGET = 900;
 const CACHE_PREFIX = "gfed:mdb:rating:";
 const BUDGET_PREFIX = "gfed:mdb:calls:";
@@ -26,11 +28,18 @@ function budgetKey() {
   return `${BUDGET_PREFIX}${new Date().toISOString().slice(0, 10)}`;
 }
 
+/** Marks a film MDBList has no ratings for, so the miss is not re-requested. */
+const MISS_SENTINEL = { missing: true } as const;
+type CachedRating = MdblistMedia | typeof MISS_SENTINEL;
+
 async function fetchMedia(imdbId: string, key: string) {
   const res = await fetch(`${BASE}/imdb/movie/${imdbId}/?apikey=${key}`, {
     cache: "no-store",
   });
-  if (!res.ok) return null;
+  // A 404 is a definitive answer. Rate limits and outages throw instead so the
+  // failure is never cached.
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`MDBList request failed with ${res.status}`);
 
   const data = (await res.json()) as MdblistMedia;
   return Array.isArray(data.ratings) ? data : null;
@@ -61,8 +70,11 @@ export async function getMediaByImdbId(
 
   const cacheKey = `${CACHE_PREFIX}${imdbId}`;
   try {
-    const cached = await redis.get<MdblistMedia>(cacheKey);
-    if (cached && Array.isArray(cached.ratings)) return cached;
+    const cached = await redis.get<CachedRating>(cacheKey);
+    if (cached) {
+      if ("missing" in cached) return null;
+      if (Array.isArray(cached.ratings)) return cached;
+    }
 
     // Count only real upstream calls, not cached page views.
     const dailyKey = budgetKey();
@@ -71,7 +83,12 @@ export async function getMediaByImdbId(
     if (used > DAILY_CALL_BUDGET) return null;
 
     const data = await fetchMedia(imdbId, apiKey);
-    if (!data) return null;
+    if (!data) {
+      // Remember the miss so repeated views of the same film do not spend the
+      // daily budget again.
+      await redis.set(cacheKey, MISS_SENTINEL, { ex: MISS_TTL_SECONDS });
+      return null;
+    }
 
     await redis.set(cacheKey, data, { ex: CACHE_TTL_SECONDS });
     return data;
