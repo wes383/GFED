@@ -40,10 +40,16 @@ export default async function ListsPage() {
             href={`/lists/${list.slug}`}
             title={list.title[locale]}
             description={list.description[locale]}
-            meta={`${fill(
-              list.editions === 1 ? t.lists.editionsOne : t.lists.editions,
-              { n: list.editions },
-            )} · ${list.yearRange}`}
+            meta={
+              list.annual
+                ? list.yearRange
+                : `${fill(
+                    list.editions === 1
+                      ? t.lists.editionsOne
+                      : t.lists.editions,
+                    { n: list.editions },
+                  )} · ${list.yearRange}`
+            }
           />
         ))}
       </ul>
