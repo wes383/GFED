@@ -191,8 +191,21 @@ export default async function MoviePage({ params }: Props) {
   const awards = profile?.awards ?? [];
   const rankings = profile?.rankings ?? [];
   const backdropPath = movie?.backdrop_path ?? null;
-  const backdrop = backdropUrl(backdropPath, "original");
-  const backdropLow = backdropUrl(backdropPath, "w780");
+  // Only TMDB's documented sizes are used: w780 and w1280 for normal screens,
+  // and the original once the viewport needs more than 1280 pixels of artwork.
+  // TMDB does not report the original's width, so its descriptor simply has to
+  // beat 1280 for the browser to prefer it on wider screens.
+  const backdropCandidates = [
+    { width: 780, size: "w780" },
+    { width: 1280, size: "w1280" },
+    { width: 3840, size: "original" },
+  ]
+    .map(({ width, size }) => ({ width, src: backdropUrl(backdropPath, size) }))
+    .filter(
+      (candidate): candidate is { width: number; src: string } =>
+        candidate.src !== null,
+    );
+  const backdropLow = backdropUrl(backdropPath, "w300");
   const backdropProbe = backdropUrl(backdropPath, "w300");
   const posterImage = posterUrl(movie?.poster_path ?? null, "w500");
 
@@ -356,12 +369,12 @@ export default async function MoviePage({ params }: Props) {
     <>
       {movieJsonLd && <JsonLd data={movieJsonLd} />}
 
-      {backdrop && backdropLow && backdropProbe && (
+      {backdropCandidates.length > 0 && backdropLow && backdropProbe && (
         <div
           data-hero-backdrop
           className="relative -mt-14 h-[calc(clamp(220px,34vw,520px)_+_3.5rem)] overflow-hidden bg-bg lg:h-[calc(60vh_+_3.5rem)]"
         >
-          <HeroBackdrop low={backdropLow} high={backdrop} />
+          <HeroBackdrop low={backdropLow} high={backdropCandidates} />
           <HeroTone src={backdropProbe} />
         </div>
       )}
@@ -369,7 +382,7 @@ export default async function MoviePage({ params }: Props) {
       <article
         className={cn(
           "shell relative z-10 py-8 sm:py-12",
-          backdrop && "-mt-14 sm:-mt-20",
+          backdropCandidates.length > 0 && "-mt-14 sm:-mt-20",
         )}
       >
         <div className="grid gap-8 sm:grid-cols-[176px_minmax(0,1fr)] sm:gap-10 lg:grid-cols-[236px_minmax(0,1fr)] lg:gap-14">
