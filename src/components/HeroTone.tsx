@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { proxiedImage } from "@/lib/images";
-import { useImageProxy } from "./ImageProxyProvider";
 
 const SAMPLE_WIDTH = 24;
 const SAMPLE_HEIGHT = 12;
@@ -188,8 +187,6 @@ function requiredAlpha(
  * whose opacity is computed from the side's darkest/brightest backdrop pixel.
  */
 export default function HeroTone({ src }: { src: string }) {
-  const { useProxy } = useImageProxy();
-
   useEffect(() => {
     const image = new Image();
     image.crossOrigin = "anonymous";
@@ -364,7 +361,11 @@ export default function HeroTone({ src }: { src: string }) {
       finish();
     };
     image.onerror = finish;
-    image.src = useProxy ? proxiedImage(src) : src;
+    // The sample always goes through the proxy: TMDB's image host drops the
+    // CORS header on some responses, which would make the pixel read fail and
+    // leave the header with its default grey ink. The visible artwork keeps
+    // using whichever host the visitor needs.
+    image.src = proxiedImage(src);
 
     const onResize = () => {
       cancelAnimationFrame(frame);
@@ -387,7 +388,7 @@ export default function HeroTone({ src }: { src: string }) {
         region.style.removeProperty("--hero-header-bg-dark");
       }
     };
-  }, [src, useProxy]);
+  }, [src]);
 
   return null;
 }
