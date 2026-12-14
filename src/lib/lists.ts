@@ -62,6 +62,21 @@ export const LISTS: ListMeta[] = [
     annual: true,
   },
   {
+    slug: "film-comment-year-end",
+    title: {
+      zh: "Film Comment 年度影评人榜单",
+      en: "Film Comment Year-End Critics' Poll",
+    },
+    description: {
+      zh: "美国《电影评论》杂志每年邀请影评人投票选出的年度佳片，分已发行与未发行两部分。",
+      en: "Film Comment's annual critics' poll of the year's best films, split into released and undistributed titles.",
+    },
+    publisher: "Film Comment",
+    editions: 26,
+    yearRange: "2000 – 2026",
+    annual: true,
+  },
+  {
     slug: "afi-100",
     title: { zh: "AFI 百年百大", en: "AFI's 100 Years…100 Movies" },
     description: {

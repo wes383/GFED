@@ -34,24 +34,33 @@ export default async function ListsPage() {
       </header>
 
       <ul className="mt-8">
-        {LISTS.map((list) => (
-          <RowLink
-            key={list.slug}
-            href={`/lists/${list.slug}`}
-            title={list.title[locale]}
-            description={list.description[locale]}
-            meta={
-              list.annual
-                ? list.yearRange
-                : `${fill(
-                    list.editions === 1
-                      ? t.lists.editionsOne
-                      : t.lists.editions,
-                    { n: list.editions },
-                  )} · ${list.yearRange}`
-            }
-          />
-        ))}
+        {LISTS.map((list) => {
+          // Only the start year is shown: the end year would go stale as soon
+          // as the API gains a new edition.
+          const [startYear] = list.yearRange.split(/\s*[–-]\s*/);
+          const span = list.yearRange.includes("–")
+            ? fill(t.lists.since, { year: startYear })
+            : startYear;
+
+          return (
+            <RowLink
+              key={list.slug}
+              href={`/lists/${list.slug}`}
+              title={list.title[locale]}
+              description={list.description[locale]}
+              meta={
+                list.annual
+                  ? span
+                  : `${fill(
+                      list.editions === 1
+                        ? t.lists.editionsOne
+                        : t.lists.editions,
+                      { n: list.editions },
+                    )} · ${span}`
+              }
+            />
+          );
+        })}
       </ul>
 
       <FeedbackLink

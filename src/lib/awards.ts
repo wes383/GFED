@@ -5,11 +5,12 @@ const BASE =
   "https://fxorvldvwsivvlrovxqx.supabase.co/functions/v1/api";
 
 /**
- * Bumped whenever the upstream response shape changes. Next caches fetches per
- * URL for an hour, so without this a page revisits a payload captured before
- * the change (e.g. award bodies served without `categories`).
+ * Bumped whenever cached upstream responses would be wrong: a changed response
+ * shape or a newly added edition. Next caches fetches per URL for an hour, so
+ * without this a page revisits a payload captured before the change (e.g. award
+ * bodies served without `categories`).
  */
-const SCHEMA = "3";
+const SCHEMA = "4";
 
 export interface Award {
   body: string;

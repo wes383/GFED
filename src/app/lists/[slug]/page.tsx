@@ -22,10 +22,17 @@ const PAGE_SIZE = 60;
 const SECTION_LABELS: Record<string, Record<Locale, string>> = {
   "Japanese films": { zh: "日本电影", en: "Japanese films" },
   "Foreign films": { zh: "外国电影", en: "Foreign films" },
+  Released: { zh: "已发行", en: "Released" },
+  Undistributed: { zh: "未发行", en: "Undistributed" },
 };
 
 /** Display order for split lists; unknown sections keep API order after these. */
-const SECTION_ORDER = ["Japanese films", "Foreign films"];
+const SECTION_ORDER = [
+  "Japanese films",
+  "Foreign films",
+  "Released",
+  "Undistributed",
+];
 
 interface Props {
   params: Promise<{ slug: string }>;

@@ -2,7 +2,7 @@ import type { Locale } from "./prefs";
 
 /**
  * Award categories come from the API in English only. This is an exact-match
- * map (504 entries, every category in the dataset) rather than generated
+ * map (505 entries, every category in the dataset) rather than generated
  * composition, because names like "Best Supporting Actress" cannot be built
  * word-by-word without producing unnatural Chinese.
  */
@@ -96,6 +96,7 @@ export const AWARD_CATEGORIES: Record<string, string> = {
   "Best Ibero-American Film": "最佳伊比利亚美洲影片",
   "Best Foreign Film": "最佳外语片",
   "Grand Prix": "评审团大奖",
+  "Grand Prix (Best Film of the Year)": "年度最佳影片大奖",
   "Silver Shell for Best Actress": "最佳女演员银贝壳奖",
   "Best Fiction Film (Silver)": "最佳剧情片（银奖）",
   "Silver Shell for Best Director": "最佳导演银贝壳奖",

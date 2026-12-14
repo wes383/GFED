@@ -61,6 +61,7 @@ export const LISTS: Record<string, ListConfig> = {
   "tspdt-21st-century": { family: "tspdt21", weight: 0.5 },
   "sight-and-sound-annual": { family: "ssa", weight: 0.25 },
   "cahiers-top10": { family: "cahiers", weight: 0.25 },
+  "film-comment-year-end": { family: "filmcomment", weight: 0.25 },
   "nscf-top3": { family: "nscf", weight: 0.25 },
   "kinema-junpo-best-ten": { family: "kinema", weight: 0.3, scale: 10 },
   "bbc-21st-century-100": { family: "bbc21", weight: 0.5 },

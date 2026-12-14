@@ -117,6 +117,14 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     },
   },
   {
+    slug: "fipresci_grand_prix",
+    name: { zh: "国际影评人协会大奖", en: "FIPRESCI Grand Prix" },
+    description: {
+      zh: "由国际影评人协会（FIPRESCI）的全球影评人投票选出的年度最佳影片。",
+      en: "Voted by film critics worldwide through FIPRESCI, the international critics' federation, for the film of the year.",
+    },
+  },
+  {
     slug: "golden_horse",
     name: { zh: "金马奖", en: "Golden Horse Awards" },
     description: {
