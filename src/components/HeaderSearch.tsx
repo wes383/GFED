@@ -44,7 +44,7 @@ export default function HeaderSearch({ placeholder, label }: Props) {
   };
 
   return (
-    <div data-tone-region="search" className="relative">
+    <div data-header-search data-tone-region="search" className="relative">
       <Button
         variant="ghost"
         size="icon-sm"
@@ -66,7 +66,7 @@ export default function HeaderSearch({ placeholder, label }: Props) {
             const next = event.relatedTarget as Node | null;
             if (!next || !event.currentTarget.contains(next)) close();
           }}
-          className="absolute top-1/2 right-0 z-50 w-[min(15rem,calc(100vw-6rem))] -translate-y-1/2"
+          className="absolute top-1/2 right-0 z-50 w-[15rem] max-sm:w-full -translate-y-1/2"
         >
           <Input
             ref={inputRef}

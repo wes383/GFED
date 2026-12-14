@@ -517,9 +517,16 @@ body:has([data-hero-backdrop]) header [role="search"] button:is(:hover, :active)
 }
 
 /* On phones the expanded search takes the full width of the bar, so the
-   logo, awards and lists controls step aside while it is open. */
+   logo, awards and lists controls step aside while it is open. The right-hand
+   groups then stretch to claim the freed space, letting the field run from the
+   shell edge to the theme control instead of keeping its fixed desktop width. */
 @media (max-width: 639px) {
   header:has([role="search"]) [data-header-left] {
     display: none;
+  }
+
+  header:has([role="search"]) [data-header-right],
+  header:has([role="search"]) [data-header-search] {
+    flex: 1 1 auto;
   }
 }
