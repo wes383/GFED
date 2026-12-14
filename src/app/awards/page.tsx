@@ -50,10 +50,9 @@ export default async function AwardsPage() {
         <ul className="mt-8">
           {bodies.map((body) => {
             const meta = getAwardBodyMeta(body.slug);
-            const span =
-              body.first_year && body.last_year
-                ? `${body.first_year} – ${body.last_year}`
-                : null;
+            const span = body.first_year
+              ? fill(t.awards.since, { year: body.first_year })
+              : null;
 
             return (
               <RowLink

@@ -146,8 +146,8 @@ export async function generateMetadata({
 
   const description = [
     fill(t.awards.records, { n: formatNumber(result.total, locale) }),
-    result.detail.first_year && result.detail.last_year
-      ? `${result.detail.first_year} – ${result.detail.last_year}`
+    result.detail.first_year
+      ? fill(t.awards.since, { year: result.detail.first_year })
       : null,
   ]
     .filter(Boolean)
@@ -195,10 +195,9 @@ export default async function AwardPage({ params, searchParams }: Props) {
 
   const bodyMeta = getAwardBodyMeta(slug);
   const title = bodyMeta?.name[locale] ?? detail.name;
-  const span =
-    detail.first_year && detail.last_year
-      ? `${detail.first_year} – ${detail.last_year}`
-      : null;
+  const span = detail.first_year
+    ? fill(t.awards.since, { year: detail.first_year })
+    : null;
 
   // The awards API only carries English titles; borrow the localised one from
   // TMDB when it exists, falling back to the database title.
