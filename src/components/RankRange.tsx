@@ -9,6 +9,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { usePendingNav } from "@/components/PendingNav";
+import NativeSelect from "@/components/ui/native-select";
 
 interface Props {
   basePath: string;
@@ -41,36 +42,46 @@ export default function RankRange({
     return { value: String(index + 1), label: `${start}–${end}` };
   });
 
+  const change = (next: string) => {
+    const search = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+      if (value) search.set(key, value);
+    }
+    search.set("page", next);
+
+    run(() => router.push(`${basePath}?${search.toString()}`));
+  };
+
   return (
     <div className="flex items-center gap-2">
       <span className="eyebrow">{label}</span>
-      <Select
-        value={String(page)}
-        onValueChange={(next) => {
-          const search = new URLSearchParams();
-          for (const [key, value] of Object.entries(params)) {
-            if (value) search.set(key, value);
-          }
-          search.set("page", next);
-
-          run(() => router.push(`${basePath}?${search.toString()}`));
-        }}
-      >
-        <SelectTrigger
-          size="sm"
+      <span className="sm:hidden">
+        <NativeSelect
+          value={String(page)}
+          onChange={change}
+          options={ranges}
+          label={label}
           className="w-[7.5rem] tabular-nums"
-          aria-label={label}
-        >
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent align="end">
-          {ranges.map((range) => (
-            <SelectItem key={range.value} value={range.value}>
-              {range.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+        />
+      </span>
+      <span className="hidden sm:inline-flex">
+        <Select value={String(page)} onValueChange={change}>
+          <SelectTrigger
+            size="sm"
+            className="w-[7.5rem] tabular-nums"
+            aria-label={label}
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent align="end">
+            {ranges.map((range) => (
+              <SelectItem key={range.value} value={range.value}>
+                {range.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </span>
     </div>
   );
 }

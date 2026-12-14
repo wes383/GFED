@@ -10,6 +10,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import NativeSelect from "@/components/ui/native-select";
 
 interface Option {
   value: string;
@@ -46,42 +47,52 @@ export default function ParamSelect({
     (_state, next) => next,
   );
 
+  const change = (next: string) => {
+    const search = new URLSearchParams();
+    for (const [key, value] of Object.entries(keep ?? {})) {
+      if (Array.isArray(value)) {
+        for (const item of value) if (item) search.append(key, item);
+      } else if (value) {
+        search.set(key, value);
+      }
+    }
+    if (next !== allValue) search.set(param, next);
+    const query = search.toString();
+
+    run(() => {
+      setPicked(next);
+      router.push(query ? `${basePath}?${query}` : basePath, {
+        scroll: false,
+      });
+    });
+  };
+
   return (
     <div className="flex items-center gap-2">
       <span className="eyebrow">{label}</span>
-      <Select
-        value={picked}
-        onValueChange={(next) => {
-          const search = new URLSearchParams();
-          for (const [key, value] of Object.entries(keep ?? {})) {
-            if (Array.isArray(value)) {
-              for (const item of value) if (item) search.append(key, item);
-            } else if (value) {
-              search.set(key, value);
-            }
-          }
-          if (next !== allValue) search.set(param, next);
-          const query = search.toString();
-
-          run(() => {
-            setPicked(next);
-            router.push(query ? `${basePath}?${query}` : basePath, {
-              scroll: false,
-            });
-          });
-        }}
-      >
-        <SelectTrigger size="sm" className="w-[6.5rem]" aria-label={label}>
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent align="end">
-          {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
+      <span className="sm:hidden">
+        <NativeSelect
+          value={picked}
+          onChange={change}
+          options={options}
+          label={label}
+          className="w-[6.5rem]"
+        />
+      </span>
+      <span className="hidden sm:inline-flex">
+        <Select value={picked} onValueChange={change}>
+          <SelectTrigger size="sm" className="w-[6.5rem]" aria-label={label}>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent align="end">
+            {options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </span>
     </div>
   );
 }

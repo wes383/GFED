@@ -9,6 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import NativeSelect from "@/components/ui/native-select";
 import type { Dictionary } from "@/lib/i18n";
 import { readWatchRegion, writeWatchRegion } from "@/lib/preference";
 import type { Locale } from "@/lib/prefs";
@@ -86,22 +87,38 @@ export default function WatchProviders({ regions, locale, t }: Props) {
       <SectionHeading
         aside={
           options.length > 1 ? (
-            <Select value={region} onValueChange={changeRegion}>
-              <SelectTrigger
-                size="sm"
-                className="w-[10.5rem]"
-                aria-label={t.movie.watchRegion}
-              >
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent align="end">
-                {options.map((option) => (
-                  <SelectItem key={option.code} value={option.code}>
-                    {option.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            <>
+              <span className="sm:hidden">
+                <NativeSelect
+                  value={region}
+                  onChange={changeRegion}
+                  options={options.map((option) => ({
+                    value: option.code,
+                    label: option.label,
+                  }))}
+                  label={t.movie.watchRegion}
+                  className="w-[10.5rem]"
+                />
+              </span>
+              <span className="hidden sm:inline-flex">
+                <Select value={region} onValueChange={changeRegion}>
+                  <SelectTrigger
+                    size="sm"
+                    className="w-[10.5rem]"
+                    aria-label={t.movie.watchRegion}
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent align="end">
+                    {options.map((option) => (
+                      <SelectItem key={option.code} value={option.code}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </span>
+            </>
           ) : options.length === 1 ? (
             <span
               className="inline-flex h-7 items-center rounded-md border border-border bg-surface-1 px-2.5 text-[12px] text-text-secondary"
