@@ -244,6 +244,7 @@ export default async function AwardPage({ params, searchParams }: Props) {
                   label={t.awards.category}
                   searchPlaceholder={t.awards.categorySearch}
                   clearLabel={t.awards.categoryClear}
+                  allLabel={t.awards.categoryAll}
                   emptyLabel={t.awards.categoryEmpty}
                 />
               )}

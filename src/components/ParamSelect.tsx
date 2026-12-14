@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 import { useOptimistic } from "react";
@@ -70,7 +70,7 @@ export default function ParamSelect({
   return (
     <div className="flex items-center gap-2">
       <span className="eyebrow">{label}</span>
-      <span className="sm:hidden">
+      <span className="hidden [@media(pointer:coarse)]:inline-flex">
         <NativeSelect
           value={picked}
           onChange={change}
@@ -79,7 +79,7 @@ export default function ParamSelect({
           className="w-[6.5rem]"
         />
       </span>
-      <span className="hidden sm:inline-flex">
+      <span className="inline-flex [@media(pointer:coarse)]:hidden">
         <Select value={picked} onValueChange={change}>
           <SelectTrigger size="sm" className="w-[6.5rem]" aria-label={label}>
             <SelectValue />

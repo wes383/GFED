@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { ArrowUpRightIcon } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -88,7 +88,7 @@ export default function WatchProviders({ regions, locale, t }: Props) {
         aside={
           options.length > 1 ? (
             <>
-              <span className="sm:hidden">
+              <span className="hidden [@media(pointer:coarse)]:inline-flex">
                 <NativeSelect
                   value={region}
                   onChange={changeRegion}
@@ -100,7 +100,7 @@ export default function WatchProviders({ regions, locale, t }: Props) {
                   className="w-[10.5rem]"
                 />
               </span>
-              <span className="hidden sm:inline-flex">
+              <span className="inline-flex [@media(pointer:coarse)]:hidden">
                 <Select value={region} onValueChange={changeRegion}>
                   <SelectTrigger
                     size="sm"

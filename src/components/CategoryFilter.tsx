@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useOptimistic, useRef, useState } from "react";
 import { Popover } from "radix-ui";
 import { usePendingNav } from "@/components/PendingNav";
+import NativeSelect from "@/components/ui/native-select";
 import { cn } from "@/lib/utils";
 
 export interface CategoryOption {
@@ -20,6 +21,8 @@ interface Props {
   label: string;
   searchPlaceholder: string;
   clearLabel: string;
+  /** Label for the "no category" option in the native touch picker. */
+  allLabel: string;
   emptyLabel: string;
 }
 
@@ -31,6 +34,7 @@ export default function CategoryFilter({
   label,
   searchPlaceholder,
   clearLabel,
+  allLabel,
   emptyLabel,
 }: Props) {
   const router = useRouter();
@@ -79,7 +83,18 @@ export default function CategoryFilter({
   const active = picked.length > 0;
 
   return (
-    <Popover.Root>
+    <>
+      <span className="hidden [@media(pointer:coarse)]:inline-flex">
+        <NativeSelect
+          value={picked.length === 1 ? picked[0] : "all"}
+          onChange={(next) => apply(next === "all" ? [] : [next])}
+          options={[{ value: "all", label: allLabel }, ...options]}
+          label={label}
+          className="w-[12rem]"
+        />
+      </span>
+      <span className="inline-flex [@media(pointer:coarse)]:hidden">
+        <Popover.Root>
         <Popover.Trigger asChild>
           <button
             type="button"
@@ -175,5 +190,7 @@ export default function CategoryFilter({
           </Popover.Content>
         </Popover.Portal>
       </Popover.Root>
+      </span>
+    </>
   );
 }

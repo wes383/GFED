@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useRouter } from "next/navigation";
 import {
@@ -55,7 +55,7 @@ export default function RankRange({
   return (
     <div className="flex items-center gap-2">
       <span className="eyebrow">{label}</span>
-      <span className="sm:hidden">
+      <span className="hidden [@media(pointer:coarse)]:inline-flex">
         <NativeSelect
           value={String(page)}
           onChange={change}
@@ -64,7 +64,7 @@ export default function RankRange({
           className="w-[7.5rem] tabular-nums"
         />
       </span>
-      <span className="hidden sm:inline-flex">
+      <span className="inline-flex [@media(pointer:coarse)]:hidden">
         <Select value={String(page)} onValueChange={change}>
           <SelectTrigger
             size="sm"
