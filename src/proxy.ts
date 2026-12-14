@@ -3,49 +3,18 @@ import { NextResponse, type NextRequest } from "next/server";
 import { AI_AGENT_UA, CRAWLER_UA } from "@/lib/crawlerUa";
 import { redis } from "@/lib/redis";
 
-const limiters = redis
-  ? {
-      random: new Ratelimit({
-        redis,
-        limiter: Ratelimit.slidingWindow(20, "1 m"),
-        prefix: "gfed:rl:random",
-      }),
-      search: new Ratelimit({
-        redis,
-        limiter: Ratelimit.slidingWindow(20, "1 m"),
-        prefix: "gfed:rl:search",
-      }),
-      movie: new Ratelimit({
-        redis,
-        limiter: Ratelimit.slidingWindow(10, "1 m"),
-        prefix: "gfed:rl:movie",
-      }),
-      catalog: new Ratelimit({
-        redis,
-        limiter: Ratelimit.slidingWindow(60, "1 m"),
-        prefix: "gfed:rl:catalog",
-      }),
-      redirect: new Ratelimit({
-        redis,
-        limiter: Ratelimit.slidingWindow(30, "1 m"),
-        prefix: "gfed:rl:redirect",
-      }),
-    }
+/** Only film pages are limited; they are the only ones spending a ratings lookup. */
+const movieLimiter = redis
+  ? new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(10, "1 m"),
+      prefix: "gfed:rl:movie",
+    })
   : null;
 
 function limiterFor(pathname: string) {
-  if (!limiters) return null;
-  if (pathname === "/api/random") return limiters.random;
-  if (pathname === "/search") return limiters.search;
-  if (pathname.startsWith("/movie/") || pathname.startsWith("/person/")) {
-    return limiters.movie;
-  }
-  if (pathname === "/lists" || pathname.startsWith("/lists/")) {
-    return limiters.catalog;
-  }
-  if (pathname === "/awards" || pathname.startsWith("/awards/")) {
-    return limiters.catalog;
-  }
+  if (!movieLimiter) return null;
+  if (pathname.startsWith("/movie/")) return movieLimiter;
   return null;
 }
 
@@ -134,18 +103,6 @@ export async function proxy(request: NextRequest) {
   const imdbMatch = IMDB_MOVIE.exec(pathname);
 
   if (imdbMatch) {
-    const redirectLimiter = limiters?.redirect;
-    const ip = clientIp(request);
-    if (redirectLimiter && ip && !crawler) {
-      try {
-        const { success, limit, remaining, reset } =
-          await redirectLimiter.limit(ip);
-        if (!success) return tooMany(reset, limit, remaining);
-      } catch {
-        // Fail open: a Redis outage should not break the redirect.
-      }
-    }
-
     const tmdbId = await resolveImdbMovie(imdbMatch[1].toLowerCase());
     if (tmdbId) {
       const target = request.nextUrl.clone();
@@ -181,8 +138,6 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/api/random",
-    "/search",
     "/movie/:path*",
     "/person/:path*",
     "/lists",
