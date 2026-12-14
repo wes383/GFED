@@ -48,8 +48,8 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     slug: "golden_globes",
     name: { zh: "金球奖", en: "Golden Globe Awards" },
     description: {
-      zh: "好莱坞外国记者协会评选，长期被视为奥斯卡风向标。",
-      en: "Voted by the Hollywood Foreign Press, a perennial Oscar bellwether.",
+      zh: "美国重要的电影与电视奖项，由国际娱乐记者组成的独立投票团体评选。",
+      en: "A major American film and television award, voted by an independent body of international entertainment journalists.",
     },
   },
   {
