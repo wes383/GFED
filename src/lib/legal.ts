@@ -51,6 +51,7 @@ const zh: LegalTexts = {
         items: [
           "你主动提供的信息：当你通过本站的「意见反馈」表单提交反馈时，你填写的内容（包括反馈正文及你自愿提供的联系方式）以及表单自动附带的信息（当前页面地址、影片、榜单或奖项标识及界面语言），将由第三方表单服务商 Tally 收集并向我们提供。请勿在反馈中填写与反馈事项无关的敏感个人信息。",
           "自动收集的信息：为记住你的界面偏好，本站使用必要 Cookie（gfed-locale、gfed-theme）和浏览器本地存储（gfed:latest-only、gfed:watch-region）。Cookie 存储于你的设备，并会在你访问本站时随请求发送至本站服务器，仅用于渲染对应的语言与主题；本地存储仅保留在你所使用的浏览器中，不会随请求发送。",
+          "聚合访问统计：本站使用 Vercel Analytics 记录页面访问量与来源，用于了解内容的整体使用情况。该服务不使用 Cookie，不进行跨设备或跨站追踪，仅以聚合形式统计，不用于识别个人。",
           "日志信息：本站的托管服务商可能按照行业惯例记录访问日志，包括 IP 地址、浏览器类型与版本、访问时间、请求地址及错误信息，用于保障服务安全、排查故障和防止滥用。",
           "安全防护信息：为防止高频请求、滥用和攻击，我们会短期处理请求来源的 IP 地址，并通过 Upstash Redis 记录请求频率计数。该信息仅用于安全防护，在对应限流窗口结束后即失效，不用于识别或画像。",
         ],
@@ -64,6 +65,7 @@ const zh: LegalTexts = {
         items: [
           "提供并维护本站的基本功能，包括记住你的语言与主题偏好；",
           "接收、理解和回应你的意见反馈，排查页面或数据问题；",
+          "了解内容的整体使用情况，用于改进本站的内容与体验；",
           "保障本站及服务的安全稳定运行，防范欺诈、滥用和攻击；",
           "遵守法律法规要求，配合有权机关依法开展的调查。",
         ],
@@ -74,7 +76,7 @@ const zh: LegalTexts = {
       {
         title: "三、Cookie 与同类技术",
         paragraphs: [
-          "本站仅使用为你提供界面偏好所必需的第一方 Cookie。本站当前未接入第三方广告或统计分析服务，也不使用非必要的第三方 Cookie。",
+          "本站仅使用为你提供界面偏好所必需的第一方 Cookie。本站使用 Vercel Analytics 统计页面访问量：该服务不使用 Cookie，不进行跨设备或跨站追踪，仅生成聚合访问数据；本站不接入第三方广告，也不使用非必要的第三方 Cookie。",
         ],
         table: {
           columns: ["名称", "用途", "类型", "有效期"],
@@ -102,7 +104,7 @@ const zh: LegalTexts = {
         },
         paragraphsAfter: [
           "你可以通过浏览器设置删除或拒绝 Cookie，并清除本地存储。拒绝必要 Cookie 后，语言与主题偏好将无法保存，但不影响本站的基本浏览功能。",
-          "如未来引入统计分析、广告或其他非必要 Cookie，我们将在启用前更新本政策，并依法取得你的同意。",
+          "如未来调整统计分析方式、引入广告或其他非必要 Cookie，我们将在启用前更新本政策，并依法取得你的同意。",
         ],
       },
       {
@@ -116,6 +118,7 @@ const zh: LegalTexts = {
           "wsrv.nl：当 TMDB 图片直连失败，或检测到你的访问来自图片访问受限的地区（如中国大陆）时，本站会使用 wsrv.nl 图片代理加载海报、剧照和人物头像；此外，详情页顶部导航的颜色采样始终通过该代理加载一张小尺寸剧照缩略图。此时你的 IP 地址、User-Agent、所请求的图片地址等请求信息会发送至 wsrv.nl，由其按自身隐私政策处理。除颜色采样缩略图外，该代理仅在直连失败或上述地区访问时启用。",
           "MDBList 与 Supabase：本站服务端分别调用其接口获取公开评分、榜单与奖项数据。该等请求不包含你的个人信息，我们不会向其传输访客信息。",
           "Upstash：本站使用 Upstash Redis 存储短期限流计数和影片评分缓存。限流计数包含请求来源的 IP 地址，仅在对应限流窗口内有效；评分缓存不包含你的个人信息。Upstash 作为基础设施服务商，按其自身隐私政策处理相关数据。",
+          "Vercel Analytics：本站使用 Vercel Analytics 统计页面访问量与来源，用于了解内容的整体使用情况。该服务不使用 Cookie，也不跨站识别访客；访问数据由 Vercel 作为托管与基础设施服务商按其隐私政策处理，不用于广告定向。",
           "法律要求：根据法律法规、司法或行政机关的强制性要求，或为保护本站、用户及公众的合法权益所必需时，我们可能依法提供必要信息。",
         ],
         paragraphsAfter: [
@@ -125,7 +128,7 @@ const zh: LegalTexts = {
       {
         title: "五、跨境传输",
         paragraphs: [
-          "Tally、TMDB、wsrv.nl、Upstash 等第三方可能位于你所居住的司法辖区之外。当你提交反馈或访问本站时，为实现本政策所述目的所必需的信息可能被传输至其他国家或地区，并在当地存储或处理。",
+          "Tally、TMDB、wsrv.nl、Upstash、Vercel 等第三方可能位于你所居住的司法辖区之外。当你提交反馈或访问本站时，为实现本政策所述目的所必需的信息可能被传输至其他国家或地区，并在当地存储或处理。",
           "我们将依据适用法律要求相关第三方采取适当的数据保护措施；如法律要求就跨境传输取得你的单独同意，我们将另行告知并取得同意。若你不同意相关传输，请勿提交反馈表单，并可通过浏览器设置阻止第三方图片加载；此举可能影响部分页面的展示效果。",
         ],
       },
@@ -303,6 +306,7 @@ const en: LegalTexts = {
         items: [
           "Information you provide: When you submit feedback through the Site's “Feedback” form, the content you enter (including your feedback and any contact details you choose to provide) and information automatically attached by the form (the current page address, film, list or award identifier, and interface language) are collected by Tally, a third-party form provider, and made available to us. Please do not include sensitive personal information unrelated to your feedback.",
           "Information collected automatically: To remember your interface preferences, the Site uses strictly necessary cookies (gfed-locale and gfed-theme) and browser local storage (gfed:latest-only and gfed:watch-region). Cookies are stored on your device and sent to our servers with your requests when you visit the Site, solely to render the corresponding language and theme. Local storage remains in your browser and is not sent with requests.",
+          "Aggregate analytics: The Site uses Vercel Analytics to record page views and referral sources in order to understand how content is used overall. The service uses no cookies, does not track visitors across devices or sites, and reports aggregate data only; it is not used to identify individuals.",
           "Log information: Our hosting provider may keep access logs in the ordinary course of business, including IP address, browser type and version, time of access, requested URL and error information, for security, troubleshooting and abuse prevention.",
           "Security information: To prevent high-frequency requests, abuse and attacks, we briefly process the IP address of the requesting client and keep request counters in Upstash Redis. This information is used solely for security, expires after the relevant rate-limit window, and is not used to identify or profile you.",
         ],
@@ -316,6 +320,7 @@ const en: LegalTexts = {
         items: [
           "providing and maintaining basic Site features, including remembering your language and theme preferences;",
           "receiving, understanding and responding to your feedback and investigating page or data issues;",
+          "understanding how content is used overall so we can improve the Site;",
           "ensuring the security and stability of the Site and preventing fraud, abuse and attacks;",
           "complying with applicable laws and cooperating with competent authorities in lawful investigations.",
         ],
@@ -326,7 +331,7 @@ const en: LegalTexts = {
       {
         title: "3. Cookies and Similar Technologies",
         paragraphs: [
-          "The Site uses only first-party cookies that are strictly necessary to provide interface preferences. The Site does not currently use third-party advertising or analytics services, nor does it use non-essential third-party cookies.",
+          "The Site uses only first-party cookies that are strictly necessary to provide interface preferences. The Site uses Vercel Analytics to measure page views: the service sets no cookies, does not track visitors across devices or sites, and produces aggregate data only. The Site does not use third-party advertising or non-essential third-party cookies.",
         ],
         table: {
           columns: ["Name", "Purpose", "Type", "Retention"],
@@ -359,7 +364,7 @@ const en: LegalTexts = {
         },
         paragraphsAfter: [
           "You may delete or reject cookies and clear local storage through your browser settings. If you reject the necessary cookies, your language and theme preferences will not be saved, but basic browsing will not be affected.",
-          "If we introduce analytics, advertising or other non-essential cookies in the future, we will update this Policy before enabling them and obtain your consent as required by law.",
+          "If we change how analytics works, or introduce advertising or other non-essential cookies in the future, we will update this Policy before enabling them and obtain your consent as required by law.",
         ],
       },
       {
@@ -373,6 +378,7 @@ const en: LegalTexts = {
           "wsrv.nl: When a TMDB image cannot be loaded directly, or when your visit is detected as coming from a region where those images are unreliable (such as mainland China), the Site may load posters, stills and profile photos through the wsrv.nl image proxy. A small backdrop thumbnail is also always loaded through the proxy to sample the colours behind the header on film pages. In that case, request information such as your IP address, User-Agent and the requested image URL is sent to wsrv.nl and processed under its own privacy policy. Apart from that colour-sampling thumbnail, the proxy is only used after a direct load fails or for visits from those regions.",
           "MDBList and Supabase: Our servers call their APIs to retrieve public ratings, list rankings and award data. These requests do not contain your personal information, and we do not transmit visitor information to them.",
           "Upstash: The Site uses Upstash Redis to store short-lived rate-limit counters and film rating caches. Rate-limit counters contain the requesting IP address and remain valid only for the relevant rate-limit window; rating caches do not contain your personal information. Upstash processes the relevant data as an infrastructure provider under its own privacy policy.",
+          "Vercel Analytics: The Site uses Vercel Analytics to measure page views and referral sources in order to understand how content is used overall. The service sets no cookies and does not identify visitors across sites; the data is processed by Vercel as our hosting and infrastructure provider under its own privacy policy and is not used for targeted advertising.",
           "Legal requirements: We may disclose necessary information where required by laws, regulations or mandatory orders of judicial or administrative authorities, or where necessary to protect the lawful rights and interests of the Site, our users or the public.",
         ],
         paragraphsAfter: [
@@ -382,7 +388,7 @@ const en: LegalTexts = {
       {
         title: "5. Cross-Border Transfers",
         paragraphs: [
-          "Third parties such as Tally, TMDB, wsrv.nl and Upstash may be located outside your jurisdiction. When you submit feedback or access the Site, information necessary for the purposes described in this Policy may be transferred to other countries or regions and stored or processed there.",
+          "Third parties such as Tally, TMDB, wsrv.nl, Upstash, Vercel and others may be located outside your jurisdiction. When you submit feedback or access the Site, information necessary for the purposes described in this Policy may be transferred to other countries or regions and stored or processed there.",
           "We will require the relevant third parties to adopt appropriate data protection measures as required by applicable law. Where applicable law requires separate consent for a cross-border transfer, we will inform you and obtain such consent separately. If you do not agree to such transfers, please do not submit the feedback form; you may also block third-party images through your browser settings, which may affect the display of some pages.",
         ],
       },

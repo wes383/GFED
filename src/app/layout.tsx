@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_SC, Plus_Jakarta_Sans } from "next/font/google";
 import { cookies, headers } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import HomeFooter from "@/components/HomeFooter";
@@ -101,6 +102,7 @@ export default async function RootLayout({
             <Footer />
           </HomeFooter>
         </ImageProxyProvider>
+        <Analytics />
       </body>
     </html>
   );
