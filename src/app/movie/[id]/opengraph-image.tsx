@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getMovieProfile } from "@/lib/awards";
 import { isCrawlerRequest, isLinkPreviewRequest } from "@/lib/crawler";
 import { yearOf } from "@/lib/format";
-import { getMediaByImdbId } from "@/lib/mdblist";
+import { getRatings } from "@/lib/mdblist";
 import { loadMovie } from "@/lib/movieData";
 import { OG_FONT, OG_FONTS } from "@/lib/og";
 import { scoreMovie } from "@/lib/score";
@@ -43,12 +43,11 @@ export default async function Image({
   // people-facing link previews still pay for MDBList.
   const withRatings = !crawler || preview;
   const imdbId = movie.imdb_id;
-  const [profile, media] = await Promise.all([
+  const [profile, ratings] = await Promise.all([
     imdbId ? getMovieProfile(imdbId).catch(() => null) : null,
-    imdbId && withRatings
-      ? getMediaByImdbId(imdbId).catch(() => null)
-      : null,
+    imdbId && withRatings ? getRatings(imdbId) : null,
   ]);
+  const media = ratings?.status === "ok" ? ratings.media : null;
   const score = scoreMovie(profile, media);
 
   return new ImageResponse(

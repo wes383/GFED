@@ -21,7 +21,7 @@ import { countryName } from "@/lib/countries";
 import { isCrawlerRequest } from "@/lib/crawler";
 import { fill, yearOf } from "@/lib/format";
 import { getI18n, getLocale } from "@/lib/i18n";
-import { getMediaByImdbId } from "@/lib/mdblist";
+import { getRatings } from "@/lib/mdblist";
 import { loadMovie } from "@/lib/movieData";
 import type { Locale } from "@/lib/prefs";
 import { scoreMovie } from "@/lib/score";
@@ -103,12 +103,14 @@ export default async function MoviePage({ params }: Props) {
       : null;
   const isTv = Boolean(tvMatch && tvMatch.kind !== "movie");
 
-  const [profile, media] = await Promise.all([
+  const [profile, ratings] = await Promise.all([
     imdbId ? getMovieProfile(imdbId).catch(() => null) : null,
     isTv || !imdbId
       ? null
-      : getMediaByImdbId(imdbId, { cacheOnly: crawler }).catch(() => null),
+      : getRatings(imdbId, { cacheOnly: crawler }),
   ]);
+  const media = ratings?.status === "ok" ? ratings.media : null;
+  const ratingsUnavailable = ratings?.status === "unavailable";
 
   if (tvMatch && tvMatch.kind !== "movie") {
     const tvTitle = profile?.title ?? tvMatch.title;
@@ -500,9 +502,14 @@ export default async function MoviePage({ params }: Props) {
         </div>
   
         <div className="mt-10 space-y-10">
-          <ScorePanel score={score} t={t} />
+          <ScorePanel score={score} t={t} unavailable={ratingsUnavailable} />
 
-          <RatingPanel media={media} locale={locale} t={t} />
+          <RatingPanel
+            media={media}
+            locale={locale}
+            t={t}
+            unavailable={ratingsUnavailable}
+          />
 
           {Object.keys(watchRegions).length > 0 && (
             <WatchProviders regions={watchRegions} locale={locale} t={t} />

@@ -5,9 +5,11 @@ import SectionHeading from "./SectionHeading";
 interface Props {
   score: MovieScore;
   t: Dictionary;
+  /** Ratings could not be fetched, so the empty score is not a data gap. */
+  unavailable?: boolean;
 }
 
-export default function ScorePanel({ score, t }: Props) {
+export default function ScorePanel({ score, t, unavailable }: Props) {
   const confidence = {
     high: t.movie.confidenceHigh,
     medium: t.movie.confidenceMedium,
@@ -25,7 +27,9 @@ export default function ScorePanel({ score, t }: Props) {
       <SectionHeading aside={confidence}>{t.movie.gfedScore}</SectionHeading>
 
       {score.total === null ? (
-        <p className="py-4 text-ui text-text-tertiary">{t.movie.noScore}</p>
+        <p className="py-4 text-ui text-text-tertiary">
+          {unavailable ? t.movie.ratingsUnavailable : t.movie.noScore}
+        </p>
       ) : (
         <>
           <div className="mt-4 flex flex-wrap items-center gap-x-12 gap-y-6">

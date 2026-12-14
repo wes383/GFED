@@ -10,9 +10,11 @@ interface Props {
   media: MdblistMedia | null;
   locale: Locale;
   t: Dictionary;
+  /** The lookup itself failed or is out of budget, rather than finding nothing. */
+  unavailable?: boolean;
 }
 
-export default function RatingPanel({ media, locale, t }: Props) {
+export default function RatingPanel({ media, locale, t, unavailable }: Props) {
   const rows = media ? buildRatingRows(media.ratings, locale) : [];
 
   return (
@@ -20,7 +22,9 @@ export default function RatingPanel({ media, locale, t }: Props) {
       <SectionHeading>{t.movie.ratings}</SectionHeading>
 
       {rows.length === 0 ? (
-        <p className="py-4 text-ui text-text-tertiary">{t.movie.noRatings}</p>
+        <p className="py-4 text-ui text-text-tertiary">
+          {unavailable ? t.movie.ratingsUnavailable : t.movie.noRatings}
+        </p>
       ) : (
         <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-5">
           {rows.map((row) => (

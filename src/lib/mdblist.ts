@@ -32,6 +32,19 @@ function budgetKey() {
 const MISS_SENTINEL = { missing: true } as const;
 type CachedRating = MdblistMedia | typeof MISS_SENTINEL;
 
+/**
+ * `empty` means MDBList has no ratings for the film; `unavailable` means the
+ * lookup itself could not run (daily budget spent, outage), which the UI shows
+ * differently so a temporary problem does not look like a data gap.
+ */
+export type RatingsLookup =
+  | { status: "ok"; media: MdblistMedia }
+  | { status: "empty" }
+  | { status: "unavailable" };
+
+const EMPTY: RatingsLookup = { status: "empty" };
+const UNAVAILABLE: RatingsLookup = { status: "unavailable" };
+
 async function fetchMedia(imdbId: string, key: string) {
   const res = await fetch(`${BASE}/imdb/movie/${imdbId}/?apikey=${key}`, {
     cache: "no-store",
@@ -45,56 +58,63 @@ async function fetchMedia(imdbId: string, key: string) {
   return Array.isArray(data.ratings) ? data : null;
 }
 
-export async function getMediaByImdbId(
+export async function getRatings(
   imdbId: string,
   { cacheOnly = false }: { cacheOnly?: boolean } = {},
-): Promise<MdblistMedia | null> {
+): Promise<RatingsLookup> {
   const apiKey = process.env.MDBLIST_API_KEY;
   // Ratings are an optional enrichment; a missing key degrades to "no data".
-  if (!apiKey) return null;
+  if (!apiKey) return EMPTY;
 
   // Crawlers skip ratings entirely. Most of what they fetch is long-tail and
   // not cached anyway, so the lookup would only spend a Redis command.
-  if (cacheOnly) return null;
+  if (cacheOnly) return EMPTY;
 
   // Without Redis, keep the existing fetch cache with a longer lifetime.
   if (!redis) {
-    const res = await fetch(`${BASE}/imdb/movie/${imdbId}/?apikey=${apiKey}`, {
-      next: { revalidate: CACHE_TTL_SECONDS },
-    });
-    if (!res.ok) return null;
+    try {
+      const res = await fetch(`${BASE}/imdb/movie/${imdbId}/?apikey=${apiKey}`, {
+        next: { revalidate: CACHE_TTL_SECONDS },
+      });
+      if (res.status === 404) return EMPTY;
+      if (!res.ok) return UNAVAILABLE;
 
-    const data = (await res.json()) as MdblistMedia;
-    return Array.isArray(data.ratings) ? data : null;
+      const data = (await res.json()) as MdblistMedia;
+      return Array.isArray(data.ratings) ? { status: "ok", media: data } : EMPTY;
+    } catch {
+      return UNAVAILABLE;
+    }
   }
 
   const cacheKey = `${CACHE_PREFIX}${imdbId}`;
   try {
     const cached = await redis.get<CachedRating>(cacheKey);
     if (cached) {
-      if ("missing" in cached) return null;
-      if (Array.isArray(cached.ratings)) return cached;
+      if ("missing" in cached) return EMPTY;
+      if (Array.isArray(cached.ratings)) {
+        return { status: "ok", media: cached };
+      }
     }
 
     // Count only real upstream calls, not cached page views.
     const dailyKey = budgetKey();
     const used = await redis.incr(dailyKey);
     if (used === 1) await redis.expire(dailyKey, 2 * 24 * 60 * 60);
-    if (used > DAILY_CALL_BUDGET) return null;
+    if (used > DAILY_CALL_BUDGET) return UNAVAILABLE;
 
     const data = await fetchMedia(imdbId, apiKey);
     if (!data) {
       // Remember the miss so repeated views of the same film do not spend the
       // daily budget again.
       await redis.set(cacheKey, MISS_SENTINEL, { ex: MISS_TTL_SECONDS });
-      return null;
+      return EMPTY;
     }
 
     await redis.set(cacheKey, data, { ex: CACHE_TTL_SECONDS });
-    return data;
+    return { status: "ok", media: data };
   } catch {
-    // Redis or MDBList failure: degrade to no ratings rather than bypassing
+    // Redis or MDBList failure: degrade to "unavailable" rather than bypassing
     // the daily budget.
-    return null;
+    return UNAVAILABLE;
   }
 }
