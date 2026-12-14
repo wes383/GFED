@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { getMovieProfile } from "@/lib/awards";
+import { isCrawlerRequest, isLinkPreviewRequest } from "@/lib/crawler";
 import { yearOf } from "@/lib/format";
 import { getMediaByImdbId } from "@/lib/mdblist";
 import { loadMovie } from "@/lib/movieData";
@@ -28,16 +29,25 @@ export default async function Image({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const movie = await loadMovie(id, "en");
+  const [movie, crawler, preview] = await Promise.all([
+    loadMovie(id, "en"),
+    isCrawlerRequest(),
+    isLinkPreviewRequest(),
+  ]);
 
   if (!movie) {
     return new ImageResponse(<FallbackCard />, { ...size, fonts: OG_FONTS });
   }
 
+  // Search engines and scrapers get the card without a ratings lookup; only
+  // people-facing link previews still pay for MDBList.
+  const withRatings = !crawler || preview;
   const imdbId = movie.imdb_id;
   const [profile, media] = await Promise.all([
     imdbId ? getMovieProfile(imdbId).catch(() => null) : null,
-    imdbId ? getMediaByImdbId(imdbId).catch(() => null) : null,
+    imdbId && withRatings
+      ? getMediaByImdbId(imdbId).catch(() => null)
+      : null,
   ]);
   const score = scoreMovie(profile, media);
 

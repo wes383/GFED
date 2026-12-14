@@ -75,3 +75,10 @@ export const CRAWLER_UA = new RegExp(
  */
 export const AI_AGENT_UA =
   /gptbot\/|claudebot\/|oai-searchbot|claude-searchbot|ccbot|perplexitybot|meta-externalagent|cohere-ai|ai2bot/i;
+
+/**
+ * Link-preview fetchers. Their share cards are shown to people, so unlike other
+ * crawlers they may spend a ratings lookup when a card is generated.
+ */
+export const LINK_PREVIEW_UA =
+  /facebookexternalhit|twitterbot|linkedinbot|slackbot|discordbot|telegrambot|embedly|skypeuripreview|iframely|quora link preview/i;

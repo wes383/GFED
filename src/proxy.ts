@@ -1,6 +1,6 @@
 import { Ratelimit } from "@upstash/ratelimit";
 import { NextResponse, type NextRequest } from "next/server";
-import { AI_AGENT_UA } from "@/lib/crawlerUa";
+import { AI_AGENT_UA, CRAWLER_UA } from "@/lib/crawlerUa";
 import { redis } from "@/lib/redis";
 
 const limiters = redis
@@ -113,14 +113,18 @@ function clientIp(request: NextRequest) {
 
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  const userAgent = request.headers.get("user-agent") ?? "";
+  const shareCard = pathname.includes("/opengraph-image");
+  // Crawlers never read MDBList and hit cached TMDB/Supabase payloads, so
+  // spending a Redis command to rate-limit them only burns quota. Share cards
+  // are the exception: generating one can spend a ratings lookup. The page
+  // still renders and the IMDb redirect below still runs.
+  const crawler = CRAWLER_UA.test(userAgent);
 
   // AI agents get the static brand card instead of an on-demand render, which
   // would cost a ratings lookup. Social preview fetchers still get the real
   // film card so shared links keep their artwork.
-  if (
-    pathname.includes("/opengraph-image") &&
-    AI_AGENT_UA.test(request.headers.get("user-agent") ?? "")
-  ) {
+  if (shareCard && AI_AGENT_UA.test(userAgent)) {
     const fallback = request.nextUrl.clone();
     fallback.pathname = "/og-fallback.png";
     fallback.search = "";
@@ -132,7 +136,7 @@ export async function proxy(request: NextRequest) {
   if (imdbMatch) {
     const redirectLimiter = limiters?.redirect;
     const ip = clientIp(request);
-    if (redirectLimiter && ip) {
+    if (redirectLimiter && ip && !crawler) {
       try {
         const { success, limit, remaining, reset } =
           await redirectLimiter.limit(ip);
@@ -150,6 +154,11 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(target, 308);
     }
   }
+
+  // Crawlers keep their unlimited page access but no longer cost a Redis
+  // command; share-card requests stay limited so previews cannot drain the
+  // ratings budget.
+  if (crawler && !shareCard) return NextResponse.next();
 
   const limiter = limiterFor(pathname);
   if (!limiter) return NextResponse.next();
