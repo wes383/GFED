@@ -32,7 +32,7 @@ export default function FeedbackLink({
   url.searchParams.set("locale", locale);
 
   return (
-    <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-text-tertiary">
+    <p className="mt-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[11.5px] text-text-tertiary">
       <a
         href={url.toString()}
         target="_blank"

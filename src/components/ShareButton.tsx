@@ -70,12 +70,12 @@ export default function ShareButton({ label, copiedLabel }: Props) {
       onClick={share}
       className="inline-flex items-center gap-1 rounded-sm py-1 text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
     >
+      {copied ? copiedLabel : label}
       {copied ? (
         <CheckIcon aria-hidden className="size-3 text-brand" />
       ) : (
         <Share2Icon aria-hidden className="size-3 opacity-70" />
       )}
-      {copied ? copiedLabel : label}
     </button>
   );
 }
