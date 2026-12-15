@@ -7,6 +7,13 @@ const MISS_TTL_SECONDS = 6 * 60 * 60;
 const DAILY_CALL_BUDGET = 900;
 /** Caps how many upstream lookups one visitor IP can trigger per day. */
 const IP_DAILY_BUDGET = 30;
+/** Comma-separated IPs that skip both budgets, e.g. the operator's own. */
+const EXEMPT_IPS = new Set(
+  (process.env.MDBLIST_EXEMPT_IPS ?? "")
+    .split(",")
+    .map((ip) => ip.trim())
+    .filter(Boolean),
+);
 const CACHE_PREFIX = "gfed:mdb:rating:";
 const BUDGET_PREFIX = "gfed:mdb:calls:";
 const IP_BUDGET_PREFIX = "gfed:mdb:ip:";
@@ -131,18 +138,22 @@ export async function getRatings(
 
     // Count only real upstream calls, not cached page views or requests turned
     // away by either budget.
+    const exempt = clientIp ? EXEMPT_IPS.has(clientIp) : false;
     const date = today();
     const dailyKey = budgetKey(date);
-    const used = (await redis.get<number>(dailyKey)) ?? 0;
-    if (used >= DAILY_CALL_BUDGET) return UNAVAILABLE;
+    const ipKey = clientIp && !exempt ? ipBudgetKey(clientIp, date) : null;
 
-    const ipKey = clientIp ? ipBudgetKey(clientIp, date) : null;
-    const ipUsed = ipKey ? ((await redis.get<number>(ipKey)) ?? 0) : 0;
-    if (ipKey && ipUsed >= IP_DAILY_BUDGET) return UNAVAILABLE;
+    if (!exempt) {
+      const used = (await redis.get<number>(dailyKey)) ?? 0;
+      if (used >= DAILY_CALL_BUDGET) return UNAVAILABLE;
+
+      const ipUsed = ipKey ? ((await redis.get<number>(ipKey)) ?? 0) : 0;
+      if (ipKey && ipUsed >= IP_DAILY_BUDGET) return UNAVAILABLE;
+    }
 
     const next = await redis.incr(dailyKey);
     if (next === 1) await redis.expire(dailyKey, 2 * 24 * 60 * 60);
-    if (next > DAILY_CALL_BUDGET) {
+    if (!exempt && next > DAILY_CALL_BUDGET) {
       await redis.decr(dailyKey);
       return UNAVAILABLE;
     }
@@ -165,6 +176,7 @@ export async function getRatings(
       path,
       used: next,
       ipUsed: ipNext,
+      exempt,
     });
 
     const data = await fetchMedia(imdbId, apiKey);
