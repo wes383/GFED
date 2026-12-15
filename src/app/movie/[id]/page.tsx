@@ -131,6 +131,7 @@ export default async function MoviePage({ params }: Props) {
           clientIp,
           userAgent,
           path: `/movie/${id}`,
+          releaseDate: movie?.release_date ?? null,
           bypass,
         }),
   ]);

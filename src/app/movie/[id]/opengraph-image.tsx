@@ -55,6 +55,7 @@ export default async function Image({
           clientIp,
           userAgent,
           path: `/movie/${id}/opengraph-image`,
+          releaseDate: movie.release_date,
           bypass,
         })
       : null,

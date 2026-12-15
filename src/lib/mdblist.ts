@@ -1,7 +1,9 @@
 import { redis } from "./redis";
 
 const BASE = "https://api.mdblist.com";
-const CACHE_TTL_SECONDS = 24 * 60 * 60;
+const CACHE_TTL_RECENT_SECONDS = 2 * 24 * 60 * 60;
+const CACHE_TTL_ARCHIVE_SECONDS = 7 * 24 * 60 * 60;
+const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 /** Shorter than a hit: the film may gain ratings later. */
 const MISS_TTL_SECONDS = 6 * 60 * 60;
 const DAILY_CALL_BUDGET = 900;
@@ -37,6 +39,18 @@ function budgetKey(date: string) {
 
 function ipBudgetKey(ip: string, date: string) {
   return `${IP_BUDGET_PREFIX}${date}:${ip}`;
+}
+
+/**
+ * Recently released films accrue ratings quickly, so they refresh every 2 days;
+ * films older than a year have stable ratings and can stay cached for 7 days.
+ * Unknown or future release dates take the shorter TTL.
+ */
+export function cacheTtlSeconds(releaseDate: string | null | undefined) {
+  const released = releaseDate ? Date.parse(releaseDate) : Number.NaN;
+  return Number.isFinite(released) && Date.now() - released > ONE_YEAR_MS
+    ? CACHE_TTL_ARCHIVE_SECONDS
+    : CACHE_TTL_RECENT_SECONDS;
 }
 
 /** Marks a film MDBList has no ratings for, so the miss is not re-requested. */
@@ -200,6 +214,8 @@ export interface RatingsOptions {
   userAgent?: string | null;
   /** Page or route that triggered the lookup, for upstream call logs. */
   path?: string | null;
+  /** TMDB release date, used to pick the cache TTL by film age. */
+  releaseDate?: string | null;
   /** Operator bypass from the signed-in cookie; skips both daily budgets. */
   bypass?: boolean;
 }
@@ -211,6 +227,7 @@ export async function getRatings(
     clientIp = null,
     userAgent = null,
     path = null,
+    releaseDate = null,
     bypass = false,
   }: RatingsOptions = {},
 ): Promise<RatingsLookup> {
@@ -221,6 +238,8 @@ export async function getRatings(
   // Crawlers skip ratings entirely. Most of what they fetch is long-tail and
   // not cached anyway, so the lookup would only spend a Redis command.
   if (cacheOnly) return EMPTY;
+
+  const ttlSeconds = cacheTtlSeconds(releaseDate);
 
   // Without Redis, keep the existing fetch cache with a longer lifetime.
   if (!redis) {
@@ -234,7 +253,7 @@ export async function getRatings(
         ipUsed: null,
       });
       const res = await fetch(`${BASE}/imdb/movie/${imdbId}/?apikey=${apiKey}`, {
-        next: { revalidate: CACHE_TTL_SECONDS },
+        next: { revalidate: ttlSeconds },
       });
       if (res.status === 404) return EMPTY;
       if (!res.ok) return UNAVAILABLE;
@@ -284,7 +303,7 @@ export async function getRatings(
       return EMPTY;
     }
 
-    await redis.set(cacheKey, data, { ex: CACHE_TTL_SECONDS });
+    await redis.set(cacheKey, data, { ex: ttlSeconds });
     return { status: "ok", media: data };
   } catch {
     // Redis or MDBList failure: degrade to "unavailable" rather than bypassing
