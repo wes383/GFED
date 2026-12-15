@@ -31,6 +31,7 @@ export default function HeaderNav({ items, label }: Props) {
           <Link
             key={item.href}
             href={item.href}
+            prefetch={false}
             data-tone-region={item.toneRegion}
             aria-current={active ? "page" : undefined}
             className={cn(
