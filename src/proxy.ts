@@ -1,32 +1,5 @@
-import { Ratelimit } from "@upstash/ratelimit";
 import { NextResponse, type NextRequest } from "next/server";
-import { AI_AGENT_UA, CRAWLER_UA } from "@/lib/crawlerUa";
-import { redis } from "@/lib/redis";
-
-/** Film pages spend a ratings lookup; search spends a TMDB query. */
-const movieLimiter = redis
-  ? new Ratelimit({
-      redis,
-      limiter: Ratelimit.slidingWindow(10, "1 m"),
-      prefix: "gfed:rl:movie",
-    })
-  : null;
-
-const searchLimiter = redis
-  ? new Ratelimit({
-      redis,
-      limiter: Ratelimit.slidingWindow(30, "1 m"),
-      prefix: "gfed:rl:search",
-    })
-  : null;
-
-function limiterFor(pathname: string) {
-  if (pathname.startsWith("/movie/")) return movieLimiter;
-  if (pathname === "/search" || pathname.startsWith("/search/")) {
-    return searchLimiter;
-  }
-  return null;
-}
+import { AI_AGENT_UA } from "@/lib/crawlerUa";
 
 const IMDB_MOVIE = /^\/movie\/(tt\d{7,9})$/i;
 const LOOKUP_TTL = 60 * 60 * 1000;
@@ -67,38 +40,10 @@ async function resolveImdbMovie(imdbId: string) {
   }
 }
 
-function tooMany(reset: number, limit: number, remaining: number) {
-  return new NextResponse("Too Many Requests", {
-    status: 429,
-    headers: {
-      "Cache-Control": "no-store",
-      "Retry-After": String(
-        Math.max(1, Math.ceil((reset - Date.now()) / 1000)),
-      ),
-      "X-RateLimit-Limit": String(limit),
-      "X-RateLimit-Remaining": String(remaining),
-    },
-  });
-}
-
-function clientIp(request: NextRequest) {
-  return (
-    request.headers.get("cf-connecting-ip") ??
-    request.headers.get("x-real-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    null
-  );
-}
-
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const userAgent = request.headers.get("user-agent") ?? "";
   const shareCard = pathname.includes("/opengraph-image");
-  // Crawlers never read MDBList and hit cached TMDB/Supabase payloads, so
-  // spending a Redis command to rate-limit them only burns quota. Share cards
-  // are the exception: generating one can spend a ratings lookup. The page
-  // still renders and the IMDb redirect below still runs.
-  const crawler = CRAWLER_UA.test(userAgent);
 
   // AI agents get the static brand card instead of an on-demand render, which
   // would cost a ratings lookup. Social preview fetchers still get the real
@@ -122,39 +67,9 @@ export async function proxy(request: NextRequest) {
     }
   }
 
-  // Crawlers keep their unlimited page access but no longer cost a Redis
-  // command; share-card requests stay limited so previews cannot drain the
-  // ratings budget.
-  if (crawler && !shareCard) return NextResponse.next();
-
-  const limiter = limiterFor(pathname);
-  if (!limiter) return NextResponse.next();
-
-  const ip = clientIp(request);
-  // Without a trusted client IP, skip limiting rather than sharing one bucket
-  // across every visitor.
-  if (!ip) return NextResponse.next();
-
-  try {
-    const { success, limit, remaining, reset } = await limiter.limit(ip);
-
-    if (!success) return tooMany(reset, limit, remaining);
-  } catch {
-    // Fail open: a Redis outage should not take the site down.
-  }
-
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: [
-    "/movie/:path*",
-    "/person/:path*",
-    "/lists",
-    "/lists/:path*",
-    "/awards",
-    "/awards/:path*",
-    "/search",
-    "/search/:path*",
-  ],
+  matcher: ["/movie/:path*"],
 };
