@@ -7,6 +7,8 @@ interface Props {
   meta: string;
   poster: string | null;
   badge?: string;
+  /** GFED score shown as a pill in place of the rank badge. */
+  score?: { total: number; grade: string } | null;
   priority?: boolean;
 }
 
@@ -16,6 +18,7 @@ export default function MovieCard({
   meta,
   poster,
   badge,
+  score,
   priority,
 }: Props) {
   return (
@@ -33,10 +36,19 @@ export default function MovieCard({
             priority={priority}
           />
         </div>
-        {badge && (
-          <span className="absolute top-1.5 left-1.5 rounded-xs border border-border-subtle bg-bg/85 px-1 py-px text-[10px] leading-4 font-medium tabular-nums text-text-secondary backdrop-blur-sm">
-            {badge}
+        {score ? (
+          <span className="absolute top-1.5 left-1.5 inline-flex items-baseline gap-1 rounded-xs border border-brand-ring bg-bg/85 px-1 py-px text-[10px] leading-4 font-semibold tabular-nums text-brand backdrop-blur-sm">
+            {score.total}
+            <span className="text-[9px] font-medium opacity-80">
+              {score.grade}
+            </span>
           </span>
+        ) : (
+          badge && (
+            <span className="absolute top-1.5 left-1.5 rounded-xs border border-border-subtle bg-bg/85 px-1 py-px text-[10px] leading-4 font-medium tabular-nums text-text-secondary backdrop-blur-sm">
+              {badge}
+            </span>
+          )
         )}
       </div>
       <h3 className="mt-2 line-clamp-1 text-ui font-medium text-text transition-colors duration-150 group-hover:text-brand">

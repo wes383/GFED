@@ -236,6 +236,15 @@ export function getMovie(id: number, locale: Locale) {
   );
 }
 
+/** Lightweight IMDb lookup for list responses, which omit external IDs. */
+export function getMovieExternalIds(id: number) {
+  return request<{ id: number; imdb_id: string | null }>(
+    `/movie/${id}/external_ids`,
+    {},
+    86400,
+  );
+}
+
 export function getPerson(id: number, locale: Locale) {
   return request<TmdbPersonDetail>(
     `/person/${id}`,

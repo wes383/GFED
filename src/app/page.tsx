@@ -1,11 +1,19 @@
 import { ShuffleIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import AwardsOverview from "@/components/AwardsOverview";
+import FeaturedLists from "@/components/FeaturedLists";
 import PopularMovies, {
   PopularMoviesSkeleton,
 } from "@/components/PopularMovies";
+import TopRatedWeek, {
+  TopRatedWeekSkeleton,
+} from "@/components/TopRatedWeek";
 import { Button } from "@/components/ui/button";
+import { formatNumber } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
+import { LISTS } from "@/lib/lists";
+import { RATING_SOURCES } from "@/lib/ratings";
 
 interface Props {
   searchParams: Promise<{ random?: string }>;
@@ -30,12 +38,37 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage({ searchParams }: Props) {
-  const [{ random }, { t }] = await Promise.all([searchParams, getI18n()]);
+  const [{ random }, { locale, t }] = await Promise.all([
+    searchParams,
+    getI18n(),
+  ]);
   const randomFailed = random === "failed";
+
+  const years = LISTS.flatMap((list) => list.yearRange.match(/\d{4}/g) ?? []).map(
+    Number,
+  );
+  const metrics = [
+    { label: t.home.metricLists, value: formatNumber(LISTS.length, locale) },
+    {
+      label: t.home.metricPublishers,
+      value: formatNumber(
+        new Set(LISTS.map((list) => list.publisher)).size,
+        locale,
+      ),
+    },
+    {
+      label: t.home.metricSources,
+      value: formatNumber(RATING_SOURCES.length, locale),
+    },
+    {
+      label: t.home.metricYears,
+      value: `${Math.min(...years)}–${Math.max(...years)}`,
+    },
+  ];
 
   return (
     <div className="shell">
-      <section className="pt-12 pb-10 sm:pt-20 sm:pb-14">
+      <section className="pt-12 pb-8 sm:pt-20 sm:pb-10">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <h1 className="max-w-[26ch] text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-text sm:text-[40px]">
             {t.home.heroTitle}
@@ -65,11 +98,36 @@ export default async function HomePage({ searchParams }: Props) {
             </Button>
           </div>
         </div>
+
+        <dl className="mt-10 grid grid-cols-2 gap-x-4 gap-y-5 border-y border-border-subtle py-5 sm:grid-cols-4">
+          {metrics.map((metric) => (
+            <div key={metric.label}>
+              <dt className="text-[11px] text-text-quaternary">
+                {metric.label}
+              </dt>
+              <dd className="mt-1 text-[18px] font-semibold tracking-[-0.01em] tabular-nums text-text">
+                {metric.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <Suspense fallback={<PopularMoviesSkeleton />}>
-        <PopularMovies />
-      </Suspense>
+      <div className="space-y-12 pb-4">
+        <Suspense fallback={<PopularMoviesSkeleton />}>
+          <PopularMovies />
+        </Suspense>
+
+        <Suspense fallback={<TopRatedWeekSkeleton />}>
+          <TopRatedWeek />
+        </Suspense>
+
+        <FeaturedLists />
+
+        <Suspense fallback={null}>
+          <AwardsOverview />
+        </Suspense>
+      </div>
     </div>
   );
 }
