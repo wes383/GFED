@@ -75,9 +75,7 @@ export default async function HomePage({ searchParams }: Props) {
             prefetch={false}
             className="group relative flex items-center gap-3 rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-md border border-border-subtle bg-surface-2 text-brand">
-              <TrophyIcon className="size-3.5" />
-            </span>
+            <TrophyIcon className="size-4 shrink-0 text-brand" />
             <span className="min-w-0 flex-1">
               <span className="block text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
                 {t.nav.awards}
@@ -97,9 +95,7 @@ export default async function HomePage({ searchParams }: Props) {
             prefetch={false}
             className="group relative flex items-center gap-3 rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
           >
-            <span className="grid size-8 shrink-0 place-items-center rounded-md border border-border-subtle bg-surface-2 text-brand">
-              <ListIcon className="size-3.5" />
-            </span>
+            <ListIcon className="size-4 shrink-0 text-brand" />
             <span className="min-w-0 flex-1">
               <span className="block text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
                 {t.nav.lists}
