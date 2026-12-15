@@ -12,13 +12,22 @@ import {
 import NativeSelect from "@/components/ui/native-select";
 import type { Dictionary } from "@/lib/i18n";
 import { readWatchRegion, writeWatchRegion } from "@/lib/preference";
-import type { Locale } from "@/lib/prefs";
 import type { TmdbWatchProvider, TmdbWatchRegion } from "@/lib/tmdb";
 import SectionHeading from "./SectionHeading";
 
+interface RegionOption {
+  code: string;
+  label: string;
+}
+
 interface Props {
   regions: Record<string, TmdbWatchRegion>;
-  locale: Locale;
+  /**
+   * Region names and their order are resolved on the server: `Intl.DisplayNames`
+   * ships different ICU data in Node and browsers, which would otherwise
+   * produce a hydration mismatch.
+   */
+  options: RegionOption[];
   t: Dictionary;
   /** Visitor's country from edge geo headers; used when no region is saved. */
   defaultRegion?: string;
@@ -48,16 +57,10 @@ function pickRegion(
 
 export default function WatchProviders({
   regions,
-  locale,
+  options,
   t,
   defaultRegion,
 }: Props) {
-  const language = locale === "zh" ? "zh-CN" : "en";
-  const display = new Intl.DisplayNames([language], { type: "region" });
-  const options = Object.keys(regions)
-    .map((code) => ({ code, label: display.of(code) ?? code }))
-    .sort((a, b) => a.label.localeCompare(b.label, language));
-
   const [region, setRegion] = useState(() =>
     pickRegion(regions, defaultRegion, null),
   );

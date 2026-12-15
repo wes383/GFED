@@ -225,6 +225,15 @@ export default async function MoviePage({ params }: Props) {
     null;
 
   const watchRegions = movie?.["watch/providers"]?.results ?? {};
+  // Resolved on the server so the client renders the same option labels and
+  // order: Node and browsers carry different ICU data for region names.
+  const watchRegionOptions = (() => {
+    const language = locale === "zh" ? "zh-CN" : "en";
+    const display = new Intl.DisplayNames([language], { type: "region" });
+    return Object.keys(watchRegions)
+      .map((code) => ({ code, label: display.of(code) ?? code }))
+      .sort((a, b) => a.label.localeCompare(b.label, language));
+  })();
 
   const statusLabel = movie?.status
     ? (STATUS_LABELS[movie.status]?.[locale] ?? movie.status)
@@ -531,7 +540,7 @@ export default async function MoviePage({ params }: Props) {
           {Object.keys(watchRegions).length > 0 && (
             <WatchProviders
               regions={watchRegions}
-              locale={locale}
+              options={watchRegionOptions}
               t={t}
               defaultRegion={country}
             />
