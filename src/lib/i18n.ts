@@ -45,7 +45,8 @@ const zh = {
     ratings: "各平台评分",
     votes: "{n} 人评价",
     noRatings: "暂无评分数据",
-    ratingsUnavailable: "评分数据暂时不可用，请稍后再试。",
+    ratingsUnavailable:
+      "暂时无法获取平台评分：评分服务可能繁忙，或今日查询额度已用完，请稍后再试。",
     gfedScore: "GFED 评分",
     audienceScore: "观众口碑",
     criticScore: "影评人口碑",
@@ -261,7 +262,8 @@ const en: Dictionary = {
     ratings: "Ratings",
     votes: "{n} votes",
     noRatings: "No ratings available",
-    ratingsUnavailable: "Ratings are temporarily unavailable. Try again later.",
+    ratingsUnavailable:
+      "Ratings couldn't be loaded right now: the ratings service may be busy or today's lookup limit has been reached. Please try again later.",
     gfedScore: "GFED Score",
     audienceScore: "Audience",
     criticScore: "Critics",
