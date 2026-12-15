@@ -26,7 +26,7 @@ export default function HomeSearch({ placeholder, label }: Props) {
     <form
       role="search"
       onSubmit={submit}
-      className="flex w-full max-w-md items-center gap-2"
+      className="flex w-full min-w-0 flex-1 items-center gap-2 sm:max-w-md"
     >
       <div className="relative min-w-0 flex-1">
         <SearchIcon
