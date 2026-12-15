@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_SC, Plus_Jakarta_Sans } from "next/font/google";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import HomeFooter from "@/components/HomeFooter";
 import ImageProxyProvider from "@/components/ImageProxyProvider";
 import JsonLd from "@/components/JsonLd";
+import { getVisitorCountry } from "@/lib/geo";
 import { getDictionary, getLocale } from "@/lib/i18n";
 import { THEME_COOKIE } from "@/lib/prefs";
 import { SITE_URL } from "@/lib/site";
@@ -58,17 +59,11 @@ export default async function RootLayout({
 }) {
   const [locale, store] = await Promise.all([getLocale(), cookies()]);
   const theme = store.get(THEME_COOKIE)?.value === "dark" ? "dark" : "";
-  const headerStore = await headers();
   // TMDB's image host is unreliable from mainland China, so those visits start
-  // on the proxy instead of waiting for a failed direct request. Cloudflare's
-  // header comes first: behind its proxy Vercel only sees Cloudflare's IP. An
-  // unknown country is treated the same way, otherwise hosts without a geo
-  // header (local dev, other platforms) would flash while switching.
-  const country = (
-    headerStore.get("cf-ipcountry") ??
-    headerStore.get("x-vercel-ip-country") ??
-    ""
-  ).toUpperCase();
+  // on the proxy instead of waiting for a failed direct request. An unknown
+  // country is treated the same way, otherwise hosts without a geo header
+  // (local dev, other platforms) would flash while switching.
+  const country = await getVisitorCountry();
   const preferProxy = country === "CN" || country === "";
   const t = getDictionary(locale);
   const website = {

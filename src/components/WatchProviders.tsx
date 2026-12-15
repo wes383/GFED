@@ -20,6 +20,8 @@ interface Props {
   regions: Record<string, TmdbWatchRegion>;
   locale: Locale;
   t: Dictionary;
+  /** Visitor's country from edge geo headers; used when no region is saved. */
+  defaultRegion?: string;
 }
 
 function uniqueProviders(items: TmdbWatchProvider[] | undefined) {
@@ -33,7 +35,23 @@ function uniqueProviders(items: TmdbWatchProvider[] | undefined) {
   });
 }
 
-export default function WatchProviders({ regions, locale, t }: Props) {
+function pickRegion(
+  regions: Record<string, TmdbWatchRegion>,
+  defaultRegion: string | undefined,
+  saved: string | null,
+) {
+  if (saved && regions[saved]) return saved;
+  if (defaultRegion && regions[defaultRegion]) return defaultRegion;
+  if (regions.US) return "US";
+  return Object.keys(regions)[0] ?? "";
+}
+
+export default function WatchProviders({
+  regions,
+  locale,
+  t,
+  defaultRegion,
+}: Props) {
   const language = locale === "zh" ? "zh-CN" : "en";
   const display = new Intl.DisplayNames([language], { type: "region" });
   const options = Object.keys(regions)
@@ -41,14 +59,12 @@ export default function WatchProviders({ regions, locale, t }: Props) {
     .sort((a, b) => a.label.localeCompare(b.label, language));
 
   const [region, setRegion] = useState(() =>
-    regions.US ? "US" : (options[0]?.code ?? ""),
+    pickRegion(regions, defaultRegion, null),
   );
 
   useEffect(() => {
-    const saved = readWatchRegion();
-    const fallbackCode = regions.US ? "US" : (options[0]?.code ?? "");
-    setRegion(saved && regions[saved] ? saved : fallbackCode);
-  }, [regions]);
+    setRegion(pickRegion(regions, defaultRegion, readWatchRegion()));
+  }, [regions, defaultRegion]);
 
   const changeRegion = (value: string) => {
     setRegion(value);

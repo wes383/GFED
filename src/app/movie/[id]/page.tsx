@@ -14,12 +14,14 @@ import RankingsPanel from "@/components/RankingsPanel";
 import RatingPanel from "@/components/RatingPanel";
 import ScorePanel from "@/components/ScorePanel";
 import SectionHeading from "@/components/SectionHeading";
+import ShareButton from "@/components/ShareButton";
 import WatchProviders from "@/components/WatchProviders";
 import { Button } from "@/components/ui/button";
 import { getMovieProfile } from "@/lib/awards";
 import { countryName } from "@/lib/countries";
 import { isCrawlerRequest } from "@/lib/crawler";
 import { fill, yearOf } from "@/lib/format";
+import { getVisitorCountry } from "@/lib/geo";
 import { getI18n, getLocale } from "@/lib/i18n";
 import { getRatings } from "@/lib/mdblist";
 import { loadMovie } from "@/lib/movieData";
@@ -83,10 +85,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function MoviePage({ params }: Props) {
-  const [{ id }, { locale, t }, crawler] = await Promise.all([
+  const [{ id }, { locale, t }, crawler, country] = await Promise.all([
     params,
     getI18n(),
     isCrawlerRequest(),
+    getVisitorCountry(),
   ]);
 
   // IMDb URLs are aliases; send them to the canonical TMDB URL for good.
@@ -403,6 +406,13 @@ export default async function MoviePage({ params }: Props) {
                 ))}
               </div>
             )}
+
+            <div className="mt-3 hidden sm:block">
+              <ShareButton
+                label={t.common.share}
+                copiedLabel={t.common.linkCopied}
+              />
+            </div>
           </div>
   
           <div className="min-w-0">
@@ -498,6 +508,13 @@ export default async function MoviePage({ params }: Props) {
                 ))}
               </div>
             )}
+
+            <div className="mt-3 sm:hidden">
+              <ShareButton
+                label={t.common.share}
+                copiedLabel={t.common.linkCopied}
+              />
+            </div>
           </div>
         </div>
   
@@ -512,7 +529,12 @@ export default async function MoviePage({ params }: Props) {
           />
 
           {Object.keys(watchRegions).length > 0 && (
-            <WatchProviders regions={watchRegions} locale={locale} t={t} />
+            <WatchProviders
+              regions={watchRegions}
+              locale={locale}
+              t={t}
+              defaultRegion={country}
+            />
           )}
   
           {awards.length > 0 && (

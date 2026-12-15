@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n";
 import type { MovieScore } from "@/lib/score";
 import SectionHeading from "./SectionHeading";
@@ -70,6 +71,22 @@ export default function ScorePanel({ score, t, unavailable }: Props) {
               ))}
             </dl>
           </div>
+
+          <p className="mt-4 text-[11.5px] tabular-nums text-text-tertiary">
+            {t.movie.scoreBase}{" "}
+            {score.base === null ? "—" : score.base.toFixed(1)}
+            {" + "}
+            {t.movie.scoreBonus} {score.bonus.toFixed(1)}
+            {" = "}
+            <span className="text-text-secondary">{score.total}</span>
+            {"  ·  "}
+            <Link
+              href="/about"
+              className="rounded-sm transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+            >
+              {t.movie.scoreMethod}
+            </Link>
+          </p>
         </>
       )}
     </section>
