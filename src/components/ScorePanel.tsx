@@ -25,7 +25,21 @@ export default function ScorePanel({ score, t, unavailable }: Props) {
 
   return (
     <section>
-      <SectionHeading aside={confidence}>{t.movie.gfedScore}</SectionHeading>
+      <SectionHeading
+        aside={
+          <>
+            <span>{confidence}</span>
+            <Link
+              href="/about"
+              className="rounded-sm transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+            >
+              {t.movie.scoreMethod}
+            </Link>
+          </>
+        }
+      >
+        {t.movie.gfedScore}
+      </SectionHeading>
 
       {score.total === null ? (
         <p className="py-4 text-ui text-text-tertiary">
@@ -77,15 +91,6 @@ export default function ScorePanel({ score, t, unavailable }: Props) {
             {score.base === null ? "—" : score.base.toFixed(1)}
             {" + "}
             {t.movie.scoreBonus} {score.bonus.toFixed(1)}
-            {" = "}
-            <span className="text-text-secondary">{score.total}</span>
-            {"  ·  "}
-            <Link
-              href="/about"
-              className="rounded-sm transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
-            >
-              {t.movie.scoreMethod}
-            </Link>
           </p>
         </>
       )}
