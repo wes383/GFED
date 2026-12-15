@@ -100,7 +100,9 @@ export default async function ListPage({ params, searchParams }: Props) {
 
   const entries = await mapWithConcurrency(list.entries, 8, async (entry) => ({
     entry,
-    tmdb: await findByImdbId(entry.movie.imdb_id, locale).catch(() => null),
+    tmdb: entry.movie.imdb_id
+      ? await findByImdbId(entry.movie.imdb_id, locale).catch(() => null)
+      : null,
   }));
 
   // Some lists start at #1001 (TSPDT's second half), so the range labels are
@@ -237,11 +239,13 @@ export default async function ListPage({ params, searchParams }: Props) {
                 >
                   {section.items.map(({ entry, tmdb }, index) => (
                     <MovieCard
-                      key={`${entry.movie.imdb_id}-${entry.rank}`}
+                      key={`${entry.movie.imdb_id ?? entry.movie.title}-${entry.rank}`}
                       href={
                         tmdb
                           ? `/movie/${tmdb.id}`
-                          : `/movie/${entry.movie.imdb_id}`
+                          : entry.movie.imdb_id
+                            ? `/movie/${entry.movie.imdb_id}`
+                            : `/search?q=${encodeURIComponent(entry.movie.title)}`
                       }
                       title={tmdb?.title ?? entry.movie.title}
                       meta={[entry.movie.year, entry.movie.director]
