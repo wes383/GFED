@@ -39,6 +39,25 @@ export default async function HomePage({ searchParams }: Props) {
   const [{ random }, { t }] = await Promise.all([searchParams, getI18n()]);
   const randomFailed = random === "failed";
 
+  const randomAction = (
+    <>
+      {randomFailed && (
+        <p className="text-[11.5px] text-danger">{t.home.randomFailed}</p>
+      )}
+      <Button
+        asChild
+        variant="outline"
+        size="sm"
+        className="h-9 px-3 sm:h-7 sm:px-2.5"
+      >
+        <a href="/api/random">
+          <ShuffleIcon />
+          {t.home.random}
+        </a>
+      </Button>
+    </>
+  );
+
   return (
     <div className="shell">
       <section className="pt-12 pb-10 sm:pt-20 sm:pb-14">
@@ -47,27 +66,18 @@ export default async function HomePage({ searchParams }: Props) {
             {t.home.heroTitle}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            {randomFailed && (
-              <p className="text-[11.5px] text-danger">{t.home.randomFailed}</p>
-            )}
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="h-9 px-3 sm:h-7 sm:px-2.5"
-            >
-              <a href="/api/random">
-                <ShuffleIcon />
-                {t.home.random}
-              </a>
-            </Button>
+          <div className="hidden flex-wrap items-center gap-x-3 gap-y-2 sm:flex">
+            {randomAction}
           </div>
         </div>
 
         <p className="mt-4 max-w-[46ch] text-[14px] leading-relaxed text-text-secondary">
           {t.home.heroSubtitle}
         </p>
+
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 sm:hidden">
+          {randomAction}
+        </div>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link
