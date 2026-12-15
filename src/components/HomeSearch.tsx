@@ -43,10 +43,10 @@ export default function HomeSearch({ placeholder, label }: Props) {
           autoComplete="off"
           spellCheck={false}
           enterKeyHint="search"
-          className="h-9 pr-3 pl-8 text-[13px] [&::-webkit-search-cancel-button]:appearance-none"
+          className="h-9 pr-3 pl-8 text-[13px] sm:h-7 sm:pr-2.5 sm:pl-7 sm:text-[12px] [&::-webkit-search-cancel-button]:appearance-none"
         />
       </div>
-      <Button type="submit" size="sm" className="h-9 px-3">
+      <Button type="submit" size="sm" className="h-9 px-3 sm:h-7 sm:px-2.5">
         {label}
       </Button>
     </form>

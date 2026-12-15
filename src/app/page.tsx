@@ -105,7 +105,12 @@ export default async function HomePage({ searchParams }: Props) {
           {randomFailed && (
             <p className="text-[11.5px] text-danger">{t.home.randomFailed}</p>
           )}
-          <Button asChild variant="outline" size="sm" className="h-9 px-3">
+          <Button
+            asChild
+            variant="outline"
+            size="sm"
+            className="h-9 px-3 sm:h-7 sm:px-2.5"
+          >
             <a href="/api/random">
               <ShuffleIcon />
               {t.home.random}
