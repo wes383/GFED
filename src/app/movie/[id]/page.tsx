@@ -415,13 +415,6 @@ export default async function MoviePage({ params }: Props) {
                 ))}
               </div>
             )}
-
-            <div className="mt-3 hidden sm:block">
-              <ShareButton
-                label={t.common.share}
-                copiedLabel={t.common.linkCopied}
-              />
-            </div>
           </div>
   
           <div className="min-w-0">
@@ -517,13 +510,6 @@ export default async function MoviePage({ params }: Props) {
                 ))}
               </div>
             )}
-
-            <div className="mt-3 sm:hidden">
-              <ShareButton
-                label={t.common.share}
-                copiedLabel={t.common.linkCopied}
-              />
-            </div>
           </div>
         </div>
   
@@ -622,6 +608,12 @@ export default async function MoviePage({ params }: Props) {
           subjectType="movie"
           subjectId={imdbId}
           subjectTitle={title}
+          action={
+            <ShareButton
+              label={t.common.share}
+              copiedLabel={t.common.linkCopied}
+            />
+          }
         />
       </article>    </>
   );
