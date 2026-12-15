@@ -12,6 +12,10 @@ export interface MovieScore {
   critic: number | null;
   /** Null when the film has no list placement and no awards. */
   acclaim: number | null;
+  /** Ratings-only score before the honours bonus, unrounded. */
+  base: number | null;
+  /** Points the honours bonus adds on top of the base, unrounded. */
+  bonus: number;
   confidence: Confidence;
 }
 
@@ -212,10 +216,9 @@ export function scoreMovie(
   // audience and no critic ratings there is no score to bonus, so honours alone
   // leave the total empty rather than standing in as a score of their own.
   const base = ratingWeight > 0 ? ratingSum / ratingWeight : null;
+  const bonus = base === null ? 0 : HONOUR_BONUS * (acclaim ?? 0);
   const total =
-    base === null
-      ? null
-      : Math.round(clamp(base + HONOUR_BONUS * (acclaim ?? 0), 0, 100));
+    base === null ? null : Math.round(clamp(base + bonus, 0, 100));
   const dimensions =
     (audience ? 1 : 0) + (critic ? 1 : 0) + (hasHonours ? 1 : 0);
 
@@ -225,6 +228,8 @@ export function scoreMovie(
     audience: audience?.score ?? null,
     critic: critic?.score ?? null,
     acclaim,
+    base,
+    bonus,
     confidence:
       dimensions === 3 && (audience?.count ?? 0) >= 4
         ? "high"

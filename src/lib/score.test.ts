@@ -83,6 +83,8 @@ describe("scoreMovie", () => {
       audience: null,
       critic: null,
       acclaim: null,
+      base: null,
+      bonus: 0,
       confidence: "low",
     });
   });
@@ -197,6 +199,8 @@ describe("honours", () => {
     );
     expect(score.acclaim).toBeCloseTo(54.5455, 3);
     // 50 + 0.08 * 54.5455 = 54.3636
+    expect(score.base).toBeCloseTo(50, 4);
+    expect(score.bonus).toBeCloseTo(4.3636, 3);
     expect(score.total).toBe(54);
   });
 
