@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { AI_AGENT_UA, CRAWLER_UA } from "@/lib/crawlerUa";
 import { redis } from "@/lib/redis";
 
-/** Only film pages are limited; they are the only ones spending a ratings lookup. */
+/** Film pages spend a ratings lookup; search spends a TMDB query. */
 const movieLimiter = redis
   ? new Ratelimit({
       redis,
@@ -12,9 +12,19 @@ const movieLimiter = redis
     })
   : null;
 
+const searchLimiter = redis
+  ? new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(30, "1 m"),
+      prefix: "gfed:rl:search",
+    })
+  : null;
+
 function limiterFor(pathname: string) {
-  if (!movieLimiter) return null;
   if (pathname.startsWith("/movie/")) return movieLimiter;
+  if (pathname === "/search" || pathname.startsWith("/search/")) {
+    return searchLimiter;
+  }
   return null;
 }
 
@@ -144,5 +154,7 @@ export const config = {
     "/lists/:path*",
     "/awards",
     "/awards/:path*",
+    "/search",
+    "/search/:path*",
   ],
 };
