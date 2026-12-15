@@ -69,25 +69,25 @@ export default async function HomePage({ searchParams }: Props) {
           {t.home.heroSubtitle}
         </p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
           <Link
             href="/awards"
             prefetch={false}
-            className="group relative flex flex-col rounded-lg border border-border-subtle bg-surface-1 p-5 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
+            className="group relative flex flex-col rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
           >
             <span className="flex items-center justify-between gap-3">
-              <span className="grid size-9 place-items-center rounded-md border border-border-subtle bg-surface-2 text-brand">
-                <TrophyIcon className="size-4" />
+              <span className="grid size-8 place-items-center rounded-md border border-border-subtle bg-surface-2 text-brand">
+                <TrophyIcon className="size-3.5" />
               </span>
               <ArrowUpRightIcon
                 aria-hidden
                 className="size-4 text-text-quaternary opacity-0 transition-opacity duration-150 group-hover:opacity-100"
               />
             </span>
-            <span className="mt-4 text-[15px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
+            <span className="mt-3 text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
               {t.nav.awards}
             </span>
-            <span className="mt-1.5 text-[12px] leading-relaxed text-text-tertiary">
+            <span className="mt-1 text-[11.5px] leading-relaxed text-text-tertiary">
               {t.home.awardsDesc}
             </span>
           </Link>
@@ -95,21 +95,21 @@ export default async function HomePage({ searchParams }: Props) {
           <Link
             href="/lists"
             prefetch={false}
-            className="group relative flex flex-col rounded-lg border border-border-subtle bg-surface-1 p-5 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
+            className="group relative flex flex-col rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
           >
             <span className="flex items-center justify-between gap-3">
-              <span className="grid size-9 place-items-center rounded-md border border-border-subtle bg-surface-2 text-brand">
-                <ListIcon className="size-4" />
+              <span className="grid size-8 place-items-center rounded-md border border-border-subtle bg-surface-2 text-brand">
+                <ListIcon className="size-3.5" />
               </span>
               <ArrowUpRightIcon
                 aria-hidden
                 className="size-4 text-text-quaternary opacity-0 transition-opacity duration-150 group-hover:opacity-100"
               />
             </span>
-            <span className="mt-4 text-[15px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
+            <span className="mt-3 text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
               {t.nav.lists}
             </span>
-            <span className="mt-1.5 text-[12px] leading-relaxed text-text-tertiary">
+            <span className="mt-1 text-[11.5px] leading-relaxed text-text-tertiary">
               {t.home.listsDesc}
             </span>
           </Link>
