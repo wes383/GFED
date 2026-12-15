@@ -27,15 +27,16 @@ export default function ScorePanel({ score, t, unavailable }: Props) {
     <section>
       <SectionHeading
         aside={
-          <>
-            <span>{confidence}</span>
+          <span>
+            {confidence}
+            {" · "}
             <Link
               href="/about"
               className="rounded-sm transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
             >
               {t.movie.scoreMethod}
             </Link>
-          </>
+          </span>
         }
       >
         {t.movie.gfedScore}
