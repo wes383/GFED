@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { MDBLIST_BYPASS_COOKIE } from "@/lib/geo";
 
-const ONE_YEAR_SECONDS = 60 * 60 * 24 * 365;
+const FIVE_YEARS_SECONDS = 60 * 60 * 24 * 365 * 5;
 
 /**
  * Sets the operator's MDBList quota bypass cookie when the token matches
@@ -21,7 +21,7 @@ export function GET(request: NextRequest) {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: ONE_YEAR_SECONDS,
+    maxAge: FIVE_YEARS_SECONDS,
   });
   return res;
 }

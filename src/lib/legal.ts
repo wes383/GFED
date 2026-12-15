@@ -92,7 +92,7 @@ const zh: LegalTexts = {
               "gfed-mdblist-bypass",
               "运营者调试时跳过评分查询配额（仅运营者使用）",
               "第一方必要 Cookie",
-              "1 年",
+              "5 年",
             ],
             [
               "gfed:latest-only",
@@ -359,7 +359,7 @@ const en: LegalTexts = {
               "gfed-mdblist-bypass",
               "Skips the ratings-lookup quota for the operator's debugging (operator only)",
               "First-party strictly necessary cookie",
-              "1 year",
+              "5 years",
             ],
             [
               "gfed:latest-only",
