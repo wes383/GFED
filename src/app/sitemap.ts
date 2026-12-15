@@ -1,9 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getAwards, getList } from "@/lib/awards";
-import { mapWithConcurrency } from "@/lib/concurrency";
 import { LISTS } from "@/lib/lists";
 import { SITE_URL } from "@/lib/site";
-import { findByImdbId, getPopularPeople } from "@/lib/tmdb";
+import { getPopularPeople } from "@/lib/tmdb";
 
 const url = (path: string) => `${SITE_URL}${path}`;
 
@@ -59,38 +58,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const seenMovies = new Set<string>();
+  const movieRoutes: MetadataRoute.Sitemap = [];
   for (const list of listPages) {
     for (const entry of list?.entries ?? []) {
       const imdbId = entry.movie.imdb_id;
       if (!imdbId || seenMovies.has(imdbId)) continue;
       seenMovies.add(imdbId);
+      // The list API only exposes IMDb IDs; the movie page canonicalises each
+      // of these entries to its TMDB URL.
+      movieRoutes.push({
+        url: url(`/movie/${imdbId}`),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
     }
-  }
-
-  // The list API only exposes IMDb IDs, while the canonical film URL uses the
-  // TMDB ID (IMDb URLs redirect). Resolve them so the sitemap lists final URLs
-  // instead of redirects; any lookup that fails keeps the IMDb alias.
-  const resolvedMovies = await mapWithConcurrency(
-    [...seenMovies],
-    16,
-    async (imdbId) => {
-      const found = await findByImdbId(imdbId, "en").catch(() => null);
-      return { imdbId, tmdbId: found?.id ?? null };
-    },
-  );
-
-  const seenTmdb = new Set<number>();
-  const movieRoutes: MetadataRoute.Sitemap = [];
-  for (const { imdbId, tmdbId } of resolvedMovies) {
-    if (tmdbId !== null) {
-      if (seenTmdb.has(tmdbId)) continue;
-      seenTmdb.add(tmdbId);
-    }
-    movieRoutes.push({
-      url: url(tmdbId !== null ? `/movie/${tmdbId}` : `/movie/${imdbId}`),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    });
   }
 
   const seenPeople = new Set<number>();
