@@ -7,13 +7,6 @@ const MISS_TTL_SECONDS = 6 * 60 * 60;
 const DAILY_CALL_BUDGET = 900;
 /** Caps how many upstream lookups one visitor IP can trigger per day. */
 const IP_DAILY_BUDGET = 30;
-/** Comma-separated IPs that skip both budgets, e.g. the operator's own. */
-const EXEMPT_IPS = new Set(
-  (process.env.MDBLIST_EXEMPT_IPS ?? "")
-    .split(",")
-    .map((ip) => ip.trim())
-    .filter(Boolean),
-);
 const CACHE_PREFIX = "gfed:mdb:rating:";
 const BUDGET_PREFIX = "gfed:mdb:calls:";
 const IP_BUDGET_PREFIX = "gfed:mdb:ip:";
@@ -141,7 +134,7 @@ export async function getRatings(
 
     // Count only real upstream calls, not cached page views or requests turned
     // away by either budget.
-    const exempt = bypass || (clientIp ? EXEMPT_IPS.has(clientIp) : false);
+    const exempt = bypass;
     const date = today();
     const dailyKey = budgetKey(date);
     const ipKey = clientIp && !exempt ? ipBudgetKey(clientIp, date) : null;
