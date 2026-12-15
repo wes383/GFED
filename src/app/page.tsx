@@ -7,7 +7,6 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import HomeSearch from "@/components/HomeSearch";
 import PopularMovies, {
   PopularMoviesSkeleton,
 } from "@/components/PopularMovies";
@@ -43,9 +42,28 @@ export default async function HomePage({ searchParams }: Props) {
   return (
     <div className="shell">
       <section className="pt-12 pb-10 sm:pt-20 sm:pb-14">
-        <h1 className="max-w-[26ch] text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-text sm:text-[40px]">
-          {t.home.heroTitle}
-        </h1>
+        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
+          <h1 className="max-w-[26ch] text-[30px] leading-[1.1] font-semibold tracking-[-0.02em] text-text sm:text-[40px]">
+            {t.home.heroTitle}
+          </h1>
+
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            {randomFailed && (
+              <p className="text-[11.5px] text-danger">{t.home.randomFailed}</p>
+            )}
+            <Button
+              asChild
+              variant="outline"
+              size="sm"
+              className="h-9 px-3 sm:h-7 sm:px-2.5"
+            >
+              <a href="/api/random">
+                <ShuffleIcon />
+                {t.home.random}
+              </a>
+            </Button>
+          </div>
+        </div>
 
         <p className="mt-4 max-w-[46ch] text-[14px] leading-relaxed text-text-secondary">
           {t.home.heroSubtitle}
@@ -95,27 +113,6 @@ export default async function HomePage({ searchParams }: Props) {
               {t.home.listsDesc}
             </span>
           </Link>
-        </div>
-
-        <div className="mt-5 flex flex-wrap items-center gap-2">
-          <HomeSearch
-            placeholder={t.search.placeholder}
-            label={t.nav.search}
-          />
-          {randomFailed && (
-            <p className="text-[11.5px] text-danger">{t.home.randomFailed}</p>
-          )}
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="h-9 px-3 sm:h-7 sm:px-2.5"
-          >
-            <a href="/api/random">
-              <ShuffleIcon />
-              {t.home.random}
-            </a>
-          </Button>
         </div>
       </section>
 
