@@ -2,6 +2,7 @@ import { ImageResponse } from "next/og";
 import { getMovieProfile } from "@/lib/awards";
 import { isCrawlerRequest, isLinkPreviewRequest } from "@/lib/crawler";
 import { yearOf } from "@/lib/format";
+import { getClientIp, getUserAgent } from "@/lib/geo";
 import { getRatings } from "@/lib/mdblist";
 import { loadMovie } from "@/lib/movieData";
 import { OG_FONT, OG_FONTS } from "@/lib/og";
@@ -29,10 +30,12 @@ export default async function Image({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const [movie, crawler, preview] = await Promise.all([
+  const [movie, crawler, preview, clientIp, userAgent] = await Promise.all([
     loadMovie(id, "en"),
     isCrawlerRequest(),
     isLinkPreviewRequest(),
+    getClientIp(),
+    getUserAgent(),
   ]);
 
   if (!movie) {
@@ -45,7 +48,13 @@ export default async function Image({
   const imdbId = movie.imdb_id;
   const [profile, ratings] = await Promise.all([
     imdbId ? getMovieProfile(imdbId).catch(() => null) : null,
-    imdbId && withRatings ? getRatings(imdbId) : null,
+    imdbId && withRatings
+      ? getRatings(imdbId, {
+          clientIp,
+          userAgent,
+          path: `/movie/${id}/opengraph-image`,
+        })
+      : null,
   ]);
   const media = ratings?.status === "ok" ? ratings.media : null;
   const score = scoreMovie(profile, media);

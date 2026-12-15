@@ -18,3 +18,26 @@ export async function getVisitorCountry() {
     return "";
   }
 }
+
+/** Visitor's IP from the proxy headers, or null when unavailable. */
+export async function getClientIp() {
+  try {
+    const store = await headers();
+    return (
+      store.get("cf-connecting-ip") ??
+      store.get("x-real-ip") ??
+      store.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+      null
+    );
+  } catch {
+    return null;
+  }
+}
+
+export async function getUserAgent() {
+  try {
+    return (await headers()).get("user-agent");
+  } catch {
+    return null;
+  }
+}

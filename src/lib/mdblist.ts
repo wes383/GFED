@@ -5,8 +5,11 @@ const CACHE_TTL_SECONDS = 24 * 60 * 60;
 /** Shorter than a hit: the film may gain ratings later. */
 const MISS_TTL_SECONDS = 6 * 60 * 60;
 const DAILY_CALL_BUDGET = 900;
+/** Caps how many upstream lookups one visitor IP can trigger per day. */
+const IP_DAILY_BUDGET = 30;
 const CACHE_PREFIX = "gfed:mdb:rating:";
 const BUDGET_PREFIX = "gfed:mdb:calls:";
+const IP_BUDGET_PREFIX = "gfed:mdb:ip:";
 
 export interface MdblistRating {
   source: string;
@@ -24,8 +27,16 @@ export interface MdblistMedia {
   ratings: MdblistRating[];
 }
 
-function budgetKey() {
-  return `${BUDGET_PREFIX}${new Date().toISOString().slice(0, 10)}`;
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function budgetKey(date: string) {
+  return `${BUDGET_PREFIX}${date}`;
+}
+
+function ipBudgetKey(ip: string, date: string) {
+  return `${IP_BUDGET_PREFIX}${date}:${ip}`;
 }
 
 /** Marks a film MDBList has no ratings for, so the miss is not re-requested. */
@@ -58,9 +69,23 @@ async function fetchMedia(imdbId: string, key: string) {
   return Array.isArray(data.ratings) ? data : null;
 }
 
+export interface RatingsOptions {
+  cacheOnly?: boolean;
+  /** Visitor IP, used to cap how many upstream lookups one source can spend. */
+  clientIp?: string | null;
+  userAgent?: string | null;
+  /** Page or route that triggered the lookup, for upstream call logs. */
+  path?: string | null;
+}
+
 export async function getRatings(
   imdbId: string,
-  { cacheOnly = false }: { cacheOnly?: boolean } = {},
+  {
+    cacheOnly = false,
+    clientIp = null,
+    userAgent = null,
+    path = null,
+  }: RatingsOptions = {},
 ): Promise<RatingsLookup> {
   const apiKey = process.env.MDBLIST_API_KEY;
   // Ratings are an optional enrichment; a missing key degrades to "no data".
@@ -73,6 +98,14 @@ export async function getRatings(
   // Without Redis, keep the existing fetch cache with a longer lifetime.
   if (!redis) {
     try {
+      console.info("[mdblist] upstream", {
+        imdbId,
+        ip: clientIp,
+        ua: userAgent,
+        path,
+        used: null,
+        ipUsed: null,
+      });
       const res = await fetch(`${BASE}/imdb/movie/${imdbId}/?apikey=${apiKey}`, {
         next: { revalidate: CACHE_TTL_SECONDS },
       });
@@ -96,11 +129,43 @@ export async function getRatings(
       }
     }
 
-    // Count only real upstream calls, not cached page views.
-    const dailyKey = budgetKey();
-    const used = await redis.incr(dailyKey);
-    if (used === 1) await redis.expire(dailyKey, 2 * 24 * 60 * 60);
-    if (used > DAILY_CALL_BUDGET) return UNAVAILABLE;
+    // Count only real upstream calls, not cached page views or requests turned
+    // away by either budget.
+    const date = today();
+    const dailyKey = budgetKey(date);
+    const used = (await redis.get<number>(dailyKey)) ?? 0;
+    if (used >= DAILY_CALL_BUDGET) return UNAVAILABLE;
+
+    const ipKey = clientIp ? ipBudgetKey(clientIp, date) : null;
+    const ipUsed = ipKey ? ((await redis.get<number>(ipKey)) ?? 0) : 0;
+    if (ipKey && ipUsed >= IP_DAILY_BUDGET) return UNAVAILABLE;
+
+    const next = await redis.incr(dailyKey);
+    if (next === 1) await redis.expire(dailyKey, 2 * 24 * 60 * 60);
+    if (next > DAILY_CALL_BUDGET) {
+      await redis.decr(dailyKey);
+      return UNAVAILABLE;
+    }
+
+    let ipNext: number | null = null;
+    if (ipKey) {
+      ipNext = await redis.incr(ipKey);
+      if (ipNext === 1) await redis.expire(ipKey, 2 * 24 * 60 * 60);
+      if (ipNext > IP_DAILY_BUDGET) {
+        await redis.decr(ipKey);
+        await redis.decr(dailyKey);
+        return UNAVAILABLE;
+      }
+    }
+
+    console.info("[mdblist] upstream", {
+      imdbId,
+      ip: clientIp,
+      ua: userAgent,
+      path,
+      used: next,
+      ipUsed: ipNext,
+    });
 
     const data = await fetchMedia(imdbId, apiKey);
     if (!data) {

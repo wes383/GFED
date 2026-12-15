@@ -21,7 +21,11 @@ import { getMovieProfile } from "@/lib/awards";
 import { countryName } from "@/lib/countries";
 import { isCrawlerRequest } from "@/lib/crawler";
 import { fill, yearOf } from "@/lib/format";
-import { getVisitorCountry } from "@/lib/geo";
+import {
+  getClientIp,
+  getUserAgent,
+  getVisitorCountry,
+} from "@/lib/geo";
 import { getI18n, getLocale } from "@/lib/i18n";
 import { getRatings } from "@/lib/mdblist";
 import { loadMovie } from "@/lib/movieData";
@@ -85,12 +89,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function MoviePage({ params }: Props) {
-  const [{ id }, { locale, t }, crawler, country] = await Promise.all([
-    params,
-    getI18n(),
-    isCrawlerRequest(),
-    getVisitorCountry(),
-  ]);
+  const [{ id }, { locale, t }, crawler, country, clientIp, userAgent] =
+    await Promise.all([
+      params,
+      getI18n(),
+      isCrawlerRequest(),
+      getVisitorCountry(),
+      getClientIp(),
+      getUserAgent(),
+    ]);
 
   // IMDb URLs are aliases; send them to the canonical TMDB URL for good.
   if (IMDB_ID.test(id)) {
@@ -110,7 +117,12 @@ export default async function MoviePage({ params }: Props) {
     imdbId ? getMovieProfile(imdbId).catch(() => null) : null,
     isTv || !imdbId
       ? null
-      : getRatings(imdbId, { cacheOnly: crawler }),
+      : getRatings(imdbId, {
+          cacheOnly: crawler,
+          clientIp,
+          userAgent,
+          path: `/movie/${id}`,
+        }),
   ]);
   const media = ratings?.status === "ok" ? ratings.media : null;
   const ratingsUnavailable = ratings?.status === "unavailable";
