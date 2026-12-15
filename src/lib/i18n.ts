@@ -38,6 +38,8 @@ const zh = {
     random: "随机一部",
     randomFailed: "随机影片暂时不可用，请稍后再试",
     popular: "热门电影",
+    awardsDesc: "奥斯卡、戛纳、威尼斯等电影奖项与电影节的获奖记录。",
+    listsDesc: "TSPDT、Sight & Sound、《电影手册》等权威榜单的完整排名。",
   },
   movie: {
     ratings: "各平台评分",
@@ -250,6 +252,10 @@ const en: Dictionary = {
     random: "Random film",
     randomFailed: "Couldn't fetch a random film. Try again later.",
     popular: "Popular movies",
+    awardsDesc:
+      "Wins from the Oscars, Cannes, Venice and other film awards and festivals.",
+    listsDesc:
+      "Full rankings from TSPDT, Sight & Sound, Cahiers du Cinéma and more.",
   },
   movie: {
     ratings: "Ratings",

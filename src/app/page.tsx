@@ -1,4 +1,9 @@
-import { ListIcon, ShuffleIcon, TrophyIcon } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  ListIcon,
+  ShuffleIcon,
+  TrophyIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -65,26 +70,57 @@ export default async function HomePage({ searchParams }: Props) {
           {t.home.heroSubtitle}
         </p>
 
+        <div className="mt-6 grid max-w-2xl gap-4 sm:grid-cols-2">
+          <Link
+            href="/awards"
+            prefetch={false}
+            className="group relative flex flex-col rounded-lg border border-border-subtle bg-surface-1 p-5 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
+          >
+            <span className="flex items-center justify-between gap-3">
+              <span className="grid size-9 place-items-center rounded-md border border-border-subtle bg-surface-2 text-brand">
+                <TrophyIcon className="size-4" />
+              </span>
+              <ArrowUpRightIcon
+                aria-hidden
+                className="size-4 text-text-quaternary opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+              />
+            </span>
+            <span className="mt-4 text-[15px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
+              {t.nav.awards}
+            </span>
+            <span className="mt-1.5 text-[12px] leading-relaxed text-text-tertiary">
+              {t.home.awardsDesc}
+            </span>
+          </Link>
+
+          <Link
+            href="/lists"
+            prefetch={false}
+            className="group relative flex flex-col rounded-lg border border-border-subtle bg-surface-1 p-5 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
+          >
+            <span className="flex items-center justify-between gap-3">
+              <span className="grid size-9 place-items-center rounded-md border border-border-subtle bg-surface-2 text-brand">
+                <ListIcon className="size-4" />
+              </span>
+              <ArrowUpRightIcon
+                aria-hidden
+                className="size-4 text-text-quaternary opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+              />
+            </span>
+            <span className="mt-4 text-[15px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
+              {t.nav.lists}
+            </span>
+            <span className="mt-1.5 text-[12px] leading-relaxed text-text-tertiary">
+              {t.home.listsDesc}
+            </span>
+          </Link>
+        </div>
+
         <div className="mt-5">
           <HomeSearch
             placeholder={t.search.placeholder}
             label={t.nav.search}
           />
-        </div>
-
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Button asChild variant="outline" size="sm" className="h-9 px-3">
-            <Link href="/awards" prefetch={false}>
-              <TrophyIcon />
-              {t.nav.awards}
-            </Link>
-          </Button>
-          <Button asChild variant="outline" size="sm" className="h-9 px-3">
-            <Link href="/lists" prefetch={false}>
-              <ListIcon />
-              {t.nav.lists}
-            </Link>
-          </Button>
         </div>
       </section>
 
