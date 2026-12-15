@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { getMovieProfile } from "@/lib/awards";
 import { isCrawlerRequest, isLinkPreviewRequest } from "@/lib/crawler";
 import { yearOf } from "@/lib/format";
-import { getClientIp, getUserAgent } from "@/lib/geo";
+import { getClientIp, getUserAgent, hasMdblistBypass } from "@/lib/geo";
 import { getRatings } from "@/lib/mdblist";
 import { loadMovie } from "@/lib/movieData";
 import { OG_FONT, OG_FONTS } from "@/lib/og";
@@ -30,13 +30,15 @@ export default async function Image({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const [movie, crawler, preview, clientIp, userAgent] = await Promise.all([
-    loadMovie(id, "en"),
-    isCrawlerRequest(),
-    isLinkPreviewRequest(),
-    getClientIp(),
-    getUserAgent(),
-  ]);
+  const [movie, crawler, preview, clientIp, userAgent, bypass] =
+    await Promise.all([
+      loadMovie(id, "en"),
+      isCrawlerRequest(),
+      isLinkPreviewRequest(),
+      getClientIp(),
+      getUserAgent(),
+      hasMdblistBypass(),
+    ]);
 
   if (!movie) {
     return new ImageResponse(<FallbackCard />, { ...size, fonts: OG_FONTS });
@@ -53,6 +55,7 @@ export default async function Image({
           clientIp,
           userAgent,
           path: `/movie/${id}/opengraph-image`,
+          bypass,
         })
       : null,
   ]);

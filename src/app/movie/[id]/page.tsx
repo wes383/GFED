@@ -25,6 +25,7 @@ import {
   getClientIp,
   getUserAgent,
   getVisitorCountry,
+  hasMdblistBypass,
 } from "@/lib/geo";
 import { getI18n, getLocale } from "@/lib/i18n";
 import { getRatings } from "@/lib/mdblist";
@@ -89,15 +90,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function MoviePage({ params }: Props) {
-  const [{ id }, { locale, t }, crawler, country, clientIp, userAgent] =
-    await Promise.all([
-      params,
-      getI18n(),
-      isCrawlerRequest(),
-      getVisitorCountry(),
-      getClientIp(),
-      getUserAgent(),
-    ]);
+  const [
+    { id },
+    { locale, t },
+    crawler,
+    country,
+    clientIp,
+    userAgent,
+    bypass,
+  ] = await Promise.all([
+    params,
+    getI18n(),
+    isCrawlerRequest(),
+    getVisitorCountry(),
+    getClientIp(),
+    getUserAgent(),
+    hasMdblistBypass(),
+  ]);
 
   // IMDb URLs are aliases; send them to the canonical TMDB URL for good.
   if (IMDB_ID.test(id)) {
@@ -122,6 +131,7 @@ export default async function MoviePage({ params }: Props) {
           clientIp,
           userAgent,
           path: `/movie/${id}`,
+          bypass,
         }),
   ]);
   const media = ratings?.status === "ok" ? ratings.media : null;

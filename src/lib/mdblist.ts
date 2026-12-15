@@ -83,6 +83,8 @@ export interface RatingsOptions {
   userAgent?: string | null;
   /** Page or route that triggered the lookup, for upstream call logs. */
   path?: string | null;
+  /** Operator bypass from the signed-in cookie; skips both daily budgets. */
+  bypass?: boolean;
 }
 
 export async function getRatings(
@@ -92,6 +94,7 @@ export async function getRatings(
     clientIp = null,
     userAgent = null,
     path = null,
+    bypass = false,
   }: RatingsOptions = {},
 ): Promise<RatingsLookup> {
   const apiKey = process.env.MDBLIST_API_KEY;
@@ -138,7 +141,7 @@ export async function getRatings(
 
     // Count only real upstream calls, not cached page views or requests turned
     // away by either budget.
-    const exempt = clientIp ? EXEMPT_IPS.has(clientIp) : false;
+    const exempt = bypass || (clientIp ? EXEMPT_IPS.has(clientIp) : false);
     const date = today();
     const dailyKey = budgetKey(date);
     const ipKey = clientIp && !exempt ? ipBudgetKey(clientIp, date) : null;
