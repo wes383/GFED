@@ -56,6 +56,130 @@ export type RatingsLookup =
 const EMPTY: RatingsLookup = { status: "empty" };
 const UNAVAILABLE: RatingsLookup = { status: "unavailable" };
 
+const QUOTA_TTL_SECONDS = 2 * 24 * 60 * 60;
+
+/**
+ * Checks the global and per-IP daily budgets and reserves a slot in one round
+ * trip. Doing this with separate GET/INCR/EXPIRE commands costs 6+ commands on
+ * every cache miss; a single script keeps the counter atomic and cheap.
+ */
+const QUOTA_SCRIPT = `
+local dailyKey = KEYS[1]
+local ipKey = KEYS[2]
+local budget = tonumber(ARGV[1])
+local ipBudget = tonumber(ARGV[2])
+local exempt = ARGV[3] == "1"
+local ttl = tonumber(ARGV[4])
+
+local used = tonumber(redis.call("GET", dailyKey) or "0")
+if not exempt and used >= budget then
+  return {0, used, 0}
+end
+
+local ipUsed = 0
+if ipKey then
+  ipUsed = tonumber(redis.call("GET", ipKey) or "0")
+  if not exempt and ipUsed >= ipBudget then
+    return {0, used, ipUsed}
+  end
+end
+
+used = redis.call("INCR", dailyKey)
+if used == 1 then
+  redis.call("EXPIRE", dailyKey, ttl)
+end
+if not exempt and used > budget then
+  redis.call("DECR", dailyKey)
+  return {0, used - 1, ipUsed}
+end
+
+if ipKey then
+  ipUsed = redis.call("INCR", ipKey)
+  if ipUsed == 1 then
+    redis.call("EXPIRE", ipKey, ttl)
+  end
+  if ipUsed > ipBudget then
+    redis.call("DECR", ipKey)
+    redis.call("DECR", dailyKey)
+    return {0, used - 1, ipUsed - 1}
+  end
+end
+
+return {1, used, ipUsed}
+`;
+
+const quotaScript = redis
+  ? redis.createScript<[number, number, number]>(QUOTA_SCRIPT)
+  : null;
+
+interface QuotaResult {
+  allowed: boolean;
+  used: number;
+  ipUsed: number | null;
+}
+
+/** Fallback for Redis setups where scripting is unavailable. */
+async function reserveQuotaSequential(
+  dailyKey: string,
+  ipKey: string | null,
+  exempt: boolean,
+): Promise<QuotaResult> {
+  const store = redis!;
+  if (!exempt) {
+    const used = (await store.get<number>(dailyKey)) ?? 0;
+    if (used >= DAILY_CALL_BUDGET) {
+      return { allowed: false, used, ipUsed: null };
+    }
+    const ipUsed = ipKey ? ((await store.get<number>(ipKey)) ?? 0) : 0;
+    if (ipKey && ipUsed >= IP_DAILY_BUDGET) {
+      return { allowed: false, used, ipUsed };
+    }
+  }
+
+  const next = await store.incr(dailyKey);
+  if (next === 1) await store.expire(dailyKey, QUOTA_TTL_SECONDS);
+  if (!exempt && next > DAILY_CALL_BUDGET) {
+    await store.decr(dailyKey);
+    return { allowed: false, used: next - 1, ipUsed: null };
+  }
+
+  let ipNext: number | null = null;
+  if (ipKey) {
+    ipNext = await store.incr(ipKey);
+    if (ipNext === 1) await store.expire(ipKey, QUOTA_TTL_SECONDS);
+    if (ipNext > IP_DAILY_BUDGET) {
+      await store.decr(ipKey);
+      await store.decr(dailyKey);
+      return { allowed: false, used: next - 1, ipUsed: ipNext - 1 };
+    }
+  }
+
+  return { allowed: true, used: next, ipUsed: ipNext };
+}
+
+async function reserveQuota(
+  dailyKey: string,
+  ipKey: string | null,
+  exempt: boolean,
+): Promise<QuotaResult> {
+  if (!quotaScript) {
+    return { allowed: false, used: 0, ipUsed: null };
+  }
+
+  try {
+    const keys = ipKey ? [dailyKey, ipKey] : [dailyKey];
+    const [allowed, used, ipUsed] = await quotaScript.eval(keys, [
+      String(DAILY_CALL_BUDGET),
+      String(IP_DAILY_BUDGET),
+      exempt ? "1" : "0",
+      String(QUOTA_TTL_SECONDS),
+    ]);
+    return { allowed: allowed === 1, used, ipUsed: ipKey ? ipUsed : null };
+  } catch {
+    return reserveQuotaSequential(dailyKey, ipKey, exempt);
+  }
+}
+
 async function fetchMedia(imdbId: string, key: string) {
   const res = await fetch(`${BASE}/imdb/movie/${imdbId}/?apikey=${key}`, {
     cache: "no-store",
@@ -139,39 +263,16 @@ export async function getRatings(
     const dailyKey = budgetKey(date);
     const ipKey = clientIp && !exempt ? ipBudgetKey(clientIp, date) : null;
 
-    if (!exempt) {
-      const used = (await redis.get<number>(dailyKey)) ?? 0;
-      if (used >= DAILY_CALL_BUDGET) return UNAVAILABLE;
-
-      const ipUsed = ipKey ? ((await redis.get<number>(ipKey)) ?? 0) : 0;
-      if (ipKey && ipUsed >= IP_DAILY_BUDGET) return UNAVAILABLE;
-    }
-
-    const next = await redis.incr(dailyKey);
-    if (next === 1) await redis.expire(dailyKey, 2 * 24 * 60 * 60);
-    if (!exempt && next > DAILY_CALL_BUDGET) {
-      await redis.decr(dailyKey);
-      return UNAVAILABLE;
-    }
-
-    let ipNext: number | null = null;
-    if (ipKey) {
-      ipNext = await redis.incr(ipKey);
-      if (ipNext === 1) await redis.expire(ipKey, 2 * 24 * 60 * 60);
-      if (ipNext > IP_DAILY_BUDGET) {
-        await redis.decr(ipKey);
-        await redis.decr(dailyKey);
-        return UNAVAILABLE;
-      }
-    }
+    const quota = await reserveQuota(dailyKey, ipKey, exempt);
+    if (!quota.allowed) return UNAVAILABLE;
 
     console.info("[mdblist] upstream", {
       imdbId,
       ip: clientIp,
       ua: userAgent,
       path,
-      used: next,
-      ipUsed: ipNext,
+      used: quota.used,
+      ipUsed: quota.ipUsed,
       exempt,
     });
 
