@@ -36,7 +36,7 @@ const FEEDBACK_FORM = "https://tally.so/r/0Vxljy";
 const zh: LegalTexts = {
   privacy: {
     title: "隐私政策",
-    updated: "最后更新与生效日期：2026 年 12 月 14 日",
+    updated: "最后更新与生效日期：2026 年 12 月 15 日",
     intro: [
       "GFED（以下简称「本站」或「我们」）是一款电影资料与评价索引网站。我们重视你的个人信息与隐私保护，并依据适用的法律法规处理你的个人信息。",
       "本政策说明你在访问或使用本站时，我们如何收集、使用、存储、共享和保护相关信息，以及你依法享有的权利。请在使用本站前仔细阅读并充分理解本政策。",
@@ -53,7 +53,7 @@ const zh: LegalTexts = {
           "自动收集的信息：为记住你的界面偏好，本站使用必要 Cookie（gfed-locale、gfed-theme）和浏览器本地存储（gfed:latest-only、gfed:watch-region）。Cookie 存储于你的设备，并会在你访问本站时随请求发送至本站服务器，仅用于渲染对应的语言与主题；本地存储仅保留在你所使用的浏览器中，不会随请求发送。",
           "聚合访问统计：本站使用 Vercel Analytics 记录页面访问量与来源，用于了解内容的整体使用情况。该服务不使用 Cookie，不进行跨设备或跨站追踪，仅以聚合形式统计，不用于识别个人。",
           "日志信息：本站的托管服务商可能按照行业惯例记录访问日志，包括 IP 地址、浏览器类型与版本、访问时间、请求地址及错误信息，用于保障服务安全、排查故障和防止滥用。",
-          "安全防护信息：为防止高频请求、滥用和攻击，我们会短期处理请求来源的 IP 地址，并通过 Upstash Redis 记录请求频率计数。该信息仅用于安全防护，在对应限流窗口结束后即失效，不用于识别或画像。",
+          "安全防护信息：为防止高频请求、滥用和攻击，我们会短期处理请求来源的 IP 地址，并通过 Upstash Redis 记录每日评分查询配额计数（按 IP 记录，最长保留 2 天）；若启用页面访问限流，也会记录短期的请求频率计数。托管平台（Vercel）可能对异常流量进行限流或人机质询。该等信息仅用于安全防护与配额控制，到期后自动失效，不用于识别或画像。",
         ],
       },
       {
@@ -117,8 +117,9 @@ const zh: LegalTexts = {
           "TMDB：本站的影片海报与剧照由 image.tmdb.org 直接向你的浏览器提供。加载图片时，你的 IP 地址、User-Agent 等请求信息会发送至 TMDB。本站服务端亦调用 TMDB API 获取影片资料。",
           "wsrv.nl：当 TMDB 图片直连失败，或检测到你的访问来自图片访问受限的地区（如中国大陆）时，本站会使用 wsrv.nl 图片代理加载海报、剧照和人物头像；此外，详情页顶部导航的颜色采样始终通过该代理加载一张小尺寸剧照缩略图。此时你的 IP 地址、User-Agent、所请求的图片地址等请求信息会发送至 wsrv.nl，由其按自身隐私政策处理。除颜色采样缩略图外，该代理仅在直连失败或上述地区访问时启用。",
           "MDBList 与 Supabase：本站服务端分别调用其接口获取公开评分、榜单与奖项数据。该等请求不包含你的个人信息，我们不会向其传输访客信息。",
-          "Upstash：本站使用 Upstash Redis 存储短期限流计数和影片评分缓存。限流计数包含请求来源的 IP 地址，仅在对应限流窗口内有效；评分缓存不包含你的个人信息。Upstash 作为基础设施服务商，按其自身隐私政策处理相关数据。",
+          "Upstash：本站使用 Upstash Redis 存储影片评分缓存和短期配额计数。评分缓存不包含你的个人信息；配额计数包含请求来源的 IP 地址（用于控制单个来源每日可触发的评分查询次数），最长保留 2 天。Upstash 作为基础设施服务商，按其自身隐私政策处理相关数据。",
           "Vercel Analytics：本站使用 Vercel Analytics 统计页面访问量与来源，用于了解内容的整体使用情况。该服务不使用 Cookie，也不跨站识别访客；访问数据由 Vercel 作为托管与基础设施服务商按其隐私政策处理，不用于广告定向。",
+          "Vercel Firewall：本站可能通过托管平台 Vercel 的防火墙对异常流量实施限流或人机质询，相关请求信息（如 IP 地址、请求路径、浏览器标识与 TLS 指纹）由 Vercel 按其隐私政策处理，仅用于安全防护。",
           "法律要求：根据法律法规、司法或行政机关的强制性要求，或为保护本站、用户及公众的合法权益所必需时，我们可能依法提供必要信息。",
         ],
         paragraphsAfter: [
@@ -291,7 +292,7 @@ const zh: LegalTexts = {
 const en: LegalTexts = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated and effective: 14 December 2026",
+    updated: "Last updated and effective: 15 December 2026",
     intro: [
       "GFED (the “Site”, “we”, “us” or “our”) is a film data and ratings index. We respect your privacy and process personal information in accordance with applicable laws and regulations.",
       "This Privacy Policy explains how we collect, use, store, share and protect information when you access or use the Site, and the rights you have under applicable law. Please read it carefully before using the Site.",
@@ -308,7 +309,7 @@ const en: LegalTexts = {
           "Information collected automatically: To remember your interface preferences, the Site uses strictly necessary cookies (gfed-locale and gfed-theme) and browser local storage (gfed:latest-only and gfed:watch-region). Cookies are stored on your device and sent to our servers with your requests when you visit the Site, solely to render the corresponding language and theme. Local storage remains in your browser and is not sent with requests.",
           "Aggregate analytics: The Site uses Vercel Analytics to record page views and referral sources in order to understand how content is used overall. The service uses no cookies, does not track visitors across devices or sites, and reports aggregate data only; it is not used to identify individuals.",
           "Log information: Our hosting provider may keep access logs in the ordinary course of business, including IP address, browser type and version, time of access, requested URL and error information, for security, troubleshooting and abuse prevention.",
-          "Security information: To prevent high-frequency requests, abuse and attacks, we briefly process the IP address of the requesting client and keep request counters in Upstash Redis. This information is used solely for security, expires after the relevant rate-limit window, and is not used to identify or profile you.",
+          "Security information: To prevent high-frequency requests, abuse and attacks, we briefly process the IP address of the requesting client and keep daily ratings-lookup quota counters in Upstash Redis (keyed by IP, retained for up to 2 days); where page rate limiting is enabled, short-lived request-frequency counters are also kept. Our hosting platform (Vercel) may rate-limit or challenge abnormal traffic. This information is used solely for security and quota control, expires automatically, and is not used to identify or profile you.",
         ],
       },
       {
@@ -377,8 +378,9 @@ const en: LegalTexts = {
           "TMDB: Film posters and stills on the Site are served directly to your browser by image.tmdb.org. When these images load, request information such as your IP address and User-Agent is sent to TMDB. Our servers also call the TMDB API to retrieve film data.",
           "wsrv.nl: When a TMDB image cannot be loaded directly, or when your visit is detected as coming from a region where those images are unreliable (such as mainland China), the Site may load posters, stills and profile photos through the wsrv.nl image proxy. A small backdrop thumbnail is also always loaded through the proxy to sample the colours behind the header on film pages. In that case, request information such as your IP address, User-Agent and the requested image URL is sent to wsrv.nl and processed under its own privacy policy. Apart from that colour-sampling thumbnail, the proxy is only used after a direct load fails or for visits from those regions.",
           "MDBList and Supabase: Our servers call their APIs to retrieve public ratings, list rankings and award data. These requests do not contain your personal information, and we do not transmit visitor information to them.",
-          "Upstash: The Site uses Upstash Redis to store short-lived rate-limit counters and film rating caches. Rate-limit counters contain the requesting IP address and remain valid only for the relevant rate-limit window; rating caches do not contain your personal information. Upstash processes the relevant data as an infrastructure provider under its own privacy policy.",
+          "Upstash: The Site uses Upstash Redis to store film rating caches and short-lived quota counters. Rating caches do not contain your personal information; quota counters contain the requesting IP address (used to cap how many ratings lookups one source can trigger per day) and are retained for at most 2 days. Upstash processes the relevant data as an infrastructure provider under its own privacy policy.",
           "Vercel Analytics: The Site uses Vercel Analytics to measure page views and referral sources in order to understand how content is used overall. The service sets no cookies and does not identify visitors across sites; the data is processed by Vercel as our hosting and infrastructure provider under its own privacy policy and is not used for targeted advertising.",
+          "Vercel Firewall: The Site may use the firewall of its hosting platform Vercel to rate-limit or challenge abnormal traffic. The related request information (such as IP address, request path, browser identifier and TLS fingerprint) is processed by Vercel under its privacy policy and used solely for security.",
           "Legal requirements: We may disclose necessary information where required by laws, regulations or mandatory orders of judicial or administrative authorities, or where necessary to protect the lawful rights and interests of the Site, our users or the public.",
         ],
         paragraphsAfter: [
