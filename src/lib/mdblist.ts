@@ -8,7 +8,7 @@ const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 const MISS_TTL_SECONDS = 6 * 60 * 60;
 const DAILY_CALL_BUDGET = 900;
 /** Caps how many upstream lookups one visitor IP can trigger per day. */
-const IP_DAILY_BUDGET = 30;
+const IP_DAILY_BUDGET = 60;
 const CACHE_PREFIX = "gfed:mdb:rating:";
 const BUDGET_PREFIX = "gfed:mdb:calls:";
 const IP_BUDGET_PREFIX = "gfed:mdb:ip:";
