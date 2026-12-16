@@ -20,17 +20,20 @@ export default async function ChangelogPage() {
           <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
             {t.changelog.title}
           </h1>
-          <p className={`mt-3 ${body}`}>{t.changelog.intro}</p>
         </header>
 
-        <ol className="mt-10 grid gap-10 border-l border-border-subtle pl-6">
+        <ol className="relative mt-10 grid gap-10">
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-0 w-px -translate-x-1/2 bg-border-subtle"
+          />
           {entries.map((entry) => (
-            <li key={entry.date} className="relative min-w-0">
+            <li key={entry.date} className="relative pl-6">
               <span
                 aria-hidden
-                className="absolute top-[7px] -left-[31px] size-2 rounded-full border border-border-strong bg-surface-1"
+                className="absolute top-1 left-0 size-2 -translate-x-1/2 rounded-full border border-border-strong bg-surface-1"
               />
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 leading-4">
                 <time
                   dateTime={entry.date}
                   className="text-[11.5px] tabular-nums text-text-quaternary"

@@ -153,7 +153,6 @@ const zh = {
   },
   changelog: {
     title: "更新日志",
-    intro: "记录 GFED 的评分算法、数据口径与站点功能变更。",
   },
   about: {
     scoreTitle: "评分算法",
@@ -376,7 +375,6 @@ const en: Dictionary = {
   },
   changelog: {
     title: "Changelog",
-    intro: "Changes to GFED's scoring methodology, data definitions and site features.",
   },
   about: {
     scoreTitle: "How the score works",
