@@ -179,13 +179,14 @@ const zh = {
     conversionTitle: "榜单与奖项如何折算",
     listsTitle: "榜单",
     listsBody:
-      "每个版本按版本内百分位计分：第 1 名满分，末位保留 {floor} 的底分，并列名次取该组的中位。同一榜单的多个年度版本合并计算，最新版占 {latest}，历版均值占其余部分。TSPDT 影史千佳与其 1001–2500 延伸榜按同一条 2500 名标尺计算。汇总时榜单证据按 {scale} 倍计入：榜单是影评人跨年代反复筛选的结果，而一次奖项横扫只反映某一年。",
+      "每个版本按版本内百分位计分：第 1 名满分，末位保留 {floor} 的底分，并列名次取该组的中位。同一榜单的多个年度版本合并计算，最新版占 {latest}，历版均值占其余部分。TSPDT 影史千佳与其 1001–2500 延伸榜按同一条 2500 名标尺计算。年度榜与 21 世纪限定榜单只覆盖特定时期，权重再乘以 {eraWeight}，避免当代影片靠年代限定榜单抬高证据。汇总时榜单证据按 {scale} 倍计入：榜单是影评人跨年代反复筛选的结果，而一次奖项横扫只反映某一年。",
     listFormula: "百分位 = 1 − (名次 + (并列人数 − 1) / 2 − 1) / 榜单规模",
     listsWeights: "各榜单权重",
     awardsTitle: "奖项",
     awardsBody:
-      "按机构声望与类目轻重加权：最高奖权重最高，导演、剧本、表演次之，技术类与主题类较低。同一机构内多项获奖按「至少拿到其中一项」合并，贡献上限就是机构权重本身，因此类目多的机构不会无限抬高分数。未收录的机构按 {unknown} 计。",
+      "按机构声望与类目轻重加权：最高奖权重最高，导演、剧本、表演次之，技术类与主题类较低。同一机构内多项获奖按「至少拿到其中一项」合并，贡献上限就是机构权重本身，因此类目多的机构不会无限抬高分数。各机构贡献相加得到原始和 R，再经 R / (R + 1) 整体饱和，避免多个机构的奖项线性叠加、压过榜单积累。未收录的机构按 {unknown} 计。",
     awardFormula: "机构贡献 = 机构权重 × (1 − ∏(1 − 类目权重))",
+    awardTotalFormula: "奖项证据 = R / (R + 1)",
     classesWeights: "各类目权重",
     bodiesWeights: "各机构权重",
     gradeTitle: "评级与数据完整度",
@@ -396,14 +397,15 @@ const en: Dictionary = {
     conversionTitle: "How lists and awards are converted",
     listsTitle: "Lists",
     listsBody:
-      "Every edition is scored by percentile within that edition: first place earns full marks, the last entry keeps a floor of {floor}, and tied ranks take the middle of the group. Several editions of one list are combined, the newest counting for {latest} and the average of all editions for the rest. TSPDT's 1,000 and its 1001–2500 extension share a single 2,500-place scale. List evidence then counts {scale} times in the total: lists are curated by critics across decades, while an award sweep reflects a single year.",
+      "Every edition is scored by percentile within that edition: first place earns full marks, the last entry keeps a floor of {floor}, and tied ranks take the middle of the group. Several editions of one list are combined, the newest counting for {latest} and the average of all editions for the rest. TSPDT's 1,000 and its 1001–2500 extension share a single 2,500-place scale. Annual and 21st-century-only lists cover a narrow period, so their weights are multiplied by {eraWeight} to keep contemporary films from inflating their evidence against all-time lists. List evidence then counts {scale} times in the total: lists are curated by critics across decades, while an award sweep reflects a single year.",
     listFormula: "percentile = 1 − (rank + (tie size − 1) / 2 − 1) / list size",
     listsWeights: "List weights",
     awardsTitle: "Awards",
     awardsBody:
-      "Weighted by the standing of the body and the weight of the category: top prizes count most, then directing, writing and acting, with craft and thematic awards lower. Several wins from one body combine as the chance of taking at least one of them, capped at the body's own weight, so a body with many categories cannot inflate a score. Bodies not listed here count as {unknown}.",
+      "Weighted by the standing of the body and the weight of the category: top prizes count most, then directing, writing and acting, with craft and thematic awards lower. Several wins from one body combine as the chance of taking at least one of them, capped at the body's own weight, so a body with many categories cannot inflate a score. Body contributions are summed into a raw total R, then saturated globally as R / (R + 1), so awards across many bodies cannot add linearly and outweigh accumulated list recognition. Bodies not listed here count as {unknown}.",
     awardFormula:
       "body contribution = body weight × (1 − ∏(1 − category weight))",
+    awardTotalFormula: "award evidence = R / (R + 1)",
     classesWeights: "Category weights",
     bodiesWeights: "Body weights",
     gradeTitle: "Grades and data coverage",

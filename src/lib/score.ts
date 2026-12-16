@@ -49,6 +49,12 @@ interface ListConfig {
   family: string;
   weight: number;
   /**
+   * Annual or 21st-century-only lists cover a narrow period, so they are
+   * discounted to keep them from inflating contemporary films against
+   * all-time lists.
+   */
+  eraLimited?: boolean;
+  /**
    * Denominator for the percentile. Only TSPDT needs one: its two lists are a
    * single 1–2500 ranking split across two slugs, and the second half starts
    * at rank 1001, so its own entry count would place #1001 in the top third.
@@ -62,15 +68,39 @@ export const LISTS: Record<string, ListConfig> = {
   "tspdt-1001-2500": { family: "tspdt", weight: 1.1, scale: 2500 },
   "sight-and-sound-directors": { family: "ssd", weight: 0.8 },
   "afi-100": { family: "afi", weight: 0.5 },
-  "tspdt-21st-century": { family: "tspdt21", weight: 0.5 },
-  "sight-and-sound-annual": { family: "ssa", weight: 0.25 },
-  "cahiers-top10": { family: "cahiers", weight: 0.25 },
-  "film-comment-year-end": { family: "filmcomment", weight: 0.25 },
-  "nscf-top3": { family: "nscf", weight: 0.25 },
-  "kinema-junpo-best-ten": { family: "kinema", weight: 0.3, scale: 10 },
-  "bbc-21st-century-100": { family: "bbc21", weight: 0.5 },
+  "tspdt-21st-century": {
+    family: "tspdt21",
+    weight: 0.5,
+    eraLimited: true,
+  },
+  "sight-and-sound-annual": {
+    family: "ssa",
+    weight: 0.25,
+    eraLimited: true,
+  },
+  "cahiers-top10": { family: "cahiers", weight: 0.25, eraLimited: true },
+  "film-comment-year-end": {
+    family: "filmcomment",
+    weight: 0.25,
+    eraLimited: true,
+  },
+  "nscf-top3": { family: "nscf", weight: 0.25, eraLimited: true },
+  "kinema-junpo-best-ten": {
+    family: "kinema",
+    weight: 0.3,
+    eraLimited: true,
+    scale: 10,
+  },
+  "bbc-21st-century-100": {
+    family: "bbc21",
+    weight: 0.5,
+    eraLimited: true,
+  },
   "bbc-foreign-language-100": { family: "bbcfl", weight: 0.5 },
 };
+
+/** Effective weight of era-limited lists (annual / 21st-century-only lists). */
+export const ERA_LIST_WEIGHT = 0.5;
 
 /** Being listed at all is evidence; the curve only ranks how deep it sits. */
 export const LIST_FLOOR = 0.15;
@@ -148,7 +178,10 @@ function listEvidence(rankings: Ranking[]) {
     if (!config) continue;
 
     const scale = config.scale ?? ranking.edition_size;
-    const family = families.get(config.family) ?? { weight: config.weight, items: [] };
+    const family = families.get(config.family) ?? {
+      weight: config.weight * (config.eraLimited ? ERA_LIST_WEIGHT : 1),
+      items: [],
+    };
     family.items.push({ edition: ranking.edition, value: editionValue(ranking, scale) });
     families.set(config.family, family);
   }
@@ -181,7 +214,9 @@ function awardEvidence(awards: Award[]) {
     const missed = weights.reduce((product, weight) => product * (1 - weight), 1);
     evidence += bodyWeight(body) * (1 - missed);
   }
-  return evidence;
+  // Bodies saturate globally as well: an award sweep across many bodies should
+  // not add linearly and outweigh decades of list recognition.
+  return evidence / (evidence + 1);
 }
 
 function gradeOf(score: number): Grade {

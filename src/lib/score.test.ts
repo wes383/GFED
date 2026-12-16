@@ -191,33 +191,36 @@ describe("honours", () => {
   });
 
   it("adds a capped award bonus on top of the ratings-only score", () => {
-    // oscar Best Picture: body 1.0, top category 0.6 -> evidence 0.6
-    // acclaim = 100 * 0.6 / (0.6 + 0.5) = 54.5455
+    // oscar Best Picture: body 1.0, top category 0.6 -> raw 0.6
+    // saturates globally: 0.6 / 1.6 = 0.375
+    // acclaim = 100 * 0.375 / (0.375 + 0.5) = 42.8571
     const score = scoreMovie(
       profile({ awards: [award()] }),
       media([rating("metacritic", 50)]),
     );
-    expect(score.acclaim).toBeCloseTo(54.5455, 3);
-    // 50 + 0.08 * 54.5455 = 54.3636
+    expect(score.acclaim).toBeCloseTo(42.8571, 3);
+    // 50 + 0.08 * 42.8571 = 53.4286
     expect(score.base).toBeCloseTo(50, 4);
-    expect(score.bonus).toBeCloseTo(4.3636, 3);
-    expect(score.total).toBe(54);
+    expect(score.bonus).toBeCloseTo(3.4286, 3);
+    expect(score.total).toBe(53);
   });
 
   describe("awards", () => {
     it("uses noisy-OR within one body so extra categories cannot exceed its weight", () => {
-      // oscar Best Picture (0.6) + Best Director (0.4): 1 - 0.4 * 0.6 = 0.76
+      // oscar Best Picture (0.6) + Best Director (0.4): raw 1 - 0.4 * 0.6 = 0.76
+      // saturated: 0.76 / 1.76 = 0.431818 -> acclaim 46.3415
       const score = scoreMovie(
         profile({
           awards: [award(), award({ category: "Best Director" })],
         }),
         null,
       );
-      expect(score.acclaim).toBeCloseTo(60.3175, 3);
+      expect(score.acclaim).toBeCloseTo(46.3415, 3);
     });
 
-    it("adds evidence across different bodies", () => {
-      // oscar Best Picture 0.6 + cannes Palme d'Or 0.6 * 0.95 = 1.17
+    it("saturates evidence across different bodies", () => {
+      // oscar Best Picture 0.6 + cannes Palme d'Or 0.6 * 0.95 = raw 1.17
+      // saturated: 1.17 / 2.17 = 0.539171 -> acclaim 51.8847
       const score = scoreMovie(
         profile({
           awards: [
@@ -232,11 +235,12 @@ describe("honours", () => {
         }),
         null,
       );
-      expect(score.acclaim).toBeCloseTo(70.0599, 3);
+      expect(score.acclaim).toBeCloseTo(51.8847, 3);
     });
 
     it("falls back to the lowest body and category weights", () => {
-      // unknown body 0.2, null category -> other 0.1 -> evidence 0.02
+      // unknown body 0.2, null category -> other 0.1 -> raw 0.02
+      // saturated: 0.02 / 1.02 = 0.019608 -> acclaim 3.7736
       const score = scoreMovie(
         profile({
           awards: [
@@ -249,11 +253,29 @@ describe("honours", () => {
         }),
         null,
       );
-      expect(score.acclaim).toBeCloseTo(3.8462, 3);
+      expect(score.acclaim).toBeCloseTo(3.7736, 3);
     });
   });
 
   describe("lists", () => {
+    it("halves the weight of era-limited lists", () => {
+      // sight-and-sound-annual: weight 0.25 * 0.5 = 0.125; top rank -> 1
+      // evidence = 0.125 * 1.5 = 0.1875 -> acclaim = 100 * 0.1875 / 0.6875
+      const score = scoreMovie(
+        profile({
+          rankings: [
+            ranking({
+              list_slug: "sight-and-sound-annual",
+              list_title: "Sight & Sound Annual",
+              edition: "2022",
+            }),
+          ],
+        }),
+        null,
+      );
+      expect(score.acclaim).toBeCloseTo(27.2727, 3);
+    });
+
     it("scores the top of a list at its full weight", () => {
       // sight-and-sound-critics weight 1.2, evidence scaled by 1.5 -> 1.8
       // acclaim = 100 * 1.8 / (1.8 + 0.5) = 78.2609

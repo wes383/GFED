@@ -17,6 +17,7 @@ import {
   ACCLAIM_HALF,
   AUDIENCE_SOURCES,
   CRITIC_SOURCES,
+  ERA_LIST_WEIGHT,
   GRADES,
   HONOUR_BONUS,
   LATEST_SHARE,
@@ -150,10 +151,17 @@ export default async function AboutPage() {
   ];
 
   // One row per list family; the first slug of a family supplies its title.
-  const families = new Map<string, { slug: string; weight: number }>();
+  const families = new Map<
+    string,
+    { slug: string; weight: number; eraLimited: boolean }
+  >();
   for (const [slug, config] of Object.entries(LISTS)) {
     if (!families.has(config.family)) {
-      families.set(config.family, { slug, weight: config.weight });
+      families.set(config.family, {
+        slug,
+        weight: config.weight,
+        eraLimited: Boolean(config.eraLimited),
+      });
     }
   }
   const listRows = [...families.values()]
@@ -162,7 +170,9 @@ export default async function AboutPage() {
       (list) =>
         [
           getListMeta(list.slug)?.title[locale] ?? list.slug,
-          list.weight.toFixed(2),
+          (
+            list.weight * (list.eraLimited ? ERA_LIST_WEIGHT : 1)
+          ).toFixed(2),
         ] as [string, string],
     );
 
@@ -281,6 +291,7 @@ export default async function AboutPage() {
                 floor: percent(LIST_FLOOR),
                 latest: percent(LATEST_SHARE),
                 scale: LIST_EVIDENCE_SCALE,
+                eraWeight: percent(ERA_LIST_WEIGHT),
               })}
             </p>
             <div className="mt-2">
@@ -302,6 +313,9 @@ export default async function AboutPage() {
             </p>
             <div className="mt-2">
               <Formula>{a.awardFormula}</Formula>
+            </div>
+            <div className="mt-2">
+              <Formula>{a.awardTotalFormula}</Formula>
             </div>
 
             <p className={microLabel}>{a.classesWeights}</p>
