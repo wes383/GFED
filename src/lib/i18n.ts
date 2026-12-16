@@ -146,9 +146,14 @@ const zh = {
   },
   footer: {
     nav: "页脚导航",
+    changelog: "更新日志",
     privacy: "隐私政策",
     terms: "用户协议",
     rights: "保留所有权利",
+  },
+  changelog: {
+    title: "更新日志",
+    intro: "记录 GFED 的评分算法、数据口径与站点功能变更。",
   },
   about: {
     scoreTitle: "评分算法",
@@ -364,9 +369,14 @@ const en: Dictionary = {
   },
   footer: {
     nav: "Footer",
+    changelog: "Changelog",
     privacy: "Privacy Policy",
     terms: "Terms of Use",
     rights: "All rights reserved",
+  },
+  changelog: {
+    title: "Changelog",
+    intro: "Changes to GFED's scoring methodology, data definitions and site features.",
   },
   about: {
     scoreTitle: "How the score works",
