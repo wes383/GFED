@@ -59,7 +59,7 @@ const zh: DebutArticle = {
     { type: "h2", text: "评选" },
     {
       type: "p",
-      text: "最终评选的榜单有：最佳导演处女作 Top100、长青导演 Top20（至少 5 部有评分长片的导演，按生涯观众均分与荣誉均分排序；没有荣誉记录的作品按 0 分计）、一部封神 Top10（处女作已满十年或导演已故、目前仍只有一部面世长片的导演）、第二部封神 Top10，以及谢幕之作 Top10（只收已故且至少有 3 部面世长片的导演，取生涯最后一部有评分长片）；所有榜单都分别区分观众榜和荣誉榜。",
+      text: "最终评选的榜单有：最佳导演处女作 Top100、长青导演 Top20（至少 5 部有评分长片的导演，按生涯观众均分与荣誉均分排序；没有荣誉记录的作品按 0 分计）、一部封神 Top10（处女作已满十年或导演已故、目前仍只有一部面世长片的导演；合导影片按各导演自己的作品表计算，只有一部作品的合导者同样入选并标注为联合导演处女作）、第二部封神 Top10，以及谢幕之作 Top10（只收已故且至少有 3 部面世长片的导演，取生涯最后一部有评分长片）；所有榜单都分别区分观众榜和荣誉榜。",
     },
     {
       type: "p",
@@ -130,7 +130,7 @@ const en: DebutArticle = {
     { type: "h2", text: "Selection process" },
     {
       type: "p",
-      text: "The final tables are: Best Directorial Debut Top 100, Long Careers Top 20 (directors with at least five rated features, ranked by career average audience and honours scores; unhonoured films count as zero in the honours average), One Film Only Top 10 (directors whose debut is at least ten years old or who have died and still have just one released feature), Second-Film Peak Top 10, and Final Films Top 10 (deceased directors with at least three released features, each ranked by their last rated feature); every table is split into an Audience and an Honours ranking.",
+      text: "The final tables are: Best Directorial Debut Top 100, Long Careers Top 20 (directors with at least five rated features, ranked by career average audience and honours scores; unhonoured films count as zero in the honours average), One Film Only Top 10 (directors whose debut is at least ten years old or who have died and still have just one released feature; co-directed films are counted per director's own filmography, so a co-director with just one film also qualifies and is marked as a co-directed debut), Second-Film Peak Top 10, and Final Films Top 10 (deceased directors with at least three released features, each ranked by their last rated feature); every table is split into an Audience and an Honours ranking.",
     },
     {
       type: "p",

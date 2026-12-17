@@ -167,19 +167,19 @@ const zh = {
       },
       singleAudience: {
         title: "一部封神 Top10 · 观众榜",
-        note: "处女作已满十年或导演已故、IMDb 导演作品仍只有一部长片的导演，按那部作品的观众分排序。",
+        note: "处女作已满十年或导演已故、IMDb 导演作品仍只有一部长片的导演，按那部作品的观众分排序。合导影片按各导演自己的作品表统计，只有一部作品的合导者同样计入，并标注为联合导演处女作。",
       },
       singleHonours: {
         title: "一部封神 Top10 · 荣誉榜",
-        note: "处女作已满十年或导演已故的同一批导演，按那部作品的荣誉分排序。",
+        note: "处女作已满十年或导演已故的同一批导演，按那部作品的荣誉分排序。合导影片按各导演自己的作品表统计，只有一部作品的合导者同样计入。",
       },
       secondAudience: {
         title: "第二部封神 Top10 · 观众榜",
-        note: "生涯观众分最高的一部恰好是第二部作品，按那部作品的分数排序。",
+        note: "生涯观众分最高的一部恰好是第二部作品，按那部作品的分数排序。合导影片的联合导演合并为一行。",
       },
       secondHonours: {
         title: "第二部封神 Top10 · 荣誉榜",
-        note: "生涯荣誉分最高的一部恰好是第二部作品，按那部作品的分数排序。",
+        note: "生涯荣誉分最高的一部恰好是第二部作品，按那部作品的分数排序。合导影片的联合导演合并为一行。",
       },
       lastAudience: {
         title: "谢幕之作 Top10 · 观众榜",
@@ -473,19 +473,19 @@ const en: Dictionary = {
       },
       singleAudience: {
         title: "One Film Only Top 10 · Audience",
-        note: "Directors whose debut is at least ten years old or who have died and for whom it remains their only feature, ranked by its audience score.",
+        note: "Directors whose debut is at least ten years old or who have died and for whom it remains their only feature, ranked by its audience score. Co-directed films are counted per director's own filmography, so a co-director with just one film also qualifies and is marked as a co-directed debut.",
       },
       singleHonours: {
         title: "One Film Only Top 10 · Honours",
-        note: "The same directors, ranked by its acclaim score.",
+        note: "The same directors, ranked by its acclaim score. Co-directed films are counted per director's own filmography, so a co-director with just one film also qualifies.",
       },
       secondAudience: {
         title: "Second-Film Peak Top 10 · Audience",
-        note: "Directors whose highest audience score falls on their second feature, ranked by that film's score.",
+        note: "Directors whose highest audience score falls on their second feature, ranked by that film's score. Co-directors of the same film share one row.",
       },
       secondHonours: {
         title: "Second-Film Peak Top 10 · Honours",
-        note: "Directors whose highest acclaim score falls on their second feature, ranked by that film's score.",
+        note: "Directors whose highest acclaim score falls on their second feature, ranked by that film's score. Co-directors of the same film share one row.",
       },
       lastAudience: {
         title: "Final Films Top 10 · Audience",
