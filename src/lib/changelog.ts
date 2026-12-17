@@ -17,12 +17,8 @@ export const CHANGELOG: ChangelogEntry[] = [
       en: "New topic: Who has the strongest directorial debut?",
     },
     items: {
-      zh: [
-        "新增专题栏目，首篇长文《最佳导演处女作》从 8655 位导演中筛出 4259 位，按观众分与荣誉分分别排序他们的处女作，内嵌 10 张榜单并公开评分口径与剔除规则。",
-      ],
-      en: [
-        "Added the Topics section with its first long-form piece, Best Directorial Debuts: the eligible debuts of 4,259 directors from a pool of 8,655, ranked separately by audience and by acclaim, with ten tables and the scoring and exclusion rules documented inline.",
-      ],
+      zh: [],
+      en: [],
     },
   },
   {

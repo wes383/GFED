@@ -47,11 +47,13 @@ export default async function ChangelogPage() {
               <h2 className="mt-2 text-[15px] font-medium text-text">
                 {entry.title[locale]}
               </h2>
-              <ul className={`mt-3 space-y-2 ${body}`}>
-                {entry.items[locale].map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              {entry.items[locale].length > 0 && (
+                <ul className={`mt-3 space-y-2 ${body}`}>
+                  {entry.items[locale].map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ol>
