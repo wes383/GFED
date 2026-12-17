@@ -148,6 +148,7 @@ const zh = {
       "4259 位导演的第一部长片，放进观众和荣誉两把尺子里重排了一遍。",
     directorDebutsDescription:
       "从 IMDb 与 TMDB 确定每位导演的第一部长片，分别计算观众分与荣誉分：4259 位导演与五组榜单背后的口径与方法。",
+    dataCollected: "数据收集于 {date}。本专题为静态快照，数据不会更新。",
     footnoteBack: "返回正文",
     lists: {
       debutAudience: {
@@ -455,6 +456,8 @@ const en: Dictionary = {
       "The first features of 4,259 directors, ranked twice: once by audiences, once by awards and critics' lists.",
     directorDebutsDescription:
       "How we pinned down the first feature of 4,259 directors from IMDb and TMDB, scored each one for audience and acclaim, and built the five rankings behind them.",
+    dataCollected:
+      "Data collected on {date}. This topic is a static snapshot and will not be updated.",
     footnoteBack: "Back to text",
     lists: {
       debutAudience: {
