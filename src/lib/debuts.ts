@@ -127,8 +127,10 @@ export interface DebutPerson {
 export interface DebutSnapshot {
   generatedAt: string;
   stats: {
-    directorsPool: number;
-    eligibleDebuts: number;
+    /** Directors passing the initial vote threshold, before exclusions. */
+    candidateDirectors: number;
+    /** Directors remaining after exclusions; the pool the article refers to. */
+    directorPool: number;
     honouredDirectors: number;
     prior: number;
     minVotes: number;
