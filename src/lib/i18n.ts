@@ -144,7 +144,7 @@ const zh = {
   topics: {
     title: "专题",
     directorDebutsTitle: "哪位导演拥有「最强处女作」？",
-    directorDebutsExcerpt: "我们统计了 4259 位导演的处女作",
+    directorDebutsExcerpt: "我们统计了 4259 位导演的处女作。",
     directorDebutsDescription:
       "从 IMDb 与 TMDB 确定每位导演的第一部长片，分别计算观众分与荣誉分：4259 位导演与五组榜单背后的口径与方法。",
     footnoteBack: "返回正文",
@@ -450,7 +450,7 @@ const en: Dictionary = {
   topics: {
     title: "Topics",
     directorDebutsTitle: "Who has the strongest directorial debut?",
-    directorDebutsExcerpt: "We looked at the debut features of 4,259 directors",
+    directorDebutsExcerpt: "We looked at the debut features of 4,259 directors.",
     directorDebutsDescription:
       "How we pinned down the first feature of 4,259 directors from IMDb and TMDB, scored each one for audience and acclaim, and built the five rankings behind them.",
     footnoteBack: "Back to text",
