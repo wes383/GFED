@@ -175,11 +175,11 @@ const zh = {
       },
       secondAudience: {
         title: "第二部封神 Top10 · 观众榜",
-        note: "生涯观众分最高的一部恰好是第二部作品，按那部作品的分数排序。合导影片的联合导演合并为一行。",
+        note: "生涯观众分最高的一部恰好是第二部作品，按那部作品的分数排序。",
       },
       secondHonours: {
         title: "第二部封神 Top10 · 荣誉榜",
-        note: "生涯荣誉分最高的一部恰好是第二部作品，按那部作品的分数排序。合导影片的联合导演合并为一行。",
+        note: "生涯荣誉分最高的一部恰好是第二部作品，按那部作品的分数排序。",
       },
       lastAudience: {
         title: "谢幕之作 Top10 · 观众榜",
@@ -481,11 +481,11 @@ const en: Dictionary = {
       },
       secondAudience: {
         title: "Second-Film Peak Top 10 · Audience",
-        note: "Directors whose highest audience score falls on their second feature, ranked by that film's score. Co-directors of the same film share one row.",
+        note: "Directors whose highest audience score falls on their second feature, ranked by that film's score.",
       },
       secondHonours: {
         title: "Second-Film Peak Top 10 · Honours",
-        note: "Directors whose highest acclaim score falls on their second feature, ranked by that film's score. Co-directors of the same film share one row.",
+        note: "Directors whose highest acclaim score falls on their second feature, ranked by that film's score.",
       },
       lastAudience: {
         title: "Final Films Top 10 · Audience",
