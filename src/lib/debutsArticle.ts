@@ -33,6 +33,10 @@ const zh: DebutArticle = {
       type: "p",
       text: "4259 位导演中，1113 位（约 26%）的处女作至少在我们的榜单或奖项库中出现一次，1185 人目前只有一部长片，853 人拍了两部，2221 人拍了三部及以上；其中处女作已满十年或导演已故、基本可以确定只拍过一部的有 541 人。有评分作品比例达到九成的有 3911 人（约 91.8%）；而比例不到七成的只有 135 人。",
     },
+    {
+      type: "p",
+      text: "本专题的数据收集于 2026-12-17；数据为静态快照，不会更新。",
+    },
     { type: "h2", text: "评分算法" },
     { type: "h3", text: "观众分" },
     {
@@ -99,6 +103,10 @@ const en: DebutArticle = {
     {
       type: "p",
       text: "Of the 4,259 directors, 1,113 (about 26%) have a debut that appears in our lists or awards database at least once; 1,185 currently have only one feature, 853 have two, and 2,221 have three or more. Of these, 541 have a debut at least ten years old or have died, and can be confirmed as one-film directors. 3,911 directors (about 91.8%) have ratings for at least nine-tenths of their features; only 135 have ratings for fewer than seven-tenths.",
+    },
+    {
+      type: "p",
+      text: "The data for this topic was collected on December 17, 2026; it is a static snapshot and will not be updated.",
     },
     { type: "h2", text: "Scoring" },
     { type: "h3", text: "Audience score" },
