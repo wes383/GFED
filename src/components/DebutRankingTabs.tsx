@@ -165,7 +165,7 @@ export function DebutRankingRow({
               <div
                 role="tablist"
                 aria-label={ui.chooseDirector}
-                className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border-subtle pt-3 text-[11.5px] leading-snug"
+                className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border-subtle px-3 pt-3 text-[11.5px] leading-snug"
               >
                 {row.careers.map((career, index) => (
                   <button
