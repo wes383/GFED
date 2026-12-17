@@ -10,6 +10,7 @@ const zh = {
     search: "搜索",
     lists: "榜单",
     awards: "奖项",
+    topics: "专题",
     about: "关于",
   },
   common: {
@@ -140,6 +141,90 @@ const zh = {
     categoryEmpty: "无匹配类目",
     empty: "暂无获奖记录",
   },
+  topics: {
+    title: "专题",
+    directorDebutsTitle: "哪位导演拥有「最强处女作」？",
+    directorDebutsExcerpt:
+      "4259 位导演的第一部长片，放进观众和荣誉两把尺子里重排了一遍。",
+    directorDebutsDescription:
+      "从 IMDb 与 TMDB 确定每位导演的第一部长片，分别计算观众分与荣誉分：4259 位导演与五组榜单背后的口径与方法。",
+    footnoteBack: "返回正文",
+    lists: {
+      debutAudience: {
+        title: "最佳导演处女作 Top100 · 观众榜",
+        note: "按处女作的贝叶斯观众分排序：票数越多，评分越接近真实口碑。",
+      },
+      debutHonours: {
+        title: "最佳导演处女作 Top100 · 荣誉榜",
+        note: "按处女作的荣誉分排序；没有榜单与奖项记录的影片不计分，但仍会出现在观众榜。",
+      },
+      longAudience: {
+        title: "长青导演 Top20 · 观众榜",
+        note: "至少 5 部有评分长片的导演，按全部作品的观众均分排序。",
+      },
+      longHonours: {
+        title: "长青导演 Top20 · 荣誉榜",
+        note: "至少 5 部有评分长片的导演，按荣誉均分排序；无荣誉记录的作品按 0 分计入。",
+      },
+      singleAudience: {
+        title: "一部封神 Top10 · 观众榜",
+        note: "处女作已满十年或导演已故、IMDb 导演作品仍只有一部长片的导演，按那部作品的观众分排序。",
+      },
+      singleHonours: {
+        title: "一部封神 Top10 · 荣誉榜",
+        note: "处女作已满十年或导演已故的同一批导演，按那部作品的荣誉分排序。",
+      },
+      secondAudience: {
+        title: "第二部封神 Top10 · 观众榜",
+        note: "生涯观众分最高的一部恰好是第二部作品，按那部作品的分数排序。",
+      },
+      secondHonours: {
+        title: "第二部封神 Top10 · 荣誉榜",
+        note: "生涯荣誉分最高的一部恰好是第二部作品，按那部作品的分数排序。",
+      },
+      lastAudience: {
+        title: "谢幕之作 Top10 · 观众榜",
+        note: "只收已故且至少有 3 部面世长片的导演，取生涯最后一部有评分长片，按该片的观众分排序。",
+      },
+      lastHonours: {
+        title: "谢幕之作 Top10 · 荣誉榜",
+        note: "只收已故且至少有 3 部面世长片的导演，取生涯最后一部有评分长片，按该片的荣誉分排序。",
+      },
+    },
+    ranking: {
+      audienceTab: "观众榜",
+      acclaimTab: "荣誉榜",
+      tabsLabel: "切换榜单",
+      viewAll: "查看完整榜单",
+      close: "关闭",
+      expand: "展开生涯曲线",
+      collapse: "收起生涯曲线",
+      career: "完整生涯曲线",
+      careerCount: "共 {total} 部作品，{rated} 部有评分",
+      audience: "观众",
+      acclaim: "荣誉",
+      film: "作品",
+      year: "年份",
+      avg: "均分 {n}",
+      careerLabel: "{title} 的完整生涯曲线",
+      coDirectedDebut: "联合导演处女作",
+      viewDetails: "查看影片详情",
+      withCoDirector: "与{name}合导",
+      chooseDirector: "选择导演",
+    },
+    tags: {
+      "debut-peak": "出道即巅峰",
+      "sophomore-slump": "第二部滑坡",
+      "late-peak": "大器晚成",
+      rising: "越拍越好",
+      steady: "发挥稳定",
+      "single-film": "仅此一部",
+      "low-coverage": "数据不全",
+      "acclaim-debut-peak": "荣誉出道即巅峰",
+      "acclaim-late-peak": "荣誉后程发力",
+      "acclaim-rising": "荣誉越走越高",
+    },
+  },
   prefs: {
     theme: "切换明暗主题",
     language: "切换语言",
@@ -230,6 +315,7 @@ const en: Dictionary = {
     search: "Search",
     lists: "Lists",
     awards: "Awards",
+    topics: "Topics",
     about: "About",
   },
   common: {
@@ -361,6 +447,90 @@ const en: Dictionary = {
     categoryAll: "All categories",
     categoryEmpty: "No matching categories",
     empty: "No records yet",
+  },
+  topics: {
+    title: "Topics",
+    directorDebutsTitle: "Who has the strongest directorial debut?",
+    directorDebutsExcerpt:
+      "The first features of 4,259 directors, ranked twice: once by audiences, once by awards and critics' lists.",
+    directorDebutsDescription:
+      "How we pinned down the first feature of 4,259 directors from IMDb and TMDB, scored each one for audience and acclaim, and built the five rankings behind them.",
+    footnoteBack: "Back to text",
+    lists: {
+      debutAudience: {
+        title: "Best Directorial Debut Top 100 · Audience",
+        note: "Ranked by the Bayesian audience score of each debut: more votes means the rating is taken more literally.",
+      },
+      debutHonours: {
+        title: "Best Directorial Debut Top 100 · Honours",
+        note: "Ranked by the acclaim score of each debut. Films with no list or award record score nothing here but still appear on the audience table.",
+      },
+      longAudience: {
+        title: "Long Careers Top 20 · Audience",
+        note: "Directors with at least five rated features, ranked by the audience average across their films.",
+      },
+      longHonours: {
+        title: "Long Careers Top 20 · Honours",
+        note: "Directors with at least five rated features, ranked by acclaim average; unhonoured films count as zero.",
+      },
+      singleAudience: {
+        title: "One Film Only Top 10 · Audience",
+        note: "Directors whose debut is at least ten years old or who have died and for whom it remains their only feature, ranked by its audience score.",
+      },
+      singleHonours: {
+        title: "One Film Only Top 10 · Honours",
+        note: "The same directors, ranked by its acclaim score.",
+      },
+      secondAudience: {
+        title: "Second-Film Peak Top 10 · Audience",
+        note: "Directors whose highest audience score falls on their second feature, ranked by that film's score.",
+      },
+      secondHonours: {
+        title: "Second-Film Peak Top 10 · Honours",
+        note: "Directors whose highest acclaim score falls on their second feature, ranked by that film's score.",
+      },
+      lastAudience: {
+        title: "Final Films Top 10 · Audience",
+        note: "Deceased directors with at least three released features; each director's last rated feature, ranked by its audience score.",
+      },
+      lastHonours: {
+        title: "Final Films Top 10 · Honours",
+        note: "Deceased directors with at least three released features; each director's last rated feature, ranked by its acclaim score.",
+      },
+    },
+    ranking: {
+      audienceTab: "Audience",
+      acclaimTab: "Honours",
+      tabsLabel: "Switch ranking",
+      viewAll: "View the full list",
+      close: "Close",
+      expand: "Show career curve",
+      collapse: "Hide career curve",
+      career: "Full career curve",
+      careerCount: "{rated} of {total} features rated",
+      audience: "Audience",
+      acclaim: "Acclaim",
+      film: "Film",
+      year: "Year",
+      avg: "avg {n}",
+      careerLabel: "Full career curve for {title}",
+      coDirectedDebut: "Co-directed debut",
+      viewDetails: "View film details",
+      withCoDirector: "with {name}",
+      chooseDirector: "Choose director",
+    },
+    tags: {
+      "debut-peak": "Debut peak",
+      "sophomore-slump": "Sophomore slump",
+      "late-peak": "Late bloomer",
+      rising: "Upward curve",
+      steady: "Steady hand",
+      "single-film": "One film only",
+      "low-coverage": "Thin data",
+      "acclaim-debut-peak": "Acclaim debut peak",
+      "acclaim-late-peak": "Late acclaim peak",
+      "acclaim-rising": "Rising acclaim",
+    },
   },
   prefs: {
     theme: "Toggle colour theme",

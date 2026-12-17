@@ -1,0 +1,153 @@
+import type { DebutListId } from "./debuts";
+import type { Locale } from "./prefs";
+
+export type DebutArticleBlock =
+  | { type: "lede"; text: string }
+  | { type: "p"; text: string }
+  | { type: "h2"; text: string }
+  | { type: "h3"; text: string; subtitle?: string }
+  | { type: "rankingTabs"; ids: DebutListId[] };
+
+export interface DebutArticle {
+  blocks: DebutArticleBlock[];
+  /** Footnotes in order; reference them in text as [^1], [^2], ... */
+  footnotes: string[];
+}
+
+const zh: DebutArticle = {
+  blocks: [
+    { type: "h2", text: "数据收集" },
+    {
+      type: "p",
+      text: "我们筛选了 IMDb 非商业数据集里条目类型是电影、不是成人片、片长至少 60 分钟[^1]的电影，把这些看作长片。只要一位导演生涯里有一部长片评分人数达到 5000，就把他纳入候选；再要求其长片处女作评分人数达到 2000 且有评分，并按后文规则完成剔除，最终留下 4259 位，作为导演池。",
+    },
+    {
+      type: "p",
+      text: "我们收集上述 4259 位导演生涯里的长片。未定档或尚未上映的空条目，以及几十位导演合拍的戛纳广告合集系列，不计入作品表；处女作如果是纪录片、动画片或舞台录像，该导演不进入主榜。其余长片一起构成电影池[^2]。",
+    },
+    {
+      type: "p",
+      text: "IMDb 数据集只包含电影上映年份，不包含日期；对于同一年有多部影片的情况，我们使用 TMDB API 的最早上映日期排序，日期也一样的极端情况，再比较票数，最后比较 IMDb 编号。",
+    },
+    {
+      type: "p",
+      text: "4259 位导演中，1113 位（约 26%）的处女作至少在我们的榜单或奖项库中出现一次，1185 人目前只有一部长片，853 人拍了两部，2221 人拍了三部及以上；其中处女作已满十年或导演已故、基本可以确定只拍过一部的有 541 人。有评分作品比例达到九成的有 3911 人（约 91.8%）；而比例不到七成的只有 135 人。",
+    },
+    { type: "h2", text: "评分算法" },
+    { type: "h3", text: "观众分" },
+    {
+      type: "p",
+      text: "观众分直接来自 IMDb 评分，并做贝叶斯平滑：",
+    },
+    {
+      type: "p",
+      text: "观众分 =（票数 × 评分 × 10 + 25000 × 63）/（票数 + 25000）",
+    },
+    {
+      type: "p",
+      text: "63 是全站先验均值，25000 票是先验权重。真实票数越多，先验均值的影响越小；结果保留两位小数，满分 100。4259 位导演的处女作观众分中位数是 63.20，均值 63.32。",
+    },
+    { type: "h3", text: "荣誉分" },
+    {
+      type: "p",
+      text: "荣誉分采用本站[关于页](/about)所说明的 GFED 评分算法中的荣誉分。",
+    },
+    { type: "h2", text: "评选" },
+    {
+      type: "p",
+      text: "最终评选的榜单有：最佳导演处女作 Top100、长青导演 Top20（至少 5 部有评分长片的导演，按生涯观众均分与荣誉均分排序；没有荣誉记录的作品按 0 分计）、一部封神 Top10（处女作已满十年或导演已故、目前仍只有一部面世长片的导演）、第二部封神 Top10，以及谢幕之作 Top10（只收已故且至少有 3 部面世长片的导演，取生涯最后一部有评分长片）；所有榜单都分别区分观众榜和荣誉榜。",
+    },
+    {
+      type: "p",
+      text: "IMDb 的导演栏经常混入补拍导演、接替导演、工作伙伴，甚至把没有实际执导的人列上。生成榜单后，我们逐条人工核查：有正式署名的联合导演保留，只移除没有实际主要导演身份的署名[^3]；同时剔除疑似刷分的影片[^4]，再重新生成榜单；重复这一过程，直到榜单稳定。",
+    },
+    { type: "h2", text: "榜单" },
+    { type: "h3", text: "最佳导演处女作 Top100", subtitle: "谁的第一部电影最惊艳" },
+    { type: "rankingTabs", ids: ["debutAudience", "debutHonours"] },
+    { type: "h3", text: "长青导演 Top20", subtitle: "谁的电影平均水平最高" },
+    { type: "rankingTabs", ids: ["longAudience", "longHonours"] },
+    { type: "h3", text: "一部封神 Top10", subtitle: "谁只拍一部就封神" },
+    { type: "rankingTabs", ids: ["singleAudience", "singleHonours"] },
+    { type: "h3", text: "第二部封神 Top10", subtitle: "谁的生涯最高分在第二部" },
+    { type: "rankingTabs", ids: ["secondAudience", "secondHonours"] },
+    { type: "h3", text: "谢幕之作 Top10", subtitle: "谁的最后一部作品最出色" },
+    { type: "rankingTabs", ids: ["lastAudience", "lastHonours"] },
+  ],
+  footnotes: [
+    "片长未知的影片同样保留。",
+    "人工修正：Orson Welles 去掉 1938 年未完成的实验项目《Too Much Johnson》；Quentin Tarantino 去掉未完成的短片习作《我最好朋友的生日》；Alain Resnais 去掉 1946 年失传、未公映的 16 毫米习作《Ouvert pour cause d'inventaire》和 1951 年的纪录短片《Pictura》；Víctor Erice 去掉三人分段执导的合集《挑战》；Sergei Eisenstein 去掉未完成的墨西哥项目及后人重剪版本（《¡Que viva Mexico!》《Thunder Over Mexico》《Eisenstein's Mexican Project》《Que Viva Mexico》）。",
+    "署名异常列表：人工逐条核对的 11 部影片——People on Sunday（1930，移除 Rochus Gliese / Curt Siodmak / Fred Zinnemann）、They Were Expendable（1945，移除 Robert Montgomery）、The Man on the Eiffel Tower（1949，移除 Charles Laughton）、The Honeymoon Killers（1970，移除 Donald Volkman）、Piranha II: The Spawning（1982，移除 Miller Drake）、Khosla Ka Ghosla!（2006，移除 Pravin E. Birje）、Dostana（2008，移除 Punit Malhotra）、Agneepath（2012，移除 Sushma Sunam）、Operation Java（2021，移除 Sudhi Maddison）、Maharaja（2024，移除 R. Nandhakumar / T. Suresh）、Tourist Family（2025，移除 Gowtham Sivaraman）。另有 3 部影片的导演栏误挂了无实际执导的联合署名：Badhaai Ho（2018）、Love Today（2022）、Hindi Medium（2017）。",
+    "数据异常列表：因投票异常退出榜单的影片共 13 部——Dil Bechara（2020，Mukesh Chhabra）、Rocketry: The Nambi Effect（2022，Madhavan）、Hi Nanna（2023，Shouryuv）、Aynabaji（2016，Amitabh Reza Chowdhury）、Tosun Paşa（1976，Kartal Tibet）、The Breath（2009，Levent Semerci）、Uri: The Surgical Strike（2019，Aditya Dhar）、96（2018，C. Prem Kumar）、Vizontele（2001，Yılmaz Erdoğan / Ömer Faruk Sorak）、Everything's Gonna Be Great（1998，Ömer Vargı）、Agent Sai Srinivasa Athreya（2019，Swaroop RSJ）、Tourist Family（2025，Abishan Jeevinth）、Ee Paata Korinavaaru Nemalipaalem Nundi（2026，Chandra Siddarth Chittabathini）。",
+  ],
+};
+
+const en: DebutArticle = {
+  blocks: [
+    { type: "h2", text: "Data collection" },
+    {
+      type: "p",
+      text: "From IMDb's non-commercial datasets we kept entries typed as movies, not adult, and at least 60 minutes long[^1], and treated them as features. Any director with at least one feature carrying 5,000 votes entered the candidate pool; we then required their first feature to have at least 2,000 votes and a rating, applied the exclusions described below, and ended with 4,259 directors in the pool.",
+    },
+    {
+      type: "p",
+      text: "We collected every feature in the careers of those 4,259 directors. Undated or unreleased placeholder entries and the Cannes Lions commercials compilations co-credited to dozens of directors are left out of the filmography; if a debut itself is a documentary, animation or filmed stage production, the director does not enter the main tables. The remaining features form the film pool[^2].",
+    },
+    {
+      type: "p",
+      text: "IMDb's dataset only gives a release year, not a date. When a director has several films in the same year we sort by TMDB's earliest release date; if dates also tie, we compare votes and finally the IMDb ID.",
+    },
+    {
+      type: "p",
+      text: "Of the 4,259 directors, 1,113 (about 26%) have a debut that appears in our lists or awards database at least once; 1,185 currently have only one feature, 853 have two, and 2,221 have three or more. Of these, 541 have a debut at least ten years old or have died, and can be confirmed as one-film directors. 3,911 directors (about 91.8%) have ratings for at least nine-tenths of their features; only 135 have ratings for fewer than seven-tenths.",
+    },
+    { type: "h2", text: "Scoring" },
+    { type: "h3", text: "Audience score" },
+    {
+      type: "p",
+      text: "The audience score comes straight from IMDb ratings with Bayesian smoothing:",
+    },
+    {
+      type: "p",
+      text: "Audience = (votes × rating × 10 + 25000 × 63) / (votes + 25000)",
+    },
+    {
+      type: "p",
+      text: "63 is the site-wide prior mean and 25,000 votes the prior weight. The more votes a film has, the less the prior pulls; scores are kept to two decimals on a 0–100 scale. Across the 4,259 directors' debuts the median audience score is 63.20 and the mean 63.32.",
+    },
+    { type: "h3", text: "Honours score" },
+    {
+      type: "p",
+      text: "The honours score is the same honours component used in the GFED score explained on the [About](/about) page.",
+    },
+    { type: "h2", text: "Selection process" },
+    {
+      type: "p",
+      text: "The final tables are: Best Directorial Debut Top 100, Long Careers Top 20 (directors with at least five rated features, ranked by career average audience and honours scores; unhonoured films count as zero in the honours average), One Film Only Top 10 (directors whose debut is at least ten years old or who have died and still have just one released feature), Second-Film Peak Top 10, and Final Films Top 10 (deceased directors with at least three released features, each ranked by their last rated feature); every table is split into an Audience and an Honours ranking.",
+    },
+    {
+      type: "p",
+      text: "IMDb's director field often mixes in pick-up directors, replacements and working partners, and sometimes lists people who did not actually direct. After generating the tables we audited the credits by hand: credited co-directors stay, and only names without an actual lead-directing role are removed[^3]; films with suspicious voting are removed as well[^4], and then the tables are regenerated. We repeated this until the rankings settled.",
+    },
+    { type: "h2", text: "Rankings" },
+    { type: "h3", text: "Best Directorial Debut Top 100", subtitle: "Who made the most impressive debut" },
+    { type: "rankingTabs", ids: ["debutAudience", "debutHonours"] },
+    { type: "h3", text: "Long Careers Top 20", subtitle: "Who has the highest average across a career" },
+    { type: "rankingTabs", ids: ["longAudience", "longHonours"] },
+    { type: "h3", text: "One Film Only Top 10", subtitle: "Who peaked with their only film" },
+    { type: "rankingTabs", ids: ["singleAudience", "singleHonours"] },
+    { type: "h3", text: "Second-Film Peak Top 10", subtitle: "Whose best film was their second" },
+    { type: "rankingTabs", ids: ["secondAudience", "secondHonours"] },
+    { type: "h3", text: "Final Films Top 10", subtitle: "Who ended on their last film at their best" },
+    { type: "rankingTabs", ids: ["lastAudience", "lastHonours"] },
+  ],
+  footnotes: [
+    "Unknown runtimes are kept.",
+    "Manual corrections: Orson Welles drops the unfinished 1938 experimental project Too Much Johnson; Quentin Tarantino drops the unfinished short My Best Friend's Birthday; Alain Resnais drops the lost, unreleased 16mm student film Ouvert pour cause d'inventaire (1946) and the 1951 documentary short Pictura; Víctor Erice drops the three-director omnibus Los desafíos; Sergei Eisenstein drops his unfinished Mexican project and the recut versions assembled from its footage (¡Que viva Mexico!, Thunder Over Mexico, Eisenstein's Mexican Project, Que Viva Mexico).",
+    "Credit anomalies: eleven films checked by hand — People on Sunday (1930, removed Rochus Gliese / Curt Siodmak / Fred Zinnemann), They Were Expendable (1945, removed Robert Montgomery), The Man on the Eiffel Tower (1949, removed Charles Laughton), The Honeymoon Killers (1970, removed Donald Volkman), Piranha II: The Spawning (1982, removed Miller Drake), Khosla Ka Ghosla! (2006, removed Pravin E. Birje), Dostana (2008, removed Punit Malhotra), Agneepath (2012, removed Sushma Sunam), Operation Java (2021, removed Sudhi Maddison), Maharaja (2024, removed R. Nandhakumar / T. Suresh), and Tourist Family (2025, removed Gowtham Sivaraman). Three more films carried a co-director credit without actual directing duties: Badhaai Ho (2018), Love Today (2022), Hindi Medium (2017).",
+    "Data anomalies: thirteen films left the tables for abnormal voting — Dil Bechara (2020, Mukesh Chhabra), Rocketry: The Nambi Effect (2022, Madhavan), Hi Nanna (2023, Shouryuv), Aynabaji (2016, Amitabh Reza Chowdhury), Tosun Paşa (1976, Kartal Tibet), The Breath (2009, Levent Semerci), Uri: The Surgical Strike (2019, Aditya Dhar), 96 (2018, C. Prem Kumar), Vizontele (2001, Yılmaz Erdoğan / Ömer Faruk Sorak), Everything's Gonna Be Great (1998, Ömer Vargı), Agent Sai Srinivasa Athreya (2019, Swaroop RSJ), Tourist Family (2025, Abishan Jeevinth), and Ee Paata Korinavaaru Nemalipaalem Nundi (2026, Chandra Siddarth Chittabathini).",
+  ],
+};
+
+export function getDebutArticle(locale: Locale): DebutArticle {
+  return locale === "zh" ? zh : en;
+}

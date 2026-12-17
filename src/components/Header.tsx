@@ -34,6 +34,11 @@ export default async function Header() {
                 label: t.nav.lists,
                 toneRegion: "lists",
               },
+              {
+                href: "/topics",
+                label: t.nav.topics,
+                toneRegion: "topics",
+              },
             ]}
           />
         </div>

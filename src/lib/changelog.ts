@@ -10,6 +10,22 @@ export interface ChangelogEntry {
 /** Newest first. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-17",
+    tag: { zh: "专题", en: "Topics" },
+    title: {
+      zh: "新专题：哪位导演拥有「最强处女作」？",
+      en: "New topic: Who has the strongest directorial debut?",
+    },
+    items: {
+      zh: [
+        "新增专题栏目，首篇长文《最佳导演处女作》从 8655 位导演中筛出 4259 位，按观众分与荣誉分分别排序他们的处女作，内嵌 10 张榜单并公开评分口径与剔除规则。",
+      ],
+      en: [
+        "Added the Topics section with its first long-form piece, Best Directorial Debuts: the eligible debuts of 4,259 directors from a pool of 8,655, ranked separately by audience and by acclaim, with ten tables and the scoring and exclusion rules documented inline.",
+      ],
+    },
+  },
+  {
     date: "2026-12-16",
     tag: { zh: "评分算法", en: "Scoring" },
     title: {
@@ -18,16 +34,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     },
     items: {
       zh: [
-        "奖项证据改为整体饱和：各机构贡献相加得到原始和 R，再按 R / (R + 1) 计算，多个机构的奖项不再线性叠加。",
-        "年度榜与 21 世纪限定榜单（TSPDT 21st、BBC 21st、Sight & Sound 年度、Cahiers 年度、Film Comment 年度、NSCF 年度、Kinema Junpo 年度）权重减半，全时代榜单权重不变。",
-        "影响：依赖多机构奖项横扫的影片荣誉分会下降，靠影史榜单长期沉淀的影片相对上升；总分中的荣誉加分上限仍为 8 分。",
-        "关于页的评分算法说明与榜单权重表已同步更新。",
+        "奖项证据改为整体饱和，年度榜与 21 世纪限定榜单权重减半；关于页的评分说明与榜单权重表已同步。",
       ],
       en: [
-        "Award evidence now saturates globally: body contributions are summed into a raw total R and passed through R / (R + 1), so awards from many bodies no longer add linearly.",
-        "Annual and 21st-century-only lists (TSPDT 21st, BBC 21st, Sight & Sound annual, Cahiers annual, Film Comment annual, NSCF annual, Kinema Junpo annual) have their weights halved; all-time lists are unchanged.",
-        "Impact: films that relied on award sweeps across many bodies see a lower honours score, while films with deeper all-time list recognition move up. The honours bonus is still capped at 8 points.",
-        "The scoring methodology and list weight table on the About page have been updated to match.",
+        "Award evidence now saturates globally and annual or 21st-century-only lists carry half weight; the About page's methodology and list weight table were updated to match.",
       ],
     },
   },

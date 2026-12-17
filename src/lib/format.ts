@@ -22,3 +22,13 @@ export function formatNumber(value: number, locale: Locale) {
 export function yearOf(date: string | null | undefined) {
   return date ? date.slice(0, 4) : null;
 }
+
+export function formatDate(date: string, locale: Locale) {
+  if (locale === "zh") return date;
+  return new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+}

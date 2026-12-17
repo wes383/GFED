@@ -8,7 +8,7 @@ interface Props {
   titleAlt?: string;
   description?: string;
   /** Line on the right, e.g. edition counts or a year range. */
-  meta: string;
+  meta?: string;
 }
 
 /**
@@ -23,7 +23,7 @@ export default function RowLink({
   meta,
 }: Props) {
   return (
-    <li className="relative before:absolute before:inset-x-3 before:top-0 before:h-px before:bg-border-subtle before:content-[''] first:before:hidden">
+    <li className="relative before:absolute before:inset-x-3 before:top-0 before:h-px before:bg-border-subtle before:content-[''] first:before:hidden hover:before:hidden [&:hover+li]:before:hidden">
       <Link
         href={href}
         prefetch={false}
@@ -43,14 +43,18 @@ export default function RowLink({
               {description}
             </p>
           )}
-          <p className="mt-1 text-[11px] tabular-nums text-text-quaternary sm:hidden">
-            {meta}
-          </p>
+          {meta && (
+            <p className="mt-1 text-[11px] tabular-nums text-text-quaternary sm:hidden">
+              {meta}
+            </p>
+          )}
         </div>
 
-        <span className="hidden shrink-0 text-[11px] tabular-nums text-text-tertiary sm:block">
-          {meta}
-        </span>
+        {meta && (
+          <span className="hidden shrink-0 text-[11px] tabular-nums text-text-tertiary sm:block">
+            {meta}
+          </span>
+        )}
 
         <ArrowUpRightIcon
           aria-hidden
