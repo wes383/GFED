@@ -23,7 +23,7 @@ const zh: DebutArticle = {
     },
     {
       type: "p",
-      text: "我们收集上述 4259 位导演生涯里的长片。未定档或尚未上映的空条目，以及几十位导演合拍的戛纳广告合集系列，不计入作品表；处女作如果是纪录片、动画片或舞台录像，该导演不进入主榜。其余长片一起构成电影池[^2]。",
+      text: "我们收集上述 4259 位导演生涯里的长片。未定档或尚未上映的空条目，以及几十位导演合拍的戛纳广告合集系列，不计入作品表；处女作如果是纪录片、动画片或舞台录像，该导演不进入主榜，另计入文末的动画、纪录片处女作子榜（共 400 部动画、244 部纪录片处女作，涉及 850 位导演）。其余长片一起构成电影池[^2]。",
     },
     {
       type: "p",
@@ -59,7 +59,7 @@ const zh: DebutArticle = {
     { type: "h2", text: "评选" },
     {
       type: "p",
-      text: "最终评选的榜单有：最佳导演处女作 Top100、长青导演 Top20（至少 5 部有评分长片的导演，按生涯观众均分与荣誉均分排序；没有荣誉记录的作品按 0 分计）、一部封神 Top10（处女作已满十年或导演已故、目前仍只有一部面世长片的导演；合导影片按各导演自己的作品表计算，只有一部作品的合导者同样入选并标注为联合导演处女作）、第二部封神 Top10，以及谢幕之作 Top10（只收已故且至少有 3 部面世长片的导演，取生涯最后一部有评分长片）；所有榜单都分别区分观众榜和荣誉榜。",
+      text: "最终评选的榜单有：最佳导演处女作 Top100、长青导演 Top20（至少 5 部有评分长片的导演，按生涯观众均分与荣誉均分排序；没有荣誉记录的作品按 0 分计）、一部封神 Top10（处女作已满十年或导演已故、目前仍只有一部面世长片的导演；合导影片按各导演自己的作品表计算，只有一部作品的合导者同样入选并标注为联合导演处女作）、第二部封神 Top10，以及谢幕之作 Top10（只收已故且至少有 3 部面世长片的导演，取生涯最后一部有评分长片）；所有榜单都分别区分观众榜和荣誉榜。被主榜排除的动画、纪录片处女作另设动画导演处女作 Top20 与纪录片导演处女作 Top20 两个子榜，口径与处女作主榜相同。",
     },
     {
       type: "p",
@@ -76,6 +76,10 @@ const zh: DebutArticle = {
     { type: "rankingTabs", ids: ["secondAudience", "secondHonours"] },
     { type: "h3", text: "谢幕之作 Top10", subtitle: "谁的最后一部作品最出色" },
     { type: "rankingTabs", ids: ["lastAudience", "lastHonours"] },
+    { type: "h3", text: "动画导演处女作 Top20", subtitle: "被主榜排除的动画处女作中，谁最受认可" },
+    { type: "rankingTabs", ids: ["animationAudience", "animationHonours"] },
+    { type: "h3", text: "纪录片导演处女作 Top20", subtitle: "被主榜排除的纪录片处女作中，谁最受认可" },
+    { type: "rankingTabs", ids: ["documentaryAudience", "documentaryHonours"] },
   ],
   footnotes: [
     "片长未知的影片同样保留。",
@@ -94,7 +98,7 @@ const en: DebutArticle = {
     },
     {
       type: "p",
-      text: "We collected every feature in the careers of those 4,259 directors. Undated or unreleased placeholder entries and the Cannes Lions commercials compilations co-credited to dozens of directors are left out of the filmography; if a debut itself is a documentary, animation or filmed stage production, the director does not enter the main tables. The remaining features form the film pool[^2].",
+      text: "We collected every feature in the careers of those 4,259 directors. Undated or unreleased placeholder entries and the Cannes Lions commercials compilations co-credited to dozens of directors are left out of the filmography; if a debut itself is a documentary, animation or filmed stage production, the director does not enter the main tables and is instead ranked in the animation or documentary debut sub-tables at the end (400 animation and 244 documentary debuts, covering 850 directors). The remaining features form the film pool[^2].",
     },
     {
       type: "p",
@@ -130,7 +134,7 @@ const en: DebutArticle = {
     { type: "h2", text: "Selection process" },
     {
       type: "p",
-      text: "The final tables are: Best Directorial Debut Top 100, Long Careers Top 20 (directors with at least five rated features, ranked by career average audience and honours scores; unhonoured films count as zero in the honours average), One Film Only Top 10 (directors whose debut is at least ten years old or who have died and still have just one released feature; co-directed films are counted per director's own filmography, so a co-director with just one film also qualifies and is marked as a co-directed debut), Second-Film Peak Top 10, and Final Films Top 10 (deceased directors with at least three released features, each ranked by their last rated feature); every table is split into an Audience and an Honours ranking.",
+      text: "The final tables are: Best Directorial Debut Top 100, Long Careers Top 20 (directors with at least five rated features, ranked by career average audience and honours scores; unhonoured films count as zero in the honours average), One Film Only Top 10 (directors whose debut is at least ten years old or who have died and still have just one released feature; co-directed films are counted per director's own filmography, so a co-director with just one film also qualifies and is marked as a co-directed debut), Second-Film Peak Top 10, and Final Films Top 10 (deceased directors with at least three released features, each ranked by their last rated feature); every table is split into an Audience and an Honours ranking. Animated and documentary debuts excluded from the main tables are ranked separately in the Animation Debuts Top 20 and Documentary Debuts Top 20 sub-tables under the same rules.",
     },
     {
       type: "p",
@@ -147,6 +151,10 @@ const en: DebutArticle = {
     { type: "rankingTabs", ids: ["secondAudience", "secondHonours"] },
     { type: "h3", text: "Final Films Top 10", subtitle: "Who ended on their last film at their best" },
     { type: "rankingTabs", ids: ["lastAudience", "lastHonours"] },
+    { type: "h3", text: "Animation Debuts Top 20", subtitle: "The strongest animated debuts left out of the main tables" },
+    { type: "rankingTabs", ids: ["animationAudience", "animationHonours"] },
+    { type: "h3", text: "Documentary Debuts Top 20", subtitle: "The strongest documentary debuts left out of the main tables" },
+    { type: "rankingTabs", ids: ["documentaryAudience", "documentaryHonours"] },
   ],
   footnotes: [
     "Unknown runtimes are kept.",

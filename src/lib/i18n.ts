@@ -189,6 +189,22 @@ const zh = {
         title: "谢幕之作 Top10 · 荣誉榜",
         note: "只收已故且至少有 3 部面世长片的导演，取生涯最后一部有评分长片，按该片的荣誉分排序。",
       },
+      animationAudience: {
+        title: "动画导演处女作 Top20 · 观众榜",
+        note: "从处女作为动画长片、未进入主榜的导演中，按处女作的贝叶斯观众分排序。",
+      },
+      animationHonours: {
+        title: "动画导演处女作 Top20 · 荣誉榜",
+        note: "同一批动画处女作导演，按处女作的荣誉分排序；没有榜单与奖项记录的作品不计分。",
+      },
+      documentaryAudience: {
+        title: "纪录片导演处女作 Top20 · 观众榜",
+        note: "从处女作为纪录长片、未进入主榜的导演中，按处女作的贝叶斯观众分排序。",
+      },
+      documentaryHonours: {
+        title: "纪录片导演处女作 Top20 · 荣誉榜",
+        note: "同一批纪录片处女作导演，按处女作的荣誉分排序；没有榜单与奖项记录的作品不计分。",
+      },
     },
     ranking: {
       audienceTab: "观众榜",
@@ -494,6 +510,22 @@ const en: Dictionary = {
       lastHonours: {
         title: "Final Films Top 10 · Honours",
         note: "Deceased directors with at least three released features; each director's last rated feature, ranked by its acclaim score.",
+      },
+      animationAudience: {
+        title: "Animation Debuts Top 20 · Audience",
+        note: "Directors whose debut is an animated feature and who stay out of the main tables, ranked by the debut's Bayesian audience score.",
+      },
+      animationHonours: {
+        title: "Animation Debuts Top 20 · Honours",
+        note: "The same animated-debut directors, ranked by the debut's honours score; films without list or award records score nothing.",
+      },
+      documentaryAudience: {
+        title: "Documentary Debuts Top 20 · Audience",
+        note: "Directors whose debut is a documentary feature and who stay out of the main tables, ranked by the debut's Bayesian audience score.",
+      },
+      documentaryHonours: {
+        title: "Documentary Debuts Top 20 · Honours",
+        note: "The same documentary-debut directors, ranked by the debut's honours score; films without list or award records score nothing.",
       },
     },
     ranking: {

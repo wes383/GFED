@@ -29,9 +29,13 @@ function primaryScore(entry: DebutEntry, id: DebutListId): number | null {
   switch (id) {
     case "debutAudience":
     case "singleAudience":
+    case "animationAudience":
+    case "documentaryAudience":
       return entry.audience;
     case "debutHonours":
     case "singleHonours":
+    case "animationHonours":
+    case "documentaryHonours":
       return entry.acclaim;
     case "longAudience":
       return entry.career.audience.avg;

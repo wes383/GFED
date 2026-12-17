@@ -12,6 +12,10 @@ export const DEBUT_LIST_IDS = [
   "secondHonours",
   "lastAudience",
   "lastHonours",
+  "animationAudience",
+  "animationHonours",
+  "documentaryAudience",
+  "documentaryHonours",
 ] as const;
 
 export type DebutListId = (typeof DEBUT_LIST_IDS)[number];
