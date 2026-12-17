@@ -23,7 +23,7 @@ const zh: DebutArticle = {
     },
     {
       type: "p",
-      text: "我们收集上述 4234 位导演生涯里的长片。未定档或尚未上映的空条目、几十位导演合拍的戛纳广告合集系列，以及多导演分段合拍的集锦片，不计入作品表；处女作如果是纪录片、动画片或舞台录像，该导演不进入主榜，另计入文末的动画、纪录片处女作子榜（共 399 部动画、241 部纪录片处女作，涉及 830 位导演）。其余长片一起构成电影池[^2]。",
+      text: "我们收集上述 4234 位导演生涯里的长片。未定档或尚未上映的空条目、几十位导演合拍的戛纳广告合集系列，以及多导演分段合拍的集锦片，不计入作品表；处女作如果是纪录片、动画片或舞台录像，该导演不进入主榜，另计入文末的动画、纪录片处女作子榜（共 398 部动画、241 部纪录片处女作，涉及 828 位导演）。其余长片一起构成电影池[^2]。",
     },
     {
       type: "p",
@@ -31,7 +31,7 @@ const zh: DebutArticle = {
     },
     {
       type: "p",
-      text: "4234 位导演中，1110 位（约 26%）的处女作至少在我们的榜单或奖项库中出现一次，1193 人目前只有一部长片，847 人拍了两部，2194 人拍了三部及以上；其中处女作已满十年或导演已故、基本可以确定只拍过一部的有 549 人。有评分作品比例达到九成的有 3882 人（约 91.7%）；而比例不到七成的只有 135 人。",
+      text: "4234 位导演中，1110 位（约 26%）的处女作至少在我们的榜单或奖项库中出现一次，1193 人目前只有一部长片，848 人拍了两部，2193 人拍了三部及以上；其中处女作已满十年或导演已故、基本可以确定只拍过一部的有 549 人。有评分作品比例达到九成的有 3882 人（约 91.7%）；而比例不到七成的只有 135 人。",
     },
     {
       type: "p",
@@ -98,7 +98,7 @@ const en: DebutArticle = {
     },
     {
       type: "p",
-      text: "We collected every feature in the careers of those 4,234 directors. Undated or unreleased placeholder entries, the Cannes Lions commercials compilations co-credited to dozens of directors, and multi-director anthology films are left out of the filmography; if a debut itself is a documentary, animation or filmed stage production, the director does not enter the main tables and is instead ranked in the animation or documentary debut sub-tables at the end (399 animation and 241 documentary debuts, covering 830 directors). The remaining features form the film pool[^2].",
+      text: "We collected every feature in the careers of those 4,234 directors. Undated or unreleased placeholder entries, the Cannes Lions commercials compilations co-credited to dozens of directors, and multi-director anthology films are left out of the filmography; if a debut itself is a documentary, animation or filmed stage production, the director does not enter the main tables and is instead ranked in the animation or documentary debut sub-tables at the end (398 animation and 241 documentary debuts, covering 828 directors). The remaining features form the film pool[^2].",
     },
     {
       type: "p",
@@ -106,7 +106,7 @@ const en: DebutArticle = {
     },
     {
       type: "p",
-      text: "Of the 4,234 directors, 1,110 (about 26%) have a debut that appears in our lists or awards database at least once; 1,193 currently have only one feature, 847 have two, and 2,194 have three or more. Of these, 549 have a debut at least ten years old or have died, and can be confirmed as one-film directors. 3,882 directors (about 91.7%) have ratings for at least nine-tenths of their features; only 135 have ratings for fewer than seven-tenths.",
+      text: "Of the 4,234 directors, 1,110 (about 26%) have a debut that appears in our lists or awards database at least once; 1,193 currently have only one feature, 848 have two, and 2,193 have three or more. Of these, 549 have a debut at least ten years old or have died, and can be confirmed as one-film directors. 3,882 directors (about 91.7%) have ratings for at least nine-tenths of their features; only 135 have ratings for fewer than seven-tenths.",
     },
     {
       type: "p",
