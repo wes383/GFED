@@ -58,40 +58,33 @@ export default async function ListsPage({ searchParams }: Props) {
   return (
     <PendingNavProvider>
       <div className="shell py-10 sm:py-14">
-        <header className="max-w-2xl">
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
             {t.lists.title}
           </h1>
-          <div className="mt-5">
-            <FilterTabs
-              basePath="/lists"
-              param="type"
-              selected={filter ?? "all"}
-              label={t.lists.filterLabel}
-              options={[
-                {
-                  value: "all",
-                  label: t.lists.filterAll,
-                  count: LISTS.length,
-                },
-                {
-                  value: "all-time",
-                  label: t.lists.filterAllTime,
-                  count: countOf("all-time"),
-                },
-                {
-                  value: "annual",
-                  label: t.lists.filterAnnual,
-                  count: countOf("annual"),
-                },
-                {
-                  value: "century",
-                  label: t.lists.filterCentury,
-                  count: countOf("century"),
-                },
-              ]}
-            />
-          </div>
+          <FilterTabs
+            basePath="/lists"
+            param="type"
+            selected={filter ?? "all"}
+            label={t.lists.filterLabel}
+            options={[
+              {
+                value: "all-time",
+                label: t.lists.filterAllTime,
+                count: countOf("all-time"),
+              },
+              {
+                value: "annual",
+                label: t.lists.filterAnnual,
+                count: countOf("annual"),
+              },
+              {
+                value: "century",
+                label: t.lists.filterCentury,
+                count: countOf("century"),
+              },
+            ]}
+          />
         </header>
 
         <PendingDim>

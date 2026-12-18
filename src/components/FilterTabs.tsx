@@ -21,7 +21,7 @@ interface Props {
   label: string;
 }
 
-/** Single-choice filter pills that write the selection to the URL. */
+/** Toggleable filter buttons that write the selection to the URL. */
 export default function FilterTabs({
   basePath,
   param,
@@ -32,7 +32,7 @@ export default function FilterTabs({
 }: Props) {
   const router = useRouter();
   const { run } = usePendingNav();
-  // Highlighting the clicked pill should not wait for the server round trip.
+  // Highlighting the clicked button should not wait for the server round trip.
   const [picked, setPicked] = useOptimistic<string, string>(
     selected,
     (_state, next) => next,
@@ -47,7 +47,7 @@ export default function FilterTabs({
 
     run(() => {
       setPicked(next);
-      // Filter pills replace history instead of stacking entries.
+      // Filter buttons replace history instead of stacking entries.
       router.replace(query ? `${basePath}?${query}` : basePath, {
         scroll: false,
       });
@@ -58,7 +58,7 @@ export default function FilterTabs({
     <div
       role="group"
       aria-label={label}
-      className="flex flex-wrap items-center gap-1.5"
+      className="flex flex-wrap items-center gap-1"
     >
       {options.map((option) => {
         const active = option.value === picked;
@@ -68,12 +68,12 @@ export default function FilterTabs({
             key={option.value}
             type="button"
             aria-pressed={active}
-            onClick={() => apply(option.value)}
+            onClick={() => apply(active ? allValue : option.value)}
             className={cn(
-              "flex h-9 items-center gap-1.5 rounded-md border px-3 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:h-7 sm:px-2.5",
+              "flex h-9 items-center gap-1.5 rounded-md px-3 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-text-quaternary sm:h-7 sm:px-2.5",
               active
-                ? "border-brand/40 bg-brand-soft text-brand"
-                : "border-border bg-surface-1 text-text-secondary hover:border-border-strong hover:text-text",
+                ? "bg-surface-3 font-medium text-text"
+                : "text-text-secondary hover:bg-surface-2 hover:text-text",
             )}
           >
             {option.label}

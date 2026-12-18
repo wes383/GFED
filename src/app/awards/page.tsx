@@ -68,35 +68,28 @@ export default async function AwardsPage({ searchParams }: Props) {
   return (
     <PendingNavProvider>
       <div className="shell py-10 sm:py-14">
-        <header className="max-w-2xl">
+        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
             {t.awards.title}
           </h1>
-          <div className="mt-5">
-            <FilterTabs
-              basePath="/awards"
-              param="kind"
-              selected={filter ?? "all"}
-              label={t.awards.filterLabel}
-              options={[
-                {
-                  value: "all",
-                  label: t.awards.filterAll,
-                  count: bodies.length,
-                },
-                {
-                  value: "award",
-                  label: t.awards.filterAward,
-                  count: awardCount,
-                },
-                {
-                  value: "festival",
-                  label: t.awards.filterFestival,
-                  count: festivalCount,
-                },
-              ]}
-            />
-          </div>
+          <FilterTabs
+            basePath="/awards"
+            param="kind"
+            selected={filter ?? "all"}
+            label={t.awards.filterLabel}
+            options={[
+              {
+                value: "award",
+                label: t.awards.filterAward,
+                count: awardCount,
+              },
+              {
+                value: "festival",
+                label: t.awards.filterFestival,
+                count: festivalCount,
+              },
+            ]}
+          />
         </header>
 
         <PendingDim>
