@@ -310,7 +310,7 @@ function PersonLinks({
           href={link.href}
           target="_blank"
           rel="noreferrer"
-          className="group inline-flex items-center gap-0.5 rounded-sm py-1 text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+          className="group inline-flex min-h-10 items-center gap-0.5 rounded-sm px-1 -mx-1 py-2 text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text sm:min-h-0 sm:py-1"
         >
           {link.label}
           <ArrowUpRightIcon

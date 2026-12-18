@@ -58,7 +58,7 @@ export default function FilterTabs({
     <div
       role="group"
       aria-label={label}
-      className="flex flex-wrap items-center gap-1"
+      className="flex flex-wrap items-center gap-1.5"
     >
       {options.map((option) => {
         const active = option.value === picked;
@@ -70,10 +70,10 @@ export default function FilterTabs({
             aria-pressed={active}
             onClick={() => apply(active ? allValue : option.value)}
             className={cn(
-              "flex h-9 items-center gap-1.5 rounded-md px-3 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-text-quaternary sm:h-7 sm:px-2.5",
+              "flex h-10 items-center gap-1.5 rounded-xl border px-3 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-text-quaternary active:bg-surface-3 sm:h-7 sm:rounded-md sm:px-2.5",
               active
-                ? "bg-surface-3 font-medium text-text"
-                : "text-text-secondary hover:bg-surface-2 hover:text-text",
+                ? "border-border-strong bg-surface-3 font-medium text-text"
+                : "border-border bg-surface-1 text-text-secondary hover:border-border-strong hover:bg-surface-2 hover:text-text",
             )}
           >
             {option.label}

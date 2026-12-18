@@ -35,7 +35,7 @@ export default function AwardsPanel({ awards, locale, t }: Props) {
                 <Link
                   href={`/awards/${items[0].body}`}
                   prefetch={false}
-                  className="block truncate rounded-sm text-text transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+                  className="block truncate rounded-sm text-text transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand"
                 >
                   {getAwardBodyMeta(items[0].body)?.name[locale] ?? body}
                 </Link>

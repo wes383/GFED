@@ -27,6 +27,7 @@ const zh = {
   },
   search: {
     placeholder: "搜索片名…",
+    cancel: "取消",
     resultsFor: "「{q}」的搜索结果",
     total: "共 {n} 部影片",
     noResults: "没有找到相关影片",
@@ -354,6 +355,7 @@ const en: Dictionary = {
   },
   search: {
     placeholder: "Search titles…",
+    cancel: "Cancel",
     resultsFor: 'Results for "{q}"',
     total: "{n} films",
     noResults: "No matching films",

@@ -314,7 +314,7 @@ export default function DebutCareerPanel({
             <span className="w-8 shrink-0 text-right">{labels.year}</span>
             <span className="w-11 shrink-0 text-right">{labels.audience}</span>
             <span className="w-11 shrink-0 text-right">{labels.acclaim}</span>
-            <span className="w-5 shrink-0" aria-hidden />
+            <span className="w-8 shrink-0 sm:w-5" aria-hidden />
           </div>
 
           <ol>
@@ -344,7 +344,7 @@ export default function DebutCareerPanel({
                   rel="noopener noreferrer"
                   prefetch={false}
                   aria-label={labels.viewDetails}
-                  className="inline-flex size-5 shrink-0 items-center justify-center self-center rounded-sm text-text-quaternary outline-none transition-colors duration-150 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+                  className="inline-flex size-8 shrink-0 items-center justify-center self-center rounded-sm text-text-quaternary outline-none transition-colors duration-150 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3 active:text-brand sm:size-5"
                 >
                   <ArrowUpRightIcon className="size-3.5" aria-hidden />
                 </Link>

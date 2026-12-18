@@ -48,7 +48,7 @@ export default async function HomePage({ searchParams }: Props) {
         asChild
         variant="outline"
         size="sm"
-        className="h-9 px-3 sm:h-7 sm:px-2.5"
+        className="h-10 px-3 sm:h-7 sm:px-2.5"
       >
         <a href="/api/random">
           <ShuffleIcon />
@@ -83,7 +83,7 @@ export default async function HomePage({ searchParams }: Props) {
           <Link
             href="/awards"
             prefetch={false}
-            className="group relative flex items-center gap-3 rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
+            className="group relative flex items-center gap-3 rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3"
           >
             <TrophyIcon className="size-4 shrink-0 text-brand" />
             <span className="min-w-0 flex-1">
@@ -96,14 +96,14 @@ export default async function HomePage({ searchParams }: Props) {
             </span>
             <ArrowUpRightIcon
               aria-hidden
-              className="size-4 shrink-0 text-text-quaternary opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+              className="size-4 shrink-0 text-text-quaternary opacity-60 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100"
             />
           </Link>
 
           <Link
             href="/lists"
             prefetch={false}
-            className="group relative flex items-center gap-3 rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
+            className="group relative flex items-center gap-3 rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3"
           >
             <ListIcon className="size-4 shrink-0 text-brand" />
             <span className="min-w-0 flex-1">
@@ -116,7 +116,7 @@ export default async function HomePage({ searchParams }: Props) {
             </span>
             <ArrowUpRightIcon
               aria-hidden
-              className="size-4 shrink-0 text-text-quaternary opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+              className="size-4 shrink-0 text-text-quaternary opacity-60 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100"
             />
           </Link>
         </div>

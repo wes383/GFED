@@ -33,7 +33,7 @@ export default function NativeSelect({
         aria-label={label}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="h-9 w-full appearance-none rounded-md border border-border bg-surface-1 py-1 pr-7 pl-2.5 text-[16px] text-text outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-ring sm:text-[13px]"
+        className="h-10 w-full appearance-none rounded-md border border-border bg-surface-1 py-1 pr-7 pl-2.5 text-[16px] text-text outline-none focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:border-border-strong sm:text-[13px]"
       >
         {options.map((option) => (
           <option key={option.value} value={option.value}>

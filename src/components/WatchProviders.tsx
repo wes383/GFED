@@ -181,7 +181,7 @@ export default function WatchProviders({
           href={current.link}
           target="_blank"
           rel="noreferrer"
-          className="group mt-3 inline-flex items-center gap-0.5 rounded-sm py-1 text-[11px] text-text-quaternary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+          className="group mt-3 inline-flex min-h-10 items-center gap-0.5 rounded-sm px-1 -mx-1 py-2 text-[11px] text-text-quaternary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text sm:min-h-0 sm:py-1"
         >
           {t.movie.watchAttribution}
           <ArrowUpRightIcon

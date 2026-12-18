@@ -68,7 +68,7 @@ export default function ShareButton({ label, copiedLabel }: Props) {
     <button
       type="button"
       onClick={share}
-      className="inline-flex items-center gap-1 rounded-sm py-1 text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+      className="inline-flex min-h-10 items-center gap-1 rounded-sm px-1 -mx-1 py-2 text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text sm:min-h-0 sm:py-1"
     >
       {copied ? copiedLabel : label}
       {copied ? (

@@ -13,7 +13,7 @@ export default async function NotFound() {
       <h1 className="mt-3 text-[24px] font-semibold tracking-[-0.02em] text-text">
         {t.common.notFound}
       </h1>
-      <Button asChild size="sm" variant="outline" className="mt-6">
+      <Button asChild size="sm" variant="outline" className="mt-6 h-10 sm:h-7">
         <Link href="/">{t.common.backHome}</Link>
       </Button>
     </div>

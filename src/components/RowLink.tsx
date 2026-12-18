@@ -27,7 +27,7 @@ export default function RowLink({
       <Link
         href={href}
         prefetch={false}
-        className="group relative flex items-start gap-3 rounded-md px-3 py-3 outline-none transition-colors duration-150 ease-soft hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-bottom-px before:rounded-md before:border before:border-border-subtle before:opacity-0 before:transition-opacity before:duration-150 before:content-[''] hover:before:opacity-100"
+        className="group relative flex items-start gap-3 rounded-md px-3 py-3 outline-none transition-colors duration-150 ease-soft hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:-bottom-px before:rounded-md before:border before:border-border-subtle before:opacity-0 before:transition-opacity before:duration-150 before:content-[''] hover:before:opacity-100"
       >
         <div className="min-w-0 flex-1">
           <div className="truncate text-[13.5px] font-medium text-text transition-colors duration-150 group-hover:text-brand">

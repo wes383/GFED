@@ -101,7 +101,7 @@ export default function LegalArticle({ doc }: { doc: LegalDocument }) {
                     href={section.link.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-0.5 rounded-sm text-[12.5px] text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-ring"
+                    className="group inline-flex min-h-10 items-center gap-0.5 rounded-sm py-2 text-[12.5px] text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:opacity-70 sm:min-h-0 sm:py-1"
                   >
                     {section.link.label}
                     <ArrowUpRightIcon

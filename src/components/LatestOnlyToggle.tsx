@@ -21,7 +21,7 @@ export default function LatestOnlyToggle({ label }: Props) {
   );
 
   return (
-    <label className="flex cursor-pointer items-center gap-2 py-1 text-[11.5px] text-text-tertiary transition-colors duration-150 hover:text-text">
+    <label className="flex min-h-10 cursor-pointer items-center gap-2 px-1 -mx-1 py-1 text-[11.5px] text-text-tertiary transition-colors duration-150 hover:text-text active:bg-surface-2 active:text-text sm:min-h-0">
       {label}
       <Switch checked={on} onCheckedChange={writeLatestOnly} />
     </label>

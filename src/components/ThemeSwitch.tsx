@@ -32,7 +32,7 @@ export default function ThemeSwitch({ label }: { label: string }) {
       aria-pressed={dark}
       title={label}
       onClick={toggle}
-      className="size-9 sm:size-7"
+      className="size-10 rounded-xl sm:size-7 sm:rounded-md"
     >
       <MoonIcon className="size-3.5 dark:hidden" />
       <SunIcon className="hidden size-3.5 dark:block" />

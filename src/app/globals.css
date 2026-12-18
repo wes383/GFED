@@ -227,6 +227,16 @@
     color-scheme: dark;
   }
 
+  /* Avoid the double-tap zoom delay on interactive controls without
+     restricting scrolling or pinch-zoom. */
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
   body {
     background-color: var(--bg);
     color: var(--text);
@@ -495,15 +505,39 @@ html.dark body:has([data-hero-backdrop]):not([data-hero-ready]) header [data-ton
 }
 
 /* The expanded search field brings its own surface, so its controls keep the
-   normal ink instead of the tone-matched header colours. */
+   normal ink and surfaces instead of the tone-matched header colours. */
 body:has([data-hero-backdrop]) header [role="search"] button {
-  color: var(--text-quaternary);
+  color: var(--text-secondary);
   background-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-body:has([data-hero-backdrop]) header [role="search"] button:is(:hover, :active) {
+body:has([data-hero-backdrop]) header [role="search"] button[data-search-submit] {
+  color: var(--text-secondary);
+  background-color: var(--surface-1);
+}
+
+body:has([data-hero-backdrop]) header [role="search"] button[data-search-cancel] {
+  background-color: var(--surface-1);
+}
+
+body:has([data-hero-backdrop]) header [role="search"] button[data-search-submit]:is(:hover, :active) {
+  color: var(--text);
+  background-color: var(--surface-1);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body:has([data-hero-backdrop]) header [role="search"] button[data-search-submit]:active {
+  background-color: var(--surface-2);
+}
+
+body:has([data-hero-backdrop]) header [role="search"] button[data-search-cancel]:is(:hover, :active) {
   color: var(--text);
   background-color: var(--surface-3);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* iOS Safari zooms the page when a focused field is smaller than 16px, so
@@ -516,17 +550,26 @@ body:has([data-hero-backdrop]) header [role="search"] button:is(:hover, :active)
   }
 }
 
-/* On phones the expanded search takes the full width of the bar, so the
-   logo, awards and lists controls step aside while it is open. The right-hand
-   groups then stretch to claim the freed space, letting the field run from the
-   shell edge to the theme control instead of keeping its fixed desktop width. */
+/* On phones the expanded search takes over the bar: the left links and the
+   theme/language controls step aside so the field can use the full shell width
+   without painting an opaque backdrop over hero artwork. */
 @media (max-width: 639px) {
-  header:has([role="search"]) [data-header-left] {
+  header:has([role="search"]) [data-header-left],
+  header:has([role="search"]) [data-tone-region="theme"],
+  header:has([role="search"]) [data-tone-region="locale"] {
     display: none;
   }
 
   header:has([role="search"]) [data-header-right],
   header:has([role="search"]) [data-header-search] {
     flex: 1 1 auto;
+  }
+
+  /* Keep the enlarged mobile radius on header controls when hero glass is active. */
+  body:has([data-hero-backdrop]) header a[data-tone-region][data-hero-contrast="weak"],
+  body:has([data-hero-backdrop]) header [data-tone-region][data-hero-contrast="weak"] > button,
+  body:has([data-hero-backdrop]):not([data-hero-ready]) header a[data-tone-region],
+  body:has([data-hero-backdrop]):not([data-hero-ready]) header [data-tone-region] > button {
+    border-radius: var(--radius-xl);
   }
 }

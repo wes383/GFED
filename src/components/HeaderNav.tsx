@@ -35,8 +35,8 @@ export default function HeaderNav({ items, label }: Props) {
             data-tone-region={item.toneRegion}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex h-9 items-center rounded-md px-1.5 text-[13px] transition-colors duration-150 ease-soft sm:h-7 sm:px-2",
-              "outline-none focus-visible:ring-2 focus-visible:ring-brand-ring",
+              "flex h-10 min-w-12 items-center justify-center rounded-xl px-1 text-[13px] transition-colors duration-150 ease-soft sm:h-7 sm:min-w-0 sm:rounded-md sm:px-2",
+              "outline-none focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3 active:text-text",
               active
                 ? "bg-surface-3 text-text"
                 : "text-text-secondary hover:bg-surface-2 hover:text-text",

@@ -99,7 +99,7 @@ export default function CategoryFilter({
           <button
             type="button"
             className={cn(
-              "flex h-9 items-center gap-1.5 rounded-md border px-3 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:h-7 sm:px-2.5",
+              "flex h-10 items-center gap-1.5 rounded-md border px-3 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3 sm:h-7 sm:px-2.5",
               active
                 ? "border-brand/40 bg-brand-soft text-brand"
                 : "border-border bg-surface-1 text-text-secondary hover:border-border-strong hover:text-text",
@@ -133,7 +133,7 @@ export default function CategoryFilter({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={searchPlaceholder}
-                className="h-9 w-full rounded-sm border border-border bg-surface-1 pr-2 pl-7 text-[12px] text-text placeholder:text-text-quaternary focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:outline-none sm:h-7"
+                className="h-10 w-full rounded-sm border border-border bg-surface-1 pr-2 pl-7 text-[12px] text-text placeholder:text-text-quaternary focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:outline-none sm:h-7"
               />
             </div>
 
@@ -147,7 +147,7 @@ export default function CategoryFilter({
                       type="button"
                       onClick={() => toggle(option.value)}
                       aria-pressed={checked}
-                      className="flex w-full items-center gap-2 rounded-sm px-1.5 py-2 text-left outline-none hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-brand-ring sm:py-1.5"
+                      className="flex min-h-10 w-full items-center gap-2 rounded-sm px-1.5 py-2 text-left outline-none hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3 sm:min-h-0 sm:py-1.5"
                     >
                       <span
                         className={cn(
@@ -179,7 +179,7 @@ export default function CategoryFilter({
                 type="button"
                 onClick={() => apply([])}
                 disabled={!active}
-                className="rounded-sm px-1.5 py-1 text-[11.5px] text-text-secondary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring disabled:pointer-events-none disabled:opacity-40"
+                className="min-h-10 rounded-sm px-1.5 py-1 text-[11.5px] text-text-secondary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text disabled:pointer-events-none disabled:opacity-40 sm:min-h-0"
               >
                 {clearLabel}
               </button>

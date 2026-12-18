@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getI18n } from "@/lib/i18n";
 
 const linkClass =
-  "inline-block rounded-sm py-1 outline-none transition-colors duration-150 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring";
+  "inline-flex min-h-10 items-center rounded-sm px-1 -mx-1 outline-none transition-colors duration-150 hover:text-text active:bg-surface-2 active:text-text focus-visible:ring-2 focus-visible:ring-brand-ring sm:min-h-0 sm:py-1";
 
 export default async function Footer() {
   const { t } = await getI18n();

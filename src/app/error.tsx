@@ -52,10 +52,10 @@ export default function Error({
         {t.body}
       </p>
       <div className="mt-6 flex items-center gap-2">
-        <Button size="sm" onClick={reset}>
+        <Button size="sm" className="h-10 sm:h-7" onClick={reset}>
           {t.retry}
         </Button>
-        <Button asChild size="sm" variant="outline">
+        <Button asChild size="sm" variant="outline" className="h-10 sm:h-7">
           <Link href="/">{t.home}</Link>
         </Button>
       </div>

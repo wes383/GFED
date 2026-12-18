@@ -17,7 +17,7 @@ const MAX_CAST = 10;
 const MAX_CREW = 8;
 
 const rowClass =
-  "group flex items-center gap-3 rounded-md py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-brand-ring";
+  "group flex items-center gap-3 rounded-md py-0.5 outline-none focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2";
 
 export default function CastCrewPanel({ cast, crew, locale, t }: Props) {
   const crewPeople = new Map<

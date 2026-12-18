@@ -86,7 +86,7 @@ export function DebutRankingRow({
           "relative cursor-pointer rounded-md transition-colors duration-150 ease-soft before:pointer-events-none before:absolute before:inset-0 before:rounded-md before:border before:border-border-subtle before:transition-opacity before:duration-150 before:content-['']",
           expanded
             ? "bg-surface-2 before:opacity-100"
-            : "before:opacity-0 hover:bg-surface-2 hover:before:opacity-100",
+            : "before:opacity-0 hover:bg-surface-2 hover:before:opacity-100 active:bg-surface-2",
         )}
       >
         <div className="flex items-start gap-3 px-3 py-2.5">
@@ -108,7 +108,7 @@ export function DebutRankingRow({
                     target="_blank"
                     rel="noopener noreferrer"
                     prefetch={false}
-                    className="min-w-0 truncate rounded-[3px] text-[13.5px] leading-snug font-medium text-text outline-none transition-colors duration-150 hover:text-brand focus-visible:text-brand focus-visible:underline focus-visible:underline-offset-2 focus-visible:ring-2 focus-visible:ring-brand-ring"
+                    className="min-w-0 truncate rounded-[3px] text-[13.5px] leading-snug font-medium text-text outline-none transition-colors duration-150 hover:text-brand focus-visible:text-brand focus-visible:underline focus-visible:underline-offset-2 focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand"
                   >
                     {row.title}
                   </Link>
@@ -146,7 +146,7 @@ export function DebutRankingRow({
               aria-controls={expanded ? panelId : undefined}
               aria-label={toggleLabel}
               title={toggleLabel}
-              className="inline-flex size-6 items-center justify-center rounded-sm text-text-quaternary outline-none transition-colors duration-150 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring aria-expanded:text-text"
+              className="inline-flex size-10 items-center justify-center rounded-sm text-text-quaternary outline-none transition-colors duration-150 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3 active:text-text aria-expanded:text-text sm:size-6"
             >
               <ChevronDownIcon
                 aria-hidden
@@ -178,7 +178,7 @@ export function DebutRankingRow({
                       setSelected(index);
                     }}
                     className={cn(
-                      "rounded-[3px] pb-0.5 outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring",
+                      "inline-flex min-h-10 items-center rounded-[3px] px-1 -mx-1 outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2",
                       index === selected
                         ? "font-medium text-text underline decoration-brand underline-offset-4"
                         : "text-text-tertiary hover:text-text",
@@ -243,7 +243,7 @@ export default function DebutRankingTabs({ tabs, ui }: Props) {
               onClick={() => setActive(index)}
               onKeyDown={onTabKeyDown}
               className={cn(
-                "eyebrow -mb-px border-b-2 pb-2.5 outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring",
+                "eyebrow -mb-px inline-flex min-h-10 items-end border-b-2 px-1 -mx-1 pb-2.5 outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text",
                 active === index
                   ? "border-brand text-text"
                   : "border-transparent hover:text-text",
@@ -274,7 +274,7 @@ export default function DebutRankingTabs({ tabs, ui }: Props) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="relative flex w-full items-center rounded-md px-3 py-2.5 pl-12 text-left text-[12.5px] font-medium text-text-tertiary outline-none transition-colors duration-150 ease-soft before:absolute before:inset-x-3 before:top-0 before:h-px before:bg-border-subtle before:content-[''] hover:before:hidden after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-bottom-px after:rounded-md after:border after:border-border-subtle after:opacity-0 after:transition-opacity after:duration-150 after:content-[''] hover:bg-surface-2 hover:text-text hover:after:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-ring"
+            className="relative flex min-h-10 w-full items-center rounded-md px-3 py-2.5 pl-12 text-left text-[12.5px] font-medium text-text-tertiary outline-none transition-colors duration-150 ease-soft before:absolute before:inset-x-3 before:top-0 before:h-px before:bg-border-subtle before:content-[''] hover:before:hidden after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-bottom-px after:rounded-md after:border after:border-border-subtle after:opacity-0 after:transition-opacity after:duration-150 after:content-[''] hover:bg-surface-2 hover:text-text hover:after:opacity-100 focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text"
           >
             {ui.viewAll}
           </button>
@@ -290,7 +290,12 @@ export default function DebutRankingTabs({ tabs, ui }: Props) {
                 {activeTab.title}
               </Dialog.Title>
               <Dialog.Close asChild>
-                <Button variant="ghost" size="icon-xs" aria-label={ui.close}>
+                <Button
+                  variant="ghost"
+                  size="icon-xs"
+                  aria-label={ui.close}
+                  className="size-10 sm:size-6"
+                >
                   <XIcon />
                 </Button>
               </Dialog.Close>

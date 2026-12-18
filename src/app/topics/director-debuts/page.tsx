@@ -24,7 +24,7 @@ function ArticleText({ text }: { text: string }) {
               <a
                 id={`debut-note-ref-${n}`}
                 href={`#debut-note-${n}`}
-                className="rounded-[2px] text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-ring"
+                className="rounded-[2px] text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2"
               >
                 [{n}]
               </a>
@@ -40,7 +40,7 @@ function ArticleText({ text }: { text: string }) {
               target="_blank"
               rel="noopener noreferrer"
               prefetch={false}
-              className="rounded-[2px] text-inherit underline underline-offset-2 outline-none transition-colors duration-150 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+              className="rounded-[2px] text-inherit underline underline-offset-2 outline-none transition-colors duration-150 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand"
             >
               {link[1]}
             </Link>
@@ -154,7 +154,7 @@ export default async function DirectorDebutsPage() {
                     <a
                       href={`#debut-note-ref-${n}`}
                       aria-label={t.topics.footnoteBack}
-                      className="ml-1.5 inline-block rounded-[2px] text-text-quaternary outline-none transition-colors duration-150 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+                      className="ml-1.5 inline-flex size-8 items-center justify-center rounded-[2px] align-middle text-text-quaternary outline-none transition-colors duration-150 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text sm:size-auto"
                     >
                       ↩
                     </a>
@@ -171,7 +171,7 @@ export default async function DirectorDebutsPage() {
             href="https://www.imdb.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-[2px] underline underline-offset-2 outline-none transition-colors duration-150 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+            className="rounded-[2px] underline underline-offset-2 outline-none transition-colors duration-150 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:text-text"
           >
             IMDb
           </a>

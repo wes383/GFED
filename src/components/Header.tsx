@@ -10,13 +10,13 @@ export default async function Header() {
 
   return (
     <header className="relative z-40 bg-bg">
-      <div className="shell flex h-14 items-center gap-2">
+      <div className="shell flex h-14 items-center gap-1 sm:gap-2">
         <div data-header-left className="flex items-center gap-1 sm:gap-2">
           <Link
             href="/"
             aria-label="GFED"
             data-tone-region="logo"
-            className="-ml-2 flex h-9 items-center rounded-sm pr-1.5 pl-2 font-logo text-[13px] font-semibold text-text outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:h-7 sm:pr-2"
+            className="-ml-2 flex h-10 items-center rounded-xl pr-1.5 pl-2 font-logo text-[13px] font-semibold text-text outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 sm:h-7 sm:rounded-sm sm:pr-2"
           >
             GFED
           </Link>
@@ -45,11 +45,12 @@ export default async function Header() {
 
         <div
           data-header-right
-          className="ml-auto flex items-center gap-1 [&_svg]:stroke-[2.25] sm:gap-2"
+          className="ml-auto flex items-center gap-1.5 [&_svg]:stroke-[2.25] sm:gap-2"
         >
           <HeaderSearch
             placeholder={t.search.placeholder}
             label={t.nav.search}
+            cancelLabel={t.search.cancel}
           />
           <div data-tone-region="theme" className="flex">
             <ThemeSwitch label={t.prefs.theme} />

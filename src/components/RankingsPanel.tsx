@@ -77,7 +77,7 @@ export default function RankingsPanel({ rankings, locale, t }: Props) {
                 <Link
                   href={`/lists/${slug}`}
                   prefetch={false}
-                  className="inline-flex max-w-full items-center rounded-sm text-text transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+                  className="inline-flex max-w-full items-center rounded-sm text-text transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand"
                 >
                   <span className="truncate">
                     {getListMeta(slug)?.title[locale] ?? items[0].list_title}
@@ -102,7 +102,7 @@ export default function RankingsPanel({ rankings, locale, t }: Props) {
                       <Link
                         href={`/lists/${slug}?edition=${encodeURIComponent(ranking.edition)}`}
                         prefetch={false}
-                        className="truncate rounded-sm text-[11px] tabular-nums text-text-quaternary transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+                        className="truncate rounded-sm text-[11px] tabular-nums text-text-quaternary transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand"
                       >
                         {ranking.edition}
                       </Link>

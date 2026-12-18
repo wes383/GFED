@@ -32,7 +32,7 @@ export default function ScorePanel({ score, t, unavailable }: Props) {
             {" · "}
             <Link
               href="/about"
-              className="rounded-sm transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+              className="relative rounded-sm transition-colors duration-150 outline-none after:absolute after:inset-x-0 after:-inset-y-3 after:content-[''] hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand sm:after:hidden"
             >
               {t.movie.scoreMethod}
             </Link>

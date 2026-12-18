@@ -1,6 +1,6 @@
 "use client";
 
-import { SearchIcon } from "lucide-react";
+import { SearchIcon, XIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
@@ -10,9 +10,14 @@ import { Input } from "@/components/ui/input";
 interface Props {
   placeholder: string;
   label: string;
+  cancelLabel: string;
 }
 
-export default function HeaderSearch({ placeholder, label }: Props) {
+export default function HeaderSearch({
+  placeholder,
+  label,
+  cancelLabel,
+}: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -36,7 +41,7 @@ export default function HeaderSearch({ placeholder, label }: Props) {
     event.preventDefault();
     const query = value.trim();
     if (!query) {
-      inputRef.current?.focus();
+      close();
       return;
     }
     router.push(`/search?q=${encodeURIComponent(query)}`);
@@ -44,7 +49,7 @@ export default function HeaderSearch({ placeholder, label }: Props) {
   };
 
   return (
-    <div data-header-search data-tone-region="search" className="relative">
+    <div data-header-search data-tone-region="search" className="relative flex items-center">
       <Button
         variant="ghost"
         size="icon-sm"
@@ -53,7 +58,7 @@ export default function HeaderSearch({ placeholder, label }: Props) {
         aria-hidden={open || undefined}
         tabIndex={open ? -1 : undefined}
         onClick={() => setOpen(true)}
-        className={`size-9 sm:size-7 ${open ? "invisible" : ""}`}
+        className={`size-10 rounded-xl sm:size-7 sm:rounded-md ${open ? "hidden sm:inline-flex sm:invisible" : ""}`}
       >
         <SearchIcon className="size-3.5" />
       </Button>
@@ -66,35 +71,53 @@ export default function HeaderSearch({ placeholder, label }: Props) {
             const next = event.relatedTarget as Node | null;
             if (!next || !event.currentTarget.contains(next)) close();
           }}
-          className="absolute top-1/2 right-0 z-50 w-[15rem] max-sm:w-full -translate-y-1/2"
+          className="flex w-full min-w-0 items-center gap-1.5 sm:absolute sm:top-1/2 sm:right-0 sm:w-[16.5rem] sm:-translate-y-1/2"
         >
-          <Input
-            ref={inputRef}
-            type="search"
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key !== "Escape") return;
-              if (value) setValue("");
-              else close();
-            }}
-            placeholder={placeholder}
-            aria-label={label}
-            autoComplete="off"
-            spellCheck={false}
-            enterKeyHint="search"
-            size="sm"
-            className="h-9 pr-9 shadow-xs sm:h-7 sm:pr-8 [&::-webkit-search-cancel-button]:appearance-none"
-          />
-          <button
+          <div className="min-w-0 flex-1">
+            <Input
+              ref={inputRef}
+              type="search"
+              value={value}
+              onChange={(event) => setValue(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Escape") return;
+                if (value) setValue("");
+                else close();
+              }}
+              placeholder={placeholder}
+              aria-label={label}
+              autoComplete="off"
+              spellCheck={false}
+              enterKeyHint="search"
+              size="sm"
+              className="h-10 w-full pr-3 shadow-xs sm:h-7 [&::-webkit-search-cancel-button]:appearance-none"
+            />
+          </div>
+          <Button
             type="submit"
+            variant="outline"
+            size="icon-sm"
+            data-search-submit
             aria-label={label}
             title={label}
             onMouseDown={(event) => event.preventDefault()}
-            className="absolute top-1/2 right-1 grid size-7 -translate-y-1/2 place-items-center rounded-sm text-text-quaternary transition-colors duration-150 hover:bg-surface-3 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring focus-visible:outline-none sm:size-5"
+            className="size-10 shrink-0 bg-surface-1 sm:size-7"
           >
-            <SearchIcon className="size-3.5" />
-          </button>
+            <SearchIcon className="size-4 sm:size-3.5" aria-hidden />
+          </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            data-search-cancel
+            aria-label={cancelLabel}
+            title={cancelLabel}
+            onClick={close}
+            onMouseDown={(event) => event.preventDefault()}
+            className="size-10 shrink-0 sm:hidden"
+          >
+            <XIcon className="size-4" aria-hidden />
+          </Button>
         </form>
       )}
     </div>

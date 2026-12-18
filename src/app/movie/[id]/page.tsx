@@ -175,10 +175,10 @@ export default async function MoviePage({ params }: Props) {
         </div>
 
         <div className="mt-10 flex flex-wrap gap-2">
-          <Button asChild size="sm" variant="outline">
+          <Button asChild size="sm" variant="outline" className="h-10 sm:h-7">
             <Link href="/">{t.common.backHome}</Link>
           </Button>
-          <Button asChild size="sm" variant="ghost">
+          <Button asChild size="sm" variant="ghost" className="h-10 sm:h-7">
             <Link href="/lists">{t.nav.lists}</Link>
           </Button>
         </div>
@@ -395,7 +395,7 @@ export default async function MoviePage({ params }: Props) {
       {backdropCandidates.length > 0 && backdropLow && backdropProbe && (
         <div
           data-hero-backdrop
-          className="relative -mt-14 h-[calc(clamp(220px,34vw,520px)_+_3.5rem)] overflow-hidden bg-bg lg:h-[calc(60vh_+_3.5rem)]"
+          className="relative -mt-14 h-[calc(clamp(280px,60vw,420px)_+_3.5rem)] overflow-hidden bg-bg sm:h-[calc(clamp(220px,34vw,520px)_+_3.5rem)] lg:h-[calc(60vh_+_3.5rem)]"
         >
           <HeroBackdrop low={backdropLow} high={backdropCandidates} />
           <HeroTone src={backdropProbe} />
@@ -427,7 +427,7 @@ export default async function MoviePage({ params }: Props) {
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="group inline-flex items-center gap-0.5 rounded-sm text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+                    className="group inline-flex items-center gap-0.5 rounded-sm text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:text-text"
                   >
                     {link.label}
                     <ArrowUpRightIcon
@@ -525,7 +525,7 @@ export default async function MoviePage({ params }: Props) {
                     href={link.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-0.5 rounded-sm py-1 text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+                    className="inline-flex min-h-10 items-center gap-0.5 rounded-sm px-1 -mx-1 py-2 text-[11.5px] text-text-tertiary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text"
                   >
                     {link.label}
                     <ArrowUpRightIcon aria-hidden className="size-2.5 opacity-60" />
@@ -686,7 +686,7 @@ function PersonLink({ person }: { person: { id: number; name: string } }) {
     <Link
       href={`/person/${person.id}`}
       prefetch={false}
-      className="rounded-sm transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring"
+      className="rounded-sm transition-colors duration-150 outline-none hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand"
     >
       {person.name}
     </Link>
