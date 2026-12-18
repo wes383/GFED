@@ -1,10 +1,15 @@
 import type { Locale } from "./prefs";
 
+export const LIST_TYPES = ["all-time", "annual", "century"] as const;
+export type ListType = (typeof LIST_TYPES)[number];
+
 export interface ListMeta {
   slug: string;
   title: Record<Locale, string>;
   description: Record<Locale, string>;
   publisher: string;
+  /** Editorial grouping used by the index filter. */
+  type: ListType;
   editions: number;
   yearRange: string;
   /** Editions are single years, so the detail page switches years instead of editions. */
@@ -21,6 +26,7 @@ export const LISTS: ListMeta[] = [
       en: "The decade poll in which Sight & Sound asks critics worldwide for their ten greatest films.",
     },
     publisher: "BFI",
+    type: "all-time",
     editions: 8,
     yearRange: "1952 – 2022",
   },
@@ -32,6 +38,7 @@ export const LISTS: ListMeta[] = [
       en: "They Shoot Pictures, Don't They? aggregates critics' and directors' votes into the greatest films of all time.",
     },
     publisher: "They Shoot Pictures, Don't They?",
+    type: "all-time",
     editions: 21,
     yearRange: "2006 – 2026",
   },
@@ -46,6 +53,7 @@ export const LISTS: ListMeta[] = [
       en: "The decade poll in which Sight & Sound asks directors worldwide for their ten greatest films.",
     },
     publisher: "BFI",
+    type: "all-time",
     editions: 4,
     yearRange: "1992 – 2022",
   },
@@ -57,6 +65,7 @@ export const LISTS: ListMeta[] = [
       en: "The annual top ten of the French magazine Cahiers du Cinéma since 1951.",
     },
     publisher: "Cahiers du Cinéma",
+    type: "annual",
     editions: 64,
     yearRange: "1951 – 2026",
     annual: true,
@@ -72,6 +81,7 @@ export const LISTS: ListMeta[] = [
       en: "Film Comment's annual critics' poll of the year's best films, split into released and undistributed titles.",
     },
     publisher: "Film Comment",
+    type: "annual",
     editions: 26,
     yearRange: "2000 – 2026",
     annual: true,
@@ -84,6 +94,7 @@ export const LISTS: ListMeta[] = [
       en: "The American Film Institute's ranking of the greatest American films.",
     },
     publisher: "American Film Institute",
+    type: "all-time",
     editions: 2,
     yearRange: "1998 – 2007",
   },
@@ -98,6 +109,7 @@ export const LISTS: ListMeta[] = [
       en: "Sight & Sound polls critics for the best films of each year; the list has grown from a dozen entries to fifty in recent editions.",
     },
     publisher: "BFI",
+    type: "annual",
     editions: 22,
     yearRange: "2005 – 2026",
     annual: true,
@@ -113,6 +125,7 @@ export const LISTS: ListMeta[] = [
       en: "The most acclaimed films released since the year 2000.",
     },
     publisher: "They Shoot Pictures, Don't They?",
+    type: "century",
     editions: 19,
     yearRange: "2008 – 2026",
   },
@@ -127,6 +140,7 @@ export const LISTS: ListMeta[] = [
       en: "BBC Culture's 2016 poll of critics worldwide for the greatest films of the 21st century.",
     },
     publisher: "BBC Culture",
+    type: "century",
     editions: 1,
     yearRange: "2016",
   },
@@ -141,6 +155,7 @@ export const LISTS: ListMeta[] = [
       en: "BBC Culture's 2018 critics' poll of the greatest foreign-language films.",
     },
     publisher: "BBC Culture",
+    type: "all-time",
     editions: 1,
     yearRange: "2018",
   },
@@ -152,6 +167,7 @@ export const LISTS: ListMeta[] = [
       en: "The three best films of the year voted by the National Society of Film Critics.",
     },
     publisher: "National Society of Film Critics",
+    type: "annual",
     editions: 60,
     yearRange: "1966 – 2025",
     annual: true,
@@ -164,6 +180,7 @@ export const LISTS: ListMeta[] = [
       en: "Kinema Junpo's annual top ten since 1924, split into Japanese and foreign films.",
     },
     publisher: "Kinema Junpo",
+    type: "annual",
     editions: 99,
     yearRange: "1924 – 2025",
     annual: true,
@@ -179,6 +196,7 @@ export const LISTS: ListMeta[] = [
       en: "The extended TSPDT ranking covering places 1001 to 2500.",
     },
     publisher: "They Shoot Pictures, Don't They?",
+    type: "all-time",
     editions: 1,
     yearRange: "2026",
   },
@@ -186,4 +204,8 @@ export const LISTS: ListMeta[] = [
 
 export function getListMeta(slug: string) {
   return LISTS.find((list) => list.slug === slug) ?? null;
+}
+
+export function isListType(value: string | undefined): value is ListType {
+  return (LIST_TYPES as readonly string[]).includes(value ?? "");
 }
