@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DebutRankingTabs } from "@/components/DebutRanking";
-import { getDebutArticle } from "@/lib/debutsArticle";
+import { DIRECTOR_DEBUTS_PUBLISHED_AT, getDebutArticle } from "@/lib/debutsArticle";
 import { formatDate } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
-
-const PUBLISHED_AT = "2026-12-17";
 
 const BODY = "mt-4 text-[14.5px] leading-[1.95] text-text-secondary sm:text-[15px]";
 const LEDE =
@@ -83,7 +81,7 @@ export default async function DirectorDebutsPage() {
             {t.topics.directorDebutsTitle}
           </h1>
           <p className="mt-3 text-[12px] leading-relaxed tabular-nums text-text-quaternary">
-            {formatDate(PUBLISHED_AT, locale)}
+            {formatDate(DIRECTOR_DEBUTS_PUBLISHED_AT, locale)}
           </p>
         </header>
 

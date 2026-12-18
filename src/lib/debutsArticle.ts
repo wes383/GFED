@@ -1,6 +1,8 @@
 import type { DebutListId } from "./debuts";
 import type { Locale } from "./prefs";
 
+export const DIRECTOR_DEBUTS_PUBLISHED_AT = "2026-12-17";
+
 export type DebutArticleBlock =
   | { type: "lede"; text: string }
   | { type: "p"; text: string }
