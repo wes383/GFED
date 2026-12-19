@@ -21,7 +21,7 @@ const zh: DebutArticle = {
     { type: "h2", text: "数据收集" },
     {
       type: "p",
-      text: "我们筛选了 IMDb 非商业数据集里条目类型是电影、不是成人片、片长至少 60 分钟[^1]的电影，把它们看作长片。只要一位导演生涯里有一部长片，就将其纳入导演池，不再对票数或评分设门槛；按后文规则剔除后，最终有 161679 位导演进入主榜。",
+      text: "我们筛选了 IMDb 非商业数据集里条目类型是电影、不是成人片、片长至少 60 分钟[^1]的电影，把它们看作长片。只要一位导演生涯里有一部长片，就将其纳入导演池；按后文规则剔除后，最终有 161679 位导演进入主榜。",
     },
     {
       type: "p",
@@ -100,7 +100,7 @@ const en: DebutArticle = {
     { type: "h2", text: "Data collection" },
     {
       type: "p",
-      text: "From IMDb's non-commercial datasets we kept entries typed as movies, not adult, and at least 60 minutes long[^1], and treated them as features. Every director with at least one feature entered the director pool, with no vote or rating thresholds; after the exclusions described below, 161,679 directors remained in the main tables.",
+      text: "From IMDb's non-commercial datasets we kept entries typed as movies, not adult, and at least 60 minutes long[^1], and treated them as features. Every director with at least one feature entered the director pool; after the exclusions described below, 161,679 directors remained in the main tables.",
     },
     {
       type: "p",
