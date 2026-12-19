@@ -33,7 +33,7 @@ const zh: DebutArticle = {
     },
     {
       type: "p",
-      text: "161679 位导演中，5795 位（约 3.6%）的处女作至少在我们的榜单或奖项库中出现一次，95334 人目前只有一部长片，26724 人拍了两部，39621 人拍了三部及以上；其中处女作已满十年或已故的导演有 49852 人。有评分作品比例达到九成的有 78189 人（约 48.4%）；比例不到七成的有 77712 人。",
+      text: "161679 位导演中，5794 位（约 3.6%）的处女作至少在我们的榜单或奖项库中出现一次，95334 人目前只有一部长片，26724 人拍了两部，39621 人拍了三部及以上；其中处女作已满十年或已故的导演有 49852 人。有评分作品比例达到九成的有 78189 人（约 48.4%）；比例不到七成的有 77712 人。",
     },
     {
       type: "p",
@@ -112,7 +112,7 @@ const en: DebutArticle = {
     },
     {
       type: "p",
-      text: "Of the 161,679 directors, 5,795 (about 3.6%) have a debut that appears in our lists or awards database at least once; 95,334 currently have only one feature, 26,724 have two, and 39,621 have three or more. Of those with only one feature, 49,852 directors have a debut at least ten years old or are deceased. 78,189 directors (about 48.4%) have ratings for at least nine-tenths of their features; 77,712 have ratings for fewer than seven-tenths.",
+      text: "Of the 161,679 directors, 5,794 (about 3.6%) have a debut that appears in our lists or awards database at least once; 95,334 currently have only one feature, 26,724 have two, and 39,621 have three or more. Of those with only one feature, 49,852 directors have a debut at least ten years old or are deceased. 78,189 directors (about 48.4%) have ratings for at least nine-tenths of their features; 77,712 have ratings for fewer than seven-tenths.",
     },
     {
       type: "p",
