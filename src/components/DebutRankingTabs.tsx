@@ -225,11 +225,11 @@ export default function DebutRankingTabs({ tabs, ui }: Props) {
     <section className="mt-5 mb-9">
       <h3 className="sr-only">{activeTab.title}</h3>
 
-      <div className="border-b border-border-subtle">
+      <div className="border-b border-border-subtle pb-2.5">
         <div
           role="tablist"
           aria-label={ui.tabsLabel}
-          className="flex items-center gap-5"
+          className="flex items-center gap-2"
         >
           {tabs.map((tab, index) => (
             <button
@@ -243,10 +243,10 @@ export default function DebutRankingTabs({ tabs, ui }: Props) {
               onClick={() => setActive(index)}
               onKeyDown={onTabKeyDown}
               className={cn(
-                "eyebrow -mb-px inline-flex min-h-10 items-end border-b-2 px-1 -mx-1 pb-2.5 outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:text-text",
+                "eyebrow inline-flex h-10 items-center rounded-md px-3 outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring sm:h-7 sm:px-2.5",
                 active === index
-                  ? "border-brand text-text"
-                  : "border-transparent hover:text-text",
+                  ? "bg-surface-3 font-semibold text-text"
+                  : "text-text-tertiary hover:bg-surface-2 hover:text-text",
               )}
             >
               {tab.label}

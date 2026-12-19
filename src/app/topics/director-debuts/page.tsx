@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DebutRankingTabs } from "@/components/DebutRanking";
+import TopicToc, { type TopicTocItem } from "@/components/TopicToc";
 import { DIRECTOR_DEBUTS_PUBLISHED_AT, getDebutArticle } from "@/lib/debutsArticle";
 import { formatDate } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
@@ -72,10 +73,21 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DirectorDebutsPage() {
   const { locale, t } = await getI18n();
   const article = getDebutArticle(locale);
+  const tocItems = article.blocks.flatMap((block, index): TopicTocItem[] => {
+    if (block.type !== "h2" && block.type !== "h3") return [];
+    return [
+      {
+        id: `debut-section-${index}`,
+        label: block.text,
+        level: block.type === "h2" ? 2 : 3,
+      },
+    ];
+  });
 
   return (
     <div className="shell py-10 sm:py-16">
-      <article className="mx-auto max-w-[43rem]">
+      <div className="relative">
+        <article className="mx-auto max-w-[43rem]">
         <header>
           <h1 className="font-title text-[28px] leading-[1.18] font-semibold tracking-[-0.025em] text-text sm:text-[36px]">
             {t.topics.directorDebutsTitle}
@@ -107,14 +119,19 @@ export default async function DirectorDebutsPage() {
                 return (
                   <h2
                     key={index}
-                    className={`${index === 0 ? "" : "mt-12"} font-title text-[21px] leading-snug font-semibold tracking-[-0.02em] text-text sm:text-[24px]`}
+                    id={`debut-section-${index}`}
+                    className={`${index === 0 ? "" : "mt-12"} scroll-mt-8 font-title text-[21px] leading-snug font-semibold tracking-[-0.02em] text-text sm:text-[24px]`}
                   >
                     {block.text}
                   </h2>
                 );
               case "h3":
                 return (
-                  <div key={index} className="mt-8">
+                  <div
+                    key={index}
+                    id={`debut-section-${index}`}
+                    className="mt-8 scroll-mt-8"
+                  >
                     <h3 className="font-title text-[17px] leading-snug font-semibold tracking-[-0.01em] text-text sm:text-[18px]">
                       {block.text}
                     </h3>
@@ -176,6 +193,18 @@ export default async function DirectorDebutsPage() {
           . Used with permission.
         </p>
       </article>
+
+        <aside className="absolute -top-8 bottom-0 -right-12 hidden w-44 xl:block">
+          <div className="sticky top-[5.5rem]">
+            <TopicToc
+              items={tocItems}
+              label={t.topics.tocLabel}
+              collapseLabel={t.topics.tocCollapse}
+              expandLabel={t.topics.tocExpand}
+            />
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }

@@ -151,6 +151,9 @@ const zh = {
   },
   topics: {
     title: "专题",
+    tocLabel: "目录",
+    tocCollapse: "收起目录",
+    tocExpand: "展开目录",
     directorDebutsTitle: "哪位导演拥有「最强处女作」？",
     directorDebutsExcerpt: "我们统计了 161679 位导演的处女作。",
     directorDebutsDescription:
@@ -497,6 +500,9 @@ const en: Dictionary = {
   },
   topics: {
     title: "Topics",
+    tocLabel: "Contents",
+    tocCollapse: "Collapse contents",
+    tocExpand: "Expand contents",
     directorDebutsTitle: "Who has the strongest directorial debut?",
     directorDebutsExcerpt: "We looked at the debut features of 161,679 directors.",
     directorDebutsDescription:
