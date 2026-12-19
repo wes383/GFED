@@ -75,6 +75,8 @@ function rankingUi(t: Dictionary): DebutRankingUi {
     viewDetails: t.topics.ranking.viewDetails,
     withCoDirector: t.topics.ranking.withCoDirector,
     chooseDirector: t.topics.ranking.chooseDirector,
+    animationCurveScope: t.topics.ranking.animationCurveScope,
+    documentaryCurveScope: t.topics.ranking.documentaryCurveScope,
   };
 }
 
@@ -178,6 +180,13 @@ function buildRow(
   );
   const year = peakFilm?.year ?? entry.year;
 
+  const careerScope =
+    id === "animationLongAudience" || id === "animationLongHonours"
+      ? "animation"
+      : id === "documentaryLongAudience" || id === "documentaryLongHonours"
+        ? "documentary"
+        : null;
+
   return {
     id: `${id}-${entry.tconst}-${entry.directors.map((director) => director.directorId).join("_")}`,
     rank: entry.rank,
@@ -189,6 +198,7 @@ function buildRow(
     coDirectorName: isDirectorList ? null : coDirectorLabel,
     note: !isDirectorList && entry.coDirectedDebut ? coDirectedDebutLabel : null,
     score: formatDebutScore(primaryScore(entry, id)),
+    careerScope,
     careers,
   };
 }

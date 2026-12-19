@@ -57,10 +57,11 @@ function seriesPath(points: DebutCareerPoint[], key: "audience" | "acclaim") {
   let penDown = false;
   points.forEach((point, index) => {
     const rawValue = point[key];
-    // Honour scores treat "no honours record" as 0 in the curve, while the
-    // table keeps showing a dash for the missing score.
+    // Honour scores treat "no honours record" as 0 when deciding whether to draw
+    // the curve, while the table keeps showing a dash for the missing score.
+    // Zero points are omitted from both the line and dots.
     const value = rawValue == null && key === "acclaim" ? 0 : rawValue;
-    if (value == null) {
+    if (value == null || (key === "acclaim" && value === 0)) {
       penDown = false;
       return;
     }
@@ -82,12 +83,14 @@ export default function DebutCareerPanel({
   labels,
   title,
   directorName,
+  scopeLabel,
   showTopDivider = true,
 }: {
   career: DebutCareer;
   labels: DebutCareerLabels;
   title: string;
   directorName?: string | null;
+  scopeLabel?: string | null;
   showTopDivider?: boolean;
 }) {
   const { points } = career;
@@ -117,9 +120,10 @@ export default function DebutCareerPanel({
     active != null && activePoint?.audience != null
       ? pointPosition(active, points.length, activePoint.audience)
       : null;
+  const activeAcclaimValue = activePoint?.acclaim ?? 0;
   const activeAcclaimPos =
-    active != null && activePoint
-      ? pointPosition(active, points.length, activePoint.acclaim ?? 0)
+    active != null && activePoint && activeAcclaimValue > 0
+      ? pointPosition(active, points.length, activeAcclaimValue)
       : null;
 
   return (
@@ -151,6 +155,12 @@ export default function DebutCareerPanel({
           })}
         </span>
       </div>
+
+      {scopeLabel && (
+        <p className="mt-1 px-3 text-[11px] leading-snug text-text-tertiary">
+          {scopeLabel}
+        </p>
+      )}
 
       <div className="mt-1.5 flex h-4 min-w-0 items-center gap-x-2 px-3 text-[11px] leading-snug tabular-nums text-text-tertiary">
         {activePoint ? (
@@ -246,7 +256,9 @@ export default function DebutCareerPanel({
             />
 
             {points.map((point, index) => {
-              const pos = pointPosition(index, points.length, point.acclaim ?? 0);
+              const value = point.acclaim ?? 0;
+              if (value === 0) return null;
+              const pos = pointPosition(index, points.length, value);
               return (
                 <circle
                   key={`acclaim-${point.tconst}`}

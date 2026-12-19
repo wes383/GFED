@@ -29,6 +29,7 @@ export interface DebutRankRow {
   coDirectorName: string | null;
   note: string | null;
   score: string;
+  careerScope: "animation" | "documentary" | null;
   careers: DebutRankCareer[];
 }
 
@@ -47,6 +48,8 @@ export interface DebutRankingUi extends DebutCareerLabels {
   coDirectedDebut: string;
   withCoDirector: string;
   chooseDirector: string;
+  animationCurveScope: string;
+  documentaryCurveScope: string;
 }
 
 interface Props {
@@ -68,6 +71,12 @@ export function DebutRankingRow({
   const panelId = `debut-career-${useId()}`;
   const toggleLabel = expanded ? ui.collapse : ui.expand;
   const activeCareer = row.careers[selected] ?? row.careers[0] ?? null;
+  const scopeLabel =
+    row.careerScope === "animation"
+      ? ui.animationCurveScope
+      : row.careerScope === "documentary"
+        ? ui.documentaryCurveScope
+        : null;
   const onRowClick = (event: MouseEvent<HTMLDivElement>) => {
     if ((event.target as HTMLElement).closest("a")) return;
     setExpanded((value) => !value);
@@ -196,6 +205,7 @@ export function DebutRankingRow({
                 labels={ui}
                 title={row.title}
                 directorName={activeCareer.directorName}
+                scopeLabel={scopeLabel}
                 showTopDivider={row.careers.length <= 1}
               />
             )}
