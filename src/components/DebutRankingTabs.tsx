@@ -245,7 +245,7 @@ export default function DebutRankingTabs({ tabs, ui }: Props) {
               className={cn(
                 "eyebrow inline-flex h-10 items-center rounded-md px-3 outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring sm:h-7 sm:px-2.5",
                 active === index
-                  ? "bg-surface-3 font-semibold text-text"
+                  ? "bg-surface-3 font-medium text-text"
                   : "text-text-tertiary hover:bg-surface-2 hover:text-text",
               )}
             >
