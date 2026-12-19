@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 interface Item {
@@ -17,6 +18,19 @@ interface Props {
 
 export default function HeaderNav({ items, label }: Props) {
   const pathname = usePathname();
+  const [optimisticHref, setOptimisticHref] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!optimisticHref) return;
+    if (
+      pathname === optimisticHref ||
+      pathname.startsWith(`${optimisticHref}/`)
+    ) {
+      setOptimisticHref(null);
+    }
+  }, [pathname, optimisticHref]);
+
+  const activePath = optimisticHref ?? pathname;
 
   return (
     <nav
@@ -25,13 +39,25 @@ export default function HeaderNav({ items, label }: Props) {
     >
       {items.map((item) => {
         const active =
-          pathname === item.href || pathname.startsWith(`${item.href}/`);
+          activePath === item.href || activePath.startsWith(`${item.href}/`);
 
         return (
           <Link
             key={item.href}
             href={item.href}
             prefetch={false}
+            onClick={(event) => {
+              if (
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              ) {
+                return;
+              }
+              setOptimisticHref(item.href);
+            }}
             data-tone-region={item.toneRegion}
             aria-current={active ? "page" : undefined}
             className={cn(
