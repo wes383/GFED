@@ -14,8 +14,12 @@ export const DEBUT_LIST_IDS = [
   "lastHonours",
   "animationAudience",
   "animationHonours",
+  "animationLongAudience",
+  "animationLongHonours",
   "documentaryAudience",
   "documentaryHonours",
+  "documentaryLongAudience",
+  "documentaryLongHonours",
 ] as const;
 
 export type DebutListId = (typeof DEBUT_LIST_IDS)[number];
@@ -131,13 +135,14 @@ export interface DebutPerson {
 export interface DebutSnapshot {
   generatedAt: string;
   stats: {
-    /** Directors passing the initial vote threshold, before exclusions. */
+    /** Directors with at least one dated feature after title exclusions. */
     candidateDirectors: number;
-    /** Directors remaining after exclusions; the pool the article refers to. */
+    /** Directors remaining in the main tables after debut-type exclusions. */
     directorPool: number;
     honouredDirectors: number;
     prior: number;
     minVotes: number;
+    /** 0 means no minimum vote threshold for debuts. */
     minDebutVotes: number;
     tagCounts: Record<DebutTag, number>;
     careerTypes: Record<CareerType, number>;

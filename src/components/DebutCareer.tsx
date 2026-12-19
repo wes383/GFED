@@ -56,7 +56,10 @@ function seriesPath(points: DebutCareerPoint[], key: "audience" | "acclaim") {
   let path = "";
   let penDown = false;
   points.forEach((point, index) => {
-    const value = point[key];
+    const rawValue = point[key];
+    // Honour scores treat "no honours record" as 0 in the curve, while the
+    // table keeps showing a dash for the missing score.
+    const value = rawValue == null && key === "acclaim" ? 0 : rawValue;
     if (value == null) {
       penDown = false;
       return;
@@ -115,8 +118,8 @@ export default function DebutCareerPanel({
       ? pointPosition(active, points.length, activePoint.audience)
       : null;
   const activeAcclaimPos =
-    active != null && activePoint?.acclaim != null
-      ? pointPosition(active, points.length, activePoint.acclaim)
+    active != null && activePoint
+      ? pointPosition(active, points.length, activePoint.acclaim ?? 0)
       : null;
 
   return (
@@ -243,19 +246,16 @@ export default function DebutCareerPanel({
             />
 
             {points.map((point, index) => {
-              if (point.acclaim != null) {
-                const pos = pointPosition(index, points.length, point.acclaim);
-                return (
-                  <circle
-                    key={`acclaim-${point.tconst}`}
-                    cx={pos.x}
-                    cy={pos.y}
-                    r={1.8}
-                    className="fill-current text-text-tertiary"
-                  />
-                );
-              }
-              return null;
+              const pos = pointPosition(index, points.length, point.acclaim ?? 0);
+              return (
+                <circle
+                  key={`acclaim-${point.tconst}`}
+                  cx={pos.x}
+                  cy={pos.y}
+                  r={1.8}
+                  className="fill-current text-text-tertiary"
+                />
+              );
             })}
             {points.map((point, index) => {
               if (point.audience == null) return null;

@@ -152,18 +152,18 @@ const zh = {
   topics: {
     title: "专题",
     directorDebutsTitle: "哪位导演拥有「最强处女作」？",
-    directorDebutsExcerpt: "我们统计了 4225 位导演的处女作。",
+    directorDebutsExcerpt: "我们统计了 161679 位导演的处女作。",
     directorDebutsDescription:
-      "从 IMDb 与 TMDB 确定每位导演的第一部长片，分别计算观众分与荣誉分：4225 位导演与各组榜单背后的口径与方法。",
+      "从 IMDb 与 TMDB 确定每位导演的第一部长片，分别计算观众分与荣誉分：161679 位导演与各组榜单背后的口径与方法。",
     footnoteBack: "返回正文",
     lists: {
       debutAudience: {
         title: "最佳导演处女作 Top100 · 观众榜",
-        note: "按处女作的贝叶斯观众分排序：票数越多，评分越接近真实口碑。",
+        note: "按处女作的贝叶斯观众分排序：票数越多，评分越接近真实口碑；未评分的处女作不进入观众榜。",
       },
       debutHonours: {
         title: "最佳导演处女作 Top100 · 荣誉榜",
-        note: "按处女作的荣誉分排序；没有榜单与奖项记录的影片不计分，但仍会出现在观众榜。",
+        note: "按处女作的荣誉分排序；没有榜单与奖项记录的影片荣誉分为空，不进入荣誉榜。",
       },
       longAudience: {
         title: "长青导演 Top20 · 观众榜",
@@ -199,19 +199,35 @@ const zh = {
       },
       animationAudience: {
         title: "动画导演处女作 Top20 · 观众榜",
-        note: "从处女作为动画长片、未进入主榜的导演中，按处女作的贝叶斯观众分排序。",
+        note: "从处女作为动画长片、未进入主榜的导演中，按处女作的贝叶斯观众分排序；未评分的处女作不进入观众榜。",
       },
       animationHonours: {
         title: "动画导演处女作 Top20 · 荣誉榜",
         note: "同一批动画处女作导演，按处女作的荣誉分排序；没有榜单与奖项记录的作品不计分。",
       },
+      animationLongAudience: {
+        title: "动画导演长青 Top10 · 观众榜",
+        note: "从全部导演中，取至少 5 部有评分的动画长片者，按动画长片观众均分排序；不计入早期迪士尼分段导演。",
+      },
+      animationLongHonours: {
+        title: "动画导演长青 Top10 · 荣誉榜",
+        note: "同一批导演，按动画长片荣誉均分排序；没有荣誉记录的作品按 0 分计。",
+      },
       documentaryAudience: {
         title: "纪录片导演处女作 Top20 · 观众榜",
-        note: "从处女作为纪录长片、未进入主榜的导演中，按处女作的贝叶斯观众分排序。",
+        note: "从处女作为纪录长片、未进入主榜的导演中，按处女作的贝叶斯观众分排序；未评分的处女作不进入观众榜。",
       },
       documentaryHonours: {
         title: "纪录片导演处女作 Top20 · 荣誉榜",
         note: "同一批纪录片处女作导演，按处女作的荣誉分排序；没有榜单与奖项记录的作品不计分。",
+      },
+      documentaryLongAudience: {
+        title: "纪录片导演长青 Top10 · 观众榜",
+        note: "从全部导演中，取至少 5 部有评分的纪录长片者，按纪录长片观众均分排序。",
+      },
+      documentaryLongHonours: {
+        title: "纪录片导演长青 Top10 · 荣誉榜",
+        note: "同一批导演，按纪录长片荣誉均分排序；没有荣誉记录的作品按 0 分计。",
       },
     },
     ranking: {
@@ -482,18 +498,18 @@ const en: Dictionary = {
   topics: {
     title: "Topics",
     directorDebutsTitle: "Who has the strongest directorial debut?",
-    directorDebutsExcerpt: "We looked at the debut features of 4,225 directors.",
+    directorDebutsExcerpt: "We looked at the debut features of 161,679 directors.",
     directorDebutsDescription:
-      "How we pinned down the first feature of 4,225 directors from IMDb and TMDB, scored each one for audience and acclaim, and built the rankings behind them.",
+      "How we pinned down the first feature of 161,679 directors from IMDb and TMDB, scored each one for audience and acclaim, and built the rankings behind them.",
     footnoteBack: "Back to text",
     lists: {
       debutAudience: {
         title: "Best Directorial Debut Top 100 · Audience",
-        note: "Ranked by the Bayesian audience score of each debut: more votes means the rating is taken more literally.",
+        note: "Ranked by the Bayesian audience score of each debut: more votes means the rating is taken more literally; unrated debuts do not enter the audience table.",
       },
       debutHonours: {
         title: "Best Directorial Debut Top 100 · Honours",
-        note: "Ranked by the acclaim score of each debut. Films with no list or award record score nothing here but still appear on the audience table.",
+        note: "Ranked by the acclaim score of each debut. Films with no list or award record have no acclaim score and do not enter the honours table.",
       },
       longAudience: {
         title: "Long Careers Top 20 · Audience",
@@ -529,19 +545,35 @@ const en: Dictionary = {
       },
       animationAudience: {
         title: "Animation Debuts Top 20 · Audience",
-        note: "Directors whose debut is an animated feature and who stay out of the main tables, ranked by the debut's Bayesian audience score.",
+        note: "Directors whose debut is an animated feature and who stay out of the main tables, ranked by the debut's Bayesian audience score; unrated debuts do not enter the audience table.",
       },
       animationHonours: {
         title: "Animation Debuts Top 20 · Honours",
         note: "The same animated-debut directors, ranked by the debut's honours score; films without list or award records score nothing.",
       },
+      animationLongAudience: {
+        title: "Animation Long Careers Top 10 · Audience",
+        note: "Across all directors, those with at least five rated animated features, ranked by their animated-feature average audience score; early Disney sequence directors are excluded.",
+      },
+      animationLongHonours: {
+        title: "Animation Long Careers Top 10 · Honours",
+        note: "The same directors, ranked by their animated-feature average honours score; unhonoured films count as zero.",
+      },
       documentaryAudience: {
         title: "Documentary Debuts Top 20 · Audience",
-        note: "Directors whose debut is a documentary feature and who stay out of the main tables, ranked by the debut's Bayesian audience score.",
+        note: "Directors whose debut is a documentary feature and who stay out of the main tables, ranked by the debut's Bayesian audience score; unrated debuts do not enter the audience table.",
       },
       documentaryHonours: {
         title: "Documentary Debuts Top 20 · Honours",
         note: "The same documentary-debut directors, ranked by the debut's honours score; films without list or award records score nothing.",
+      },
+      documentaryLongAudience: {
+        title: "Documentary Long Careers Top 10 · Audience",
+        note: "Across all directors, those with at least five rated documentary features, ranked by their documentary-feature average audience score.",
+      },
+      documentaryLongHonours: {
+        title: "Documentary Long Careers Top 10 · Honours",
+        note: "The same directors, ranked by their documentary-feature average honours score; unhonoured films count as zero.",
       },
     },
     ranking: {

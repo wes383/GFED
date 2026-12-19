@@ -126,7 +126,7 @@ export function DebutRankingRow({
                     </span>
                   )}
                   {row.coDirectorName && (
-                    <span className="min-w-0 truncate text-text-quaternary">
+                    <span className="min-w-0 whitespace-normal break-words text-text-quaternary">
                       {fill(ui.withCoDirector, { name: row.coDirectorName })}
                     </span>
                   )}
@@ -222,7 +222,7 @@ export default function DebutRankingTabs({ tabs, ui }: Props) {
   };
 
   return (
-    <section className="my-9">
+    <section className="mt-5 mb-9">
       <h3 className="sr-only">{activeTab.title}</h3>
 
       <div className="border-b border-border-subtle">

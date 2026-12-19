@@ -38,8 +38,12 @@ function primaryScore(entry: DebutEntry, id: DebutListId): number | null {
     case "documentaryHonours":
       return entry.acclaim;
     case "longAudience":
+    case "animationLongAudience":
+    case "documentaryLongAudience":
       return entry.career.audience.avg;
     case "longHonours":
+    case "animationLongHonours":
+    case "documentaryLongHonours":
       return entry.career.acclaim.avgZero ?? null;
     case "secondAudience":
       return entry.career.audience.peak?.score ?? null;
@@ -129,7 +133,7 @@ function buildCareer(member: DebutEntryDirector, locale: Locale): DebutCareer {
     total: member.filmCount,
     rated: points.length,
     audienceAvg: member.career.audience.avg,
-    acclaimAvg: member.career.acclaim.avg,
+    acclaimAvg: member.career.acclaim.avgZero ?? null,
     points,
   };
 }
@@ -151,7 +155,13 @@ function buildRow(
     directorName: localizeEntryDirectorName(member, locale),
     career: buildCareer(member, locale),
   }));
-  const isDirectorList = id === "longAudience" || id === "longHonours";
+  const isDirectorList =
+    id === "longAudience" ||
+    id === "longHonours" ||
+    id === "animationLongAudience" ||
+    id === "animationLongHonours" ||
+    id === "documentaryLongAudience" ||
+    id === "documentaryLongHonours";
   // The second-film tables rank the second film itself, not the debut.
   const peak =
     id === "secondAudience"
