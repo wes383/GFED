@@ -10,20 +10,15 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/", "/search"],
       },
       {
-        // Anthropic: block the training crawler, keep search and user-directed
-        // fetches, throttled to three pages a minute via the non-standard
-        // Crawl-delay extension (seconds between requests).
-        userAgent: "ClaudeBot",
+        // Block all Claude / Anthropic crawlers and agents.
+        userAgent: [
+          "ClaudeBot",
+          "Claude-SearchBot",
+          "Claude-Web",
+          "Claude",
+          "anthropic-ai",
+        ],
         disallow: "/",
-      },
-      {
-        userAgent: "Claude-SearchBot",
-        allow: "/",
-        crawlDelay: 20,
-      },
-      {
-        userAgent: "Claude-User",
-        allow: "/",
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
