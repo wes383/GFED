@@ -90,9 +90,6 @@ export default async function HomePage({ searchParams }: Props) {
               <span className="block text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
                 {t.nav.awards}
               </span>
-              <span className="mt-0.5 block text-[11.5px] leading-relaxed text-text-tertiary">
-                {t.home.awardsDesc}
-              </span>
             </span>
             <ArrowUpRightIcon
               aria-hidden
@@ -109,9 +106,6 @@ export default async function HomePage({ searchParams }: Props) {
             <span className="min-w-0 flex-1">
               <span className="block text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
                 {t.nav.lists}
-              </span>
-              <span className="mt-0.5 block text-[11.5px] leading-relaxed text-text-tertiary">
-                {t.home.listsDesc}
               </span>
             </span>
             <ArrowUpRightIcon
