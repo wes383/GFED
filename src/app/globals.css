@@ -120,6 +120,100 @@
   --destructive: var(--danger);
 }
 
+/* Seasonal accent used only inside the Christmas movie topic. */
+.christmas-topic {
+  --xmas-gold: #b57b24;
+  --xmas-gold-strong: #875713;
+  --xmas-gold-soft: rgba(181, 123, 36, 0.1);
+  --xmas-gold-line: rgba(181, 123, 36, 0.24);
+  --xmas-glow: rgba(205, 154, 72, 0.2);
+  --xmas-teal-glow: rgba(27, 106, 117, 0.09);
+  --xmas-bottom-glow: rgba(27, 106, 117, 0.12);
+  --xmas-berry: #b0514a;
+  --xmas-pine: #2f6e65;
+  --xmas-snow: rgba(27, 106, 117, 0.16);
+  --xmas-snow-gold: rgba(181, 123, 36, 0.24);
+  --xmas-bg-top: #fbf7ee;
+
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(
+      44rem 28rem at 92% -6rem,
+      var(--xmas-glow),
+      transparent 68%
+    ),
+    radial-gradient(
+      40rem 30rem at -8% 34%,
+      var(--xmas-teal-glow),
+      transparent 70%
+    ),
+    radial-gradient(
+      46rem 24rem at 50% 112%,
+      var(--xmas-bottom-glow),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--xmas-bg-top) 0%, var(--bg) 42rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.dark .christmas-topic {
+  --xmas-gold: #e2b96e;
+  --xmas-gold-strong: #edc985;
+  --xmas-gold-soft: rgba(226, 185, 110, 0.1);
+  --xmas-gold-line: rgba(226, 185, 110, 0.24);
+  --xmas-glow: rgba(226, 185, 110, 0.11);
+  --xmas-teal-glow: rgba(116, 188, 200, 0.07);
+  --xmas-bottom-glow: rgba(116, 188, 200, 0.08);
+  --xmas-berry: #c8736c;
+  --xmas-pine: #7eb1ab;
+  --xmas-snow: rgba(255, 255, 255, 0.2);
+  --xmas-snow-gold: rgba(226, 185, 110, 0.32);
+  --xmas-bg-top: #0d1213;
+}
+
+body:has(.christmas-topic) > header {
+  background-color: transparent;
+}
+
+.christmas-topic:has([data-christmas-result="true"]) .christmas-topic-title {
+  display: none;
+}
+
+.christmas-topic:has([data-christmas-result="true"]) .christmas-quiz-shell {
+  margin-top: 0;
+}
+
+.christmas-snowfield {
+  background-image:
+    radial-gradient(
+      circle,
+      var(--xmas-snow-gold) 0 1.2px,
+      transparent 1.6px
+    ),
+    radial-gradient(circle, var(--xmas-snow) 0 1px, transparent 1.4px),
+    radial-gradient(circle, var(--xmas-snow) 0 0.8px, transparent 1.2px),
+    radial-gradient(
+      circle,
+      var(--xmas-snow-gold) 0 1px,
+      transparent 1.4px
+    );
+  background-size: 173px 191px, 109px 127px, 67px 83px, 241px 223px;
+  background-position: 14px 22px, 57px 79px, 31px 11px, 130px 140px;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 52%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 52%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
 @theme inline {
   --font-sans:
     var(--font-inter), var(--font-noto-sc), "Noto Sans SC", "PingFang SC",

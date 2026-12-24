@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import RowLink from "@/components/RowLink";
+import {
+  CHRISTMAS_TOPIC_PUBLISHED_AT,
+  getChristmasCopy,
+} from "@/lib/christmasQuiz";
 import { DIRECTOR_DEBUTS_PUBLISHED_AT } from "@/lib/debutsArticle";
 import { formatDate } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
@@ -24,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function TopicsPage() {
   const { locale, t } = await getI18n();
+  const christmas = getChristmasCopy(locale);
 
   return (
     <div className="shell py-10 sm:py-14">
@@ -34,6 +39,12 @@ export default async function TopicsPage() {
       </header>
 
       <ul className="mt-8">
+        <RowLink
+          href="/topics/christmas-movies"
+          title={christmas.topic.title}
+          description={christmas.topic.excerpt}
+          meta={formatDate(CHRISTMAS_TOPIC_PUBLISHED_AT, locale)}
+        />
         <RowLink
           href="/topics/director-debuts"
           title={t.topics.directorDebutsTitle}

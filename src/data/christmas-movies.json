@@ -1,0 +1,2317 @@
+[
+  {
+    "rank": 1,
+    "title": "It's a Wonderful Life",
+    "year": 1946,
+    "imdb_id": "tt0038650",
+    "who": [
+      "和家人（有小孩）",
+      "和对象",
+      "一个人"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 8.6,
+    "imdb_votes": 567484,
+    "list_count": 12
+  },
+  {
+    "rank": 2,
+    "title": "Die Hard",
+    "year": 1988,
+    "imdb_id": "tt0095016",
+    "who": [
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "心跳刺激"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "圣诞只是背景",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 8.2,
+    "imdb_votes": 1050973,
+    "list_count": 12
+  },
+  {
+    "rank": 3,
+    "title": "Gremlins",
+    "year": 1984,
+    "imdb_id": "tt0087363",
+    "who": [
+      "和朋友",
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "心跳刺激",
+      "笑到停不下"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.3,
+    "imdb_votes": 282502,
+    "list_count": 11
+  },
+  {
+    "rank": 4,
+    "title": "The Muppet Christmas Carol",
+    "year": 1992,
+    "imdb_id": "tt0104940",
+    "who": [
+      "和家人（有小孩）",
+      "和朋友"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.8,
+    "imdb_votes": 86886,
+    "list_count": 10
+  },
+  {
+    "rank": 5,
+    "title": "The Nightmare Before Christmas",
+    "year": 1993,
+    "imdb_id": "tt0107688",
+    "who": [
+      "和家人（有小孩）",
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": true,
+    "non_english": false,
+    "imdb_rating": 7.9,
+    "imdb_votes": 423327,
+    "list_count": 10
+  },
+  {
+    "rank": 6,
+    "title": "A Christmas Story",
+    "year": 1983,
+    "imdb_id": "tt0085334",
+    "who": [
+      "和家人（有小孩）",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.9,
+    "imdb_votes": 182513,
+    "list_count": 10
+  },
+  {
+    "rank": 7,
+    "title": "Elf",
+    "year": 2003,
+    "imdb_id": "tt0319343",
+    "who": [
+      "和家人（有小孩）",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.1,
+    "imdb_votes": 357767,
+    "list_count": 10
+  },
+  {
+    "rank": 8,
+    "title": "Meet Me in St. Louis",
+    "year": 1944,
+    "imdb_id": "tt0037059",
+    "who": [
+      "和家人（有小孩）",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.5,
+    "imdb_votes": 32073,
+    "list_count": 10
+  },
+  {
+    "rank": 9,
+    "title": "Carol",
+    "year": 2015,
+    "imdb_id": "tt2402927",
+    "who": [
+      "和对象",
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.3,
+    "imdb_votes": 156330,
+    "list_count": 9
+  },
+  {
+    "rank": 10,
+    "title": "Miracle on 34th Street",
+    "year": 1947,
+    "imdb_id": "tt0039628",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.9,
+    "imdb_votes": 61572,
+    "list_count": 9
+  },
+  {
+    "rank": 11,
+    "title": "Bad Santa",
+    "year": 2003,
+    "imdb_id": "tt0307987",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7,
+    "imdb_votes": 171176,
+    "list_count": 9
+  },
+  {
+    "rank": 12,
+    "title": "Home Alone",
+    "year": 1990,
+    "imdb_id": "tt0099785",
+    "who": [
+      "和家人（有小孩）",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.8,
+    "imdb_votes": 771305,
+    "list_count": 9
+  },
+  {
+    "rank": 13,
+    "title": "Love Actually",
+    "year": 2003,
+    "imdb_id": "tt0314331",
+    "who": [
+      "和对象",
+      "和朋友"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.5,
+    "imdb_votes": 592569,
+    "list_count": 9
+  },
+  {
+    "rank": 14,
+    "title": "The Shop Around the Corner",
+    "year": 1940,
+    "imdb_id": "tt0033045",
+    "who": [
+      "和对象",
+      "一个人"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 8,
+    "imdb_votes": 46142,
+    "list_count": 8
+  },
+  {
+    "rank": 15,
+    "title": "Edward Scissorhands",
+    "year": 1990,
+    "imdb_id": "tt0099487",
+    "who": [
+      "和对象",
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸",
+      "暖心治愈"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.8,
+    "imdb_votes": 576321,
+    "list_count": 8
+  },
+  {
+    "rank": 16,
+    "title": "National Lampoon's Christmas Vacation",
+    "year": 1989,
+    "imdb_id": "tt0097958",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.5,
+    "imdb_votes": 254825,
+    "list_count": 8
+  },
+  {
+    "rank": 17,
+    "title": "Black Christmas",
+    "year": 1974,
+    "imdb_id": "tt0071222",
+    "who": [
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "心跳刺激"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.1,
+    "imdb_votes": 58410,
+    "list_count": 8
+  },
+  {
+    "rank": 18,
+    "title": "Tangerine",
+    "year": 2015,
+    "imdb_id": "tt3824458",
+    "who": [
+      "一个人",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下",
+      "有点心酸"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.1,
+    "imdb_votes": 44126,
+    "list_count": 7
+  },
+  {
+    "rank": 19,
+    "title": "Scrooged",
+    "year": 1988,
+    "imdb_id": "tt0096061",
+    "who": [
+      "和朋友",
+      "和对象"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.9,
+    "imdb_votes": 132403,
+    "list_count": 7
+  },
+  {
+    "rank": 20,
+    "title": "Kiss Kiss Bang Bang",
+    "year": 2005,
+    "imdb_id": "tt0373469",
+    "who": [
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "笑到停不下",
+      "心跳刺激"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "圣诞只是背景",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.4,
+    "imdb_votes": 253148,
+    "list_count": 7
+  },
+  {
+    "rank": 21,
+    "title": "Batman Returns",
+    "year": 1992,
+    "imdb_id": "tt0103776",
+    "who": [
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "心跳刺激"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.1,
+    "imdb_votes": 355911,
+    "list_count": 7
+  },
+  {
+    "rank": 22,
+    "title": "White Christmas",
+    "year": 1954,
+    "imdb_id": "tt0047673",
+    "who": [
+      "和家人（有小孩）",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.6,
+    "imdb_votes": 58938,
+    "list_count": 7
+  },
+  {
+    "rank": 23,
+    "title": "Trading Places",
+    "year": 1983,
+    "imdb_id": "tt0086465",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "圣诞只是背景",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.5,
+    "imdb_votes": 187018,
+    "list_count": 7
+  },
+  {
+    "rank": 24,
+    "title": "The Apartment",
+    "year": 1960,
+    "imdb_id": "tt0053604",
+    "who": [
+      "一个人",
+      "和对象"
+    ],
+    "mood": [
+      "有点心酸",
+      "笑到停不下"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 8.3,
+    "imdb_votes": 225618,
+    "list_count": 6
+  },
+  {
+    "rank": 25,
+    "title": "The Holdovers",
+    "year": 2023,
+    "imdb_id": "tt14849194",
+    "who": [
+      "一个人",
+      "和对象"
+    ],
+    "mood": [
+      "有点心酸",
+      "暖心治愈"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.9,
+    "imdb_votes": 280304,
+    "list_count": 6
+  },
+  {
+    "rank": 26,
+    "title": "Christmas in Connecticut",
+    "year": 1945,
+    "imdb_id": "tt0037595",
+    "who": [
+      "和对象",
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.3,
+    "imdb_votes": 14483,
+    "list_count": 6
+  },
+  {
+    "rank": 27,
+    "title": "Rare Exports: A Christmas Tale",
+    "year": 2010,
+    "imdb_id": "tt1401143",
+    "who": [
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "心跳刺激",
+      "笑到停不下"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 6.6,
+    "imdb_votes": 36223,
+    "list_count": 6
+  },
+  {
+    "rank": 28,
+    "title": "The Holiday",
+    "year": 2006,
+    "imdb_id": "tt0457939",
+    "who": [
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7,
+    "imdb_votes": 379477,
+    "list_count": 6
+  },
+  {
+    "rank": 29,
+    "title": "A Christmas Carol",
+    "year": 1951,
+    "imdb_id": "tt0044008",
+    "who": [
+      "和家人（有小孩）",
+      "一个人"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 8,
+    "imdb_votes": 30163,
+    "list_count": 5
+  },
+  {
+    "rank": 30,
+    "title": "Holiday Inn",
+    "year": 1942,
+    "imdb_id": "tt0034862",
+    "who": [
+      "和家人（有小孩）",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.3,
+    "imdb_votes": 20203,
+    "list_count": 5
+  },
+  {
+    "rank": 31,
+    "title": "A Christmas Tale",
+    "year": 2008,
+    "imdb_id": "tt0993789",
+    "who": [
+      "一个人",
+      "和对象"
+    ],
+    "mood": [
+      "有点心酸",
+      "笑到停不下"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 6.9,
+    "imdb_votes": 8051,
+    "list_count": 5
+  },
+  {
+    "rank": 32,
+    "title": "While You Were Sleeping",
+    "year": 1995,
+    "imdb_id": "tt0114924",
+    "who": [
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.8,
+    "imdb_votes": 131351,
+    "list_count": 5
+  },
+  {
+    "rank": 33,
+    "title": "The Santa Clause",
+    "year": 1994,
+    "imdb_id": "tt0111070",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.6,
+    "imdb_votes": 151677,
+    "list_count": 5
+  },
+  {
+    "rank": 34,
+    "title": "Klaus",
+    "year": 2019,
+    "imdb_id": "tt4729430",
+    "who": [
+      "和家人（有小孩）",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": true,
+    "non_english": false,
+    "imdb_rating": 8.2,
+    "imdb_votes": 249628,
+    "list_count": 4
+  },
+  {
+    "rank": 35,
+    "title": "Little Women",
+    "year": 1994,
+    "imdb_id": "tt0110367",
+    "who": [
+      "和家人（有小孩）",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.3,
+    "imdb_votes": 70624,
+    "list_count": 4
+  },
+  {
+    "rank": 36,
+    "title": "Remember the Night",
+    "year": 1939,
+    "imdb_id": "tt0032981",
+    "who": [
+      "和对象",
+      "一个人"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.5,
+    "imdb_votes": 8910,
+    "list_count": 4
+  },
+  {
+    "rank": 37,
+    "title": "Metropolitan",
+    "year": 1990,
+    "imdb_id": "tt0100142",
+    "who": [
+      "一个人",
+      "和对象"
+    ],
+    "mood": [
+      "笑到停不下",
+      "有点心酸"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "圣诞只是背景",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.2,
+    "imdb_votes": 14065,
+    "list_count": 4
+  },
+  {
+    "rank": 38,
+    "title": "The Polar Express",
+    "year": 2004,
+    "imdb_id": "tt0338348",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": true,
+    "non_english": false,
+    "imdb_rating": 6.6,
+    "imdb_votes": 279753,
+    "list_count": 4
+  },
+  {
+    "rank": 39,
+    "title": "The Family Stone",
+    "year": 2005,
+    "imdb_id": "tt0356680",
+    "who": [
+      "和对象"
+    ],
+    "mood": [
+      "有点心酸",
+      "笑到停不下"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.3,
+    "imdb_votes": 93818,
+    "list_count": 4
+  },
+  {
+    "rank": 40,
+    "title": "Fanny and Alexander",
+    "year": 1982,
+    "imdb_id": "tt0083922",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 8.1,
+    "imdb_votes": 72460,
+    "list_count": 3
+  },
+  {
+    "rank": 41,
+    "title": "Tokyo Godfathers",
+    "year": 2003,
+    "imdb_id": "tt0388473",
+    "who": [
+      "一个人",
+      "和朋友"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": true,
+    "non_english": true,
+    "imdb_rating": 7.8,
+    "imdb_votes": 56961,
+    "list_count": 3
+  },
+  {
+    "rank": 42,
+    "title": "Little Women",
+    "year": 2019,
+    "imdb_id": "tt3281548",
+    "who": [
+      "和对象",
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.7,
+    "imdb_votes": 292650,
+    "list_count": 3
+  },
+  {
+    "rank": 43,
+    "title": "Arthur Christmas",
+    "year": 2011,
+    "imdb_id": "tt1430607",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": true,
+    "non_english": false,
+    "imdb_rating": 7.1,
+    "imdb_votes": 75671,
+    "list_count": 3
+  },
+  {
+    "rank": 44,
+    "title": "Eyes Wide Shut",
+    "year": 1999,
+    "imdb_id": "tt0120663",
+    "who": [
+      "一个人",
+      "和对象"
+    ],
+    "mood": [
+      "心跳刺激",
+      "有点心酸"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "圣诞只是背景",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.5,
+    "imdb_votes": 448974,
+    "list_count": 3
+  },
+  {
+    "rank": 45,
+    "title": "The Best Man Holiday",
+    "year": 2013,
+    "imdb_id": "tt2083355",
+    "who": [
+      "和朋友",
+      "和对象"
+    ],
+    "mood": [
+      "笑到停不下",
+      "有点心酸"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.6,
+    "imdb_votes": 18161,
+    "list_count": 3
+  },
+  {
+    "rank": 46,
+    "title": "Joyeux Noel",
+    "year": 2005,
+    "imdb_id": "tt0424205",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸",
+      "暖心治愈"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 7.6,
+    "imdb_votes": 34915,
+    "list_count": 3
+  },
+  {
+    "rank": 47,
+    "title": "The Bishop's Wife",
+    "year": 1947,
+    "imdb_id": "tt0039190",
+    "who": [
+      "和家人（有小孩）",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.6,
+    "imdb_votes": 24728,
+    "list_count": 3
+  },
+  {
+    "rank": 48,
+    "title": "Krampus",
+    "year": 2015,
+    "imdb_id": "tt3850590",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "心跳刺激",
+      "笑到停不下"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.2,
+    "imdb_votes": 99277,
+    "list_count": 3
+  },
+  {
+    "rank": 49,
+    "title": "Christmas Evil",
+    "year": 1980,
+    "imdb_id": "tt0081793",
+    "who": [
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "心跳刺激"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.6,
+    "imdb_votes": 10247,
+    "list_count": 3
+  },
+  {
+    "rank": 50,
+    "title": "The Preacher's Wife",
+    "year": 1996,
+    "imdb_id": "tt0117372",
+    "who": [
+      "和家人（有小孩）",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.8,
+    "imdb_votes": 15592,
+    "list_count": 3
+  },
+  {
+    "rank": 51,
+    "title": "Happy Christmas",
+    "year": 2014,
+    "imdb_id": "tt2955096",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸",
+      "笑到停不下"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.3,
+    "imdb_votes": 9622,
+    "list_count": 3
+  },
+  {
+    "rank": 52,
+    "title": "8 Women",
+    "year": 2002,
+    "imdb_id": "tt0283832",
+    "who": [
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "笑到停不下",
+      "心跳刺激"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 7,
+    "imdb_votes": 35288,
+    "list_count": 2
+  },
+  {
+    "rank": 53,
+    "title": "Happiest Season",
+    "year": 2020,
+    "imdb_id": "tt8522006",
+    "who": [
+      "和对象",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.6,
+    "imdb_votes": 54569,
+    "list_count": 2
+  },
+  {
+    "rank": 54,
+    "title": "Christmas, Again",
+    "year": 2014,
+    "imdb_id": "tt3894188",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.7,
+    "imdb_votes": 1589,
+    "list_count": 2
+  },
+  {
+    "rank": 55,
+    "title": "It Happened on Fifth Avenue",
+    "year": 1947,
+    "imdb_id": "tt0039502",
+    "who": [
+      "和家人（有小孩）",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.6,
+    "imdb_votes": 8198,
+    "list_count": 2
+  },
+  {
+    "rank": 56,
+    "title": "You've Got Mail",
+    "year": 1998,
+    "imdb_id": "tt0128853",
+    "who": [
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.8,
+    "imdb_votes": 251626,
+    "list_count": 2
+  },
+  {
+    "rank": 57,
+    "title": "About a Boy",
+    "year": 2002,
+    "imdb_id": "tt0276751",
+    "who": [
+      "一个人",
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.1,
+    "imdb_votes": 200909,
+    "list_count": 2
+  },
+  {
+    "rank": 58,
+    "title": "Christmas Eve in Miller's Point",
+    "year": 2024,
+    "imdb_id": "tt25052668",
+    "who": [
+      "一个人",
+      "和朋友"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.4,
+    "imdb_votes": 2967,
+    "list_count": 2
+  },
+  {
+    "rank": 59,
+    "title": "The Long Kiss Goodnight",
+    "year": 1996,
+    "imdb_id": "tt0116908",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "心跳刺激"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.8,
+    "imdb_votes": 94930,
+    "list_count": 2
+  },
+  {
+    "rank": 60,
+    "title": "Silent Night, Deadly Night",
+    "year": 1984,
+    "imdb_id": "tt0088117",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "心跳刺激"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.8,
+    "imdb_votes": 23269,
+    "list_count": 2
+  },
+  {
+    "rank": 61,
+    "title": "A Very Harold & Kumar Christmas",
+    "year": 2011,
+    "imdb_id": "tt1268799",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.2,
+    "imdb_votes": 76364,
+    "list_count": 2
+  },
+  {
+    "rank": 62,
+    "title": "The Silent Partner",
+    "year": 1978,
+    "imdb_id": "tt0078269",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "心跳刺激"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.4,
+    "imdb_votes": 9785,
+    "list_count": 2
+  },
+  {
+    "rank": 63,
+    "title": "Lethal Weapon",
+    "year": 1987,
+    "imdb_id": "tt0093409",
+    "who": [
+      "和朋友",
+      "一个人"
+    ],
+    "mood": [
+      "心跳刺激"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "圣诞只是背景",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.6,
+    "imdb_votes": 301301,
+    "list_count": 2
+  },
+  {
+    "rank": 64,
+    "title": "Last Holiday",
+    "year": 2006,
+    "imdb_id": "tt0408985",
+    "who": [
+      "和对象",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.7,
+    "imdb_votes": 44288,
+    "list_count": 2
+  },
+  {
+    "rank": 65,
+    "title": "A Christmas Carol",
+    "year": 1984,
+    "imdb_id": "tt0087056",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.8,
+    "imdb_votes": 22885,
+    "list_count": 2
+  },
+  {
+    "rank": 66,
+    "title": "Brazil",
+    "year": 1985,
+    "imdb_id": "tt0088846",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸",
+      "笑到停不下"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "圣诞只是背景",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.8,
+    "imdb_votes": 224684,
+    "list_count": 2
+  },
+  {
+    "rank": 67,
+    "title": "Scrooge",
+    "year": 1970,
+    "imdb_id": "tt0066344",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.5,
+    "imdb_votes": 14564,
+    "list_count": 2
+  },
+  {
+    "rank": 68,
+    "title": "Home Alone 2: Lost in New York",
+    "year": 1992,
+    "imdb_id": "tt0104431",
+    "who": [
+      "和家人（有小孩）",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.9,
+    "imdb_votes": 471334,
+    "list_count": 2
+  },
+  {
+    "rank": 69,
+    "title": "Jingle All the Way",
+    "year": 1996,
+    "imdb_id": "tt0116705",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.8,
+    "imdb_votes": 135324,
+    "list_count": 2
+  },
+  {
+    "rank": 70,
+    "title": "The Christmas Chronicles",
+    "year": 2018,
+    "imdb_id": "tt2990140",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7,
+    "imdb_votes": 97370,
+    "list_count": 2
+  },
+  {
+    "rank": 71,
+    "title": "How the Grinch Stole Christmas",
+    "year": 2000,
+    "imdb_id": "tt0170016",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.4,
+    "imdb_votes": 343219,
+    "list_count": 2
+  },
+  {
+    "rank": 72,
+    "title": "The Night Before",
+    "year": 2015,
+    "imdb_id": "tt3530002",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.4,
+    "imdb_votes": 92170,
+    "list_count": null
+  },
+  {
+    "rank": 73,
+    "title": "Miracle on 34th Street",
+    "year": 1994,
+    "imdb_id": "tt0110527",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.7,
+    "imdb_votes": 53336,
+    "list_count": null
+  },
+  {
+    "rank": 74,
+    "title": "Single All the Way",
+    "year": 2021,
+    "imdb_id": "tt14315756",
+    "who": [
+      "和对象",
+      "和朋友"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.2,
+    "imdb_votes": 22528,
+    "list_count": null
+  },
+  {
+    "rank": 75,
+    "title": "Office Christmas Party",
+    "year": 2016,
+    "imdb_id": "tt1711525",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.9,
+    "imdb_votes": 96363,
+    "list_count": null
+  },
+  {
+    "rank": 76,
+    "title": "Last Christmas",
+    "year": 2019,
+    "imdb_id": "tt8623904",
+    "who": [
+      "和对象"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.5,
+    "imdb_votes": 110098,
+    "list_count": null
+  },
+  {
+    "rank": 77,
+    "title": "Spirited",
+    "year": 2022,
+    "imdb_id": "tt10999120",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.6,
+    "imdb_votes": 61712,
+    "list_count": null
+  },
+  {
+    "rank": 78,
+    "title": "Love Hard",
+    "year": 2021,
+    "imdb_id": "tt10752004",
+    "who": [
+      "和对象"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.3,
+    "imdb_votes": 70800,
+    "list_count": null
+  },
+  {
+    "rank": 79,
+    "title": "Violent Night",
+    "year": 2022,
+    "imdb_id": "tt12003946",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "心跳刺激",
+      "笑到停不下"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.7,
+    "imdb_votes": 128434,
+    "list_count": null
+  },
+  {
+    "rank": 80,
+    "title": "A Christmas Carol",
+    "year": 2009,
+    "imdb_id": "tt1067106",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈",
+      "心跳刺激"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": true,
+    "non_english": false,
+    "imdb_rating": 6.8,
+    "imdb_votes": 144590,
+    "list_count": null
+  },
+  {
+    "rank": 81,
+    "title": "The Grinch",
+    "year": 2018,
+    "imdb_id": "tt2709692",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": true,
+    "non_english": false,
+    "imdb_rating": 6.4,
+    "imdb_votes": 120005,
+    "list_count": null
+  },
+  {
+    "rank": 82,
+    "title": "Four Christmases",
+    "year": 2008,
+    "imdb_id": "tt0369436",
+    "who": [
+      "和对象"
+    ],
+    "mood": [
+      "笑到停不下"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.8,
+    "imdb_votes": 91774,
+    "list_count": null
+  },
+  {
+    "rank": 83,
+    "title": "The Santa Clause 2",
+    "year": 2002,
+    "imdb_id": "tt0304669",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 5.8,
+    "imdb_votes": 71800,
+    "list_count": null
+  },
+  {
+    "rank": 84,
+    "title": "Jingle Jangle: A Christmas Journey",
+    "year": 2020,
+    "imdb_id": "tt7736496",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.4,
+    "imdb_votes": 22605,
+    "list_count": 1
+  },
+  {
+    "rank": 85,
+    "title": "Comfort and Joy",
+    "year": 1984,
+    "imdb_id": "tt0087072",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "笑到停不下",
+      "有点心酸"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.6,
+    "imdb_votes": 2689,
+    "list_count": 1
+  },
+  {
+    "rank": 86,
+    "title": "Better Watch Out",
+    "year": 2016,
+    "imdb_id": "tt4443658",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "心跳刺激",
+      "笑到停不下"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.5,
+    "imdb_votes": 54567,
+    "list_count": 1
+  },
+  {
+    "rank": 87,
+    "title": "Spoiler Alert",
+    "year": 2022,
+    "imdb_id": "tt7775720",
+    "who": [
+      "和对象",
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.4,
+    "imdb_votes": 10131,
+    "list_count": 1
+  },
+  {
+    "rank": 88,
+    "title": "3 Godfathers",
+    "year": 1948,
+    "imdb_id": "tt0040064",
+    "who": [
+      "和家人（有小孩）",
+      "一个人"
+    ],
+    "mood": [
+      "暖心治愈",
+      "有点心酸"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7,
+    "imdb_votes": 11915,
+    "list_count": 1
+  },
+  {
+    "rank": 89,
+    "title": "The Man Who Invented Christmas",
+    "year": 2017,
+    "imdb_id": "tt6225520",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.1,
+    "imdb_votes": 22927,
+    "list_count": 1
+  },
+  {
+    "rank": 90,
+    "title": "The Chronicles of Narnia: The Lion, the Witch and the Wardrobe",
+    "year": 2005,
+    "imdb_id": "tt0363771",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈",
+      "心跳刺激"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "大众爆米花",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.9,
+    "imdb_votes": 467115,
+    "list_count": 1
+  },
+  {
+    "rank": 91,
+    "title": "A Christmas Story Christmas",
+    "year": 2022,
+    "imdb_id": "tt17220704",
+    "who": [
+      "和家人（有小孩）",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下",
+      "暖心治愈"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.7,
+    "imdb_votes": 22348,
+    "list_count": 1
+  },
+  {
+    "rank": 92,
+    "title": "The Umbrellas of Cherbourg",
+    "year": 1964,
+    "imdb_id": "tt0058450",
+    "who": [
+      "和对象",
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "圣诞只是背景",
+    "kid_safe": false,
+    "era": "1970前",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 7.8,
+    "imdb_votes": 36110,
+    "list_count": 1
+  },
+  {
+    "rank": 93,
+    "title": "Sundays and Cybele",
+    "year": 1962,
+    "imdb_id": "tt0055910",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970前",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 7.7,
+    "imdb_votes": 5211,
+    "list_count": null
+  },
+  {
+    "rank": 94,
+    "title": "Plácido",
+    "year": 1961,
+    "imdb_id": "tt0055310",
+    "who": [
+      "一个人",
+      "和朋友"
+    ],
+    "mood": [
+      "笑到停不下",
+      "有点心酸"
+    ],
+    "mood_primary": "笑到停不下",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970前",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 7.8,
+    "imdb_votes": 4324,
+    "list_count": null
+  },
+  {
+    "rank": 95,
+    "title": "The Bells of St. Mary's",
+    "year": 1945,
+    "imdb_id": "tt0037536",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": true,
+    "era": "1970前",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.2,
+    "imdb_votes": 10869,
+    "list_count": null
+  },
+  {
+    "rank": 96,
+    "title": "All That Heaven Allows",
+    "year": 1955,
+    "imdb_id": "tt0047811",
+    "who": [
+      "一个人",
+      "和对象"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "有节日氛围就行",
+    "kid_safe": false,
+    "era": "1970前",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 7.6,
+    "imdb_votes": 19097,
+    "list_count": null
+  },
+  {
+    "rank": 97,
+    "title": "The Day of the Beast",
+    "year": 1995,
+    "imdb_id": "tt0112922",
+    "who": [
+      "和朋友"
+    ],
+    "mood": [
+      "心跳刺激",
+      "笑到停不下"
+    ],
+    "mood_primary": "心跳刺激",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 7.3,
+    "imdb_votes": 25443,
+    "list_count": null
+  },
+  {
+    "rank": 98,
+    "title": "Will It Snow for Christmas?",
+    "year": 1996,
+    "imdb_id": "tt0118201",
+    "who": [
+      "一个人"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 7,
+    "imdb_votes": 946,
+    "list_count": null
+  },
+  {
+    "rank": 99,
+    "title": "Regalo di Natale",
+    "year": 1986,
+    "imdb_id": "tt0091837",
+    "who": [
+      "一个人",
+      "和朋友"
+    ],
+    "mood": [
+      "有点心酸"
+    ],
+    "mood_primary": "有点心酸",
+    "christmas_level": "越浓越好",
+    "kid_safe": false,
+    "era": "1970-1999",
+    "taste": "文艺烧脑的",
+    "animation": false,
+    "non_english": true,
+    "imdb_rating": 7.6,
+    "imdb_votes": 1985,
+    "list_count": null
+  },
+  {
+    "rank": 100,
+    "title": "Millions",
+    "year": 2004,
+    "imdb_id": "tt0366777",
+    "who": [
+      "和家人（有小孩）"
+    ],
+    "mood": [
+      "暖心治愈",
+      "笑到停不下"
+    ],
+    "mood_primary": "暖心治愈",
+    "christmas_level": "越浓越好",
+    "kid_safe": true,
+    "era": "2000后",
+    "taste": "有口碑不烧脑",
+    "animation": false,
+    "non_english": false,
+    "imdb_rating": 6.8,
+    "imdb_votes": 27475,
+    "list_count": null
+  }
+]
