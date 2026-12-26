@@ -69,10 +69,9 @@ export interface ChristmasCopy {
 
 const COPY_ZH: ChristmasCopy = {
   topic: {
-    title: "今晚看哪部圣诞电影？",
-    excerpt: "5 个问题，从 100 部圣诞电影里挑一部。",
-    description:
-      "回答 5 个关于同行对象、情绪、圣诞浓度、年代与口味的问题，从 100 部圣诞电影中为今晚挑出一部；支持返回修改，也可以按片单热度加权「换一部」。",
+    title: "圣诞电影推荐",
+    excerpt: "我们准备了 100 部圣诞电影和 5 个问题。",
+    description: "我们准备了 100 部圣诞电影和 5 个问题。",
   },
   quiz: {
     progressLabel: "进度",
@@ -106,11 +105,9 @@ const COPY_ZH: ChristmasCopy = {
 
 const COPY_EN: ChristmasCopy = {
   topic: {
-    title: "Which Christmas film should we watch tonight?",
-    excerpt:
-      "Six questions. One hundred Christmas films. One pick made for tonight.",
-    description:
-      "Answer six questions about company, mood, festive spirit, era and taste to get one Christmas film recommendation from 100 films, with rerolls weighted by list appearances.",
+    title: "Christmas Movie Recommendations",
+    excerpt: "We've prepared 100 Christmas movies and 5 questions.",
+    description: "We've prepared 100 Christmas movies and 5 questions.",
   },
   quiz: {
     progressLabel: "Progress",
@@ -143,7 +140,7 @@ const COPY_EN: ChristmasCopy = {
 };
 
 const QUESTION_PROMPTS_ZH = [
-  "今晚和谁一起看？",
+  "和谁一起看？",
   "想要什么感觉？",
   "圣诞味要多浓？",
   "新片还是老片？",
@@ -151,7 +148,7 @@ const QUESTION_PROMPTS_ZH = [
 ] as const;
 
 const QUESTION_PROMPTS_EN = [
-  "Who's watching tonight?",
+  "Who's watching?",
   "What are you in the mood for?",
   "How Christmassy should it feel?",
   "New or classic?",

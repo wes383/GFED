@@ -13,8 +13,8 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: "2026-12-24",
     tag: { zh: "专题", en: "Topics" },
     title: {
-      zh: "新专题：今晚看哪部圣诞电影？",
-      en: "New topic: Which Christmas film should we watch tonight?",
+      zh: "新专题：圣诞电影推荐",
+      en: "New topic: Christmas Movie Recommendations",
     },
     items: {
       zh: [],

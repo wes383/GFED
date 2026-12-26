@@ -109,7 +109,7 @@ describe("Christmas quiz questions", () => {
       "taste",
     ]);
     expect(questions.map((question) => question.prompt)).toEqual([
-      "今晚和谁一起看？",
+      "和谁一起看？",
       "想要什么感觉？",
       "圣诞味要多浓？",
       "新片还是老片？",
