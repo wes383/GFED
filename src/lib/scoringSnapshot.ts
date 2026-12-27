@@ -13,7 +13,6 @@ import type { Locale } from "./prefs";
 export interface ScoringSnapshotCopy {
   title: string;
   edition: string;
-  intro: string;
   aboutLink: string;
   scoreTitle: string;
   scoreLead: string;
@@ -77,7 +76,6 @@ export const SCORING_SNAPSHOT_2026_12_16: ScoringSnapshot = {
     zh: {
       title: "GFED 评分算法快照",
       edition: "2026-12-16 版",
-      intro: "本页固定记录 GFED 评分算法在 2026-12-16 时的说明与参数，供最佳处女作专题（数据收集于 2026-12-17）引用。本页内容不随后续调整变化。",
       aboutLink: "查看关于页的当前算法 →",
       scoreTitle: "评分算法",
       scoreLead: "GFED 综合评分为 0–100 分。观众与影评人的原始权重为 40% / 30%（4:3），归一化后约为观众 57%、影评人 43%，构成基础分；某个维度没有数据时，按其余维度归一。荣誉分作为加分项，最高加 8 分，总分封顶 100。",
@@ -121,7 +119,6 @@ export const SCORING_SNAPSHOT_2026_12_16: ScoringSnapshot = {
     en: {
       title: "GFED scoring snapshot",
       edition: "2026-12-16 edition",
-      intro: "This page records the GFED scoring algorithm, its description and weights, as it stood on 2026-12-16. It is the version referenced by the Best Directorial Debut topic (data collected on 2026-12-17). Nothing here changes with later updates.",
       aboutLink: "See the current algorithm on the About page →",
       scoreTitle: "How the score works",
       scoreLead: "The GFED score runs from 0 to 100. Audience and critics carry raw weights of 40% / 30% (a 4:3 ratio); after normalisation they form the base score at roughly 57% audience and 43% critics. If one side is missing, the base is re-weighted to the remaining side. Honours add a bonus of up to 8 points, and the total is capped at 100.",

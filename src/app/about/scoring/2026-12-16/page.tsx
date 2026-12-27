@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const c = SNAPSHOT.copy[locale];
   return {
     title: `${c.title} · ${c.edition}`,
-    description: c.intro,
+    description: c.scoreLead,
     alternates: { canonical: SNAPSHOT_PATH },
   };
 }
@@ -119,10 +119,7 @@ export default async function ScoringSnapshotPage() {
         <p className="mt-2 text-[12px] leading-relaxed tabular-nums text-text-quaternary">
           {c.edition}
         </p>
-        <p className="mt-4 text-[13.5px] leading-[1.75] text-text-secondary">
-          {c.intro}
-        </p>
-        <p className="mt-3 text-[12.5px] leading-relaxed">
+        <p className="mt-4 text-[12.5px] leading-relaxed">
           <Link
             href="/about"
             className="rounded-[2px] text-text-secondary underline underline-offset-2 outline-none transition-colors duration-150 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand"
