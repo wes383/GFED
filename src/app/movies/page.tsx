@@ -130,9 +130,6 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
           <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
             {t.moviesFilter.title}
           </h1>
-          <p className="mt-2 text-[13px] text-text-tertiary">
-            {t.moviesFilter.subtitle}
-          </p>
         </header>
 
         <MovieFilterPanel
