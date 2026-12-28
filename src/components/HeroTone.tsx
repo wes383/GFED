@@ -25,6 +25,7 @@ const TONE_SIDE: Record<string, "left" | "right"> = {
   lists: "left",
   topics: "left",
   search: "right",
+  menu: "right",
   theme: "right",
   locale: "right",
 };

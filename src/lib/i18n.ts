@@ -12,9 +12,11 @@ const zh = {
     awards: "奖项",
     topics: "专题",
     about: "关于",
+    menu: "菜单",
   },
   common: {
     skip: "跳到主要内容",
+    close: "关闭",
     prev: "上一页",
     next: "下一页",
     pageOf: "第 {page} / {total} 页",
@@ -360,9 +362,11 @@ const en: Dictionary = {
     awards: "Awards",
     topics: "Topics",
     about: "About",
+    menu: "Menu",
   },
   common: {
     skip: "Skip to content",
+    close: "Close",
     prev: "Previous",
     next: "Next",
     pageOf: "Page {page} of {total}",

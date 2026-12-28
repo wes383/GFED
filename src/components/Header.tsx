@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getI18n } from "@/lib/i18n";
+import HeaderMenu from "./HeaderMenu";
 import HeaderNav from "./HeaderNav";
 import HeaderSearch from "./HeaderSearch";
 import LocaleSwitch from "./LocaleSwitch";
@@ -21,26 +22,28 @@ export default async function Header() {
             GFED
           </Link>
 
-          <HeaderNav
-            label={t.nav.primary}
-            items={[
-              {
-                href: "/awards",
-                label: t.nav.awards,
-                toneRegion: "awards",
-              },
-              {
-                href: "/lists",
-                label: t.nav.lists,
-                toneRegion: "lists",
-              },
-              {
-                href: "/topics",
-                label: t.nav.topics,
-                toneRegion: "topics",
-              },
-            ]}
-          />
+          <div className="hidden sm:block">
+            <HeaderNav
+              label={t.nav.primary}
+              items={[
+                {
+                  href: "/awards",
+                  label: t.nav.awards,
+                  toneRegion: "awards",
+                },
+                {
+                  href: "/lists",
+                  label: t.nav.lists,
+                  toneRegion: "lists",
+                },
+                {
+                  href: "/topics",
+                  label: t.nav.topics,
+                  toneRegion: "topics",
+                },
+              ]}
+            />
+          </div>
         </div>
 
         <div
@@ -52,12 +55,25 @@ export default async function Header() {
             label={t.nav.search}
             cancelLabel={t.search.cancel}
           />
-          <div data-tone-region="theme" className="flex">
+          <div data-tone-region="theme" className="hidden sm:flex">
             <ThemeSwitch label={t.prefs.theme} />
           </div>
-          <div data-tone-region="locale" className="flex">
+          <div data-tone-region="locale" className="hidden sm:flex">
             <LocaleSwitch locale={locale} label={t.prefs.language} />
           </div>
+          <HeaderMenu
+            locale={locale}
+            label={t.nav.menu}
+            closeLabel={t.common.close}
+            themeLabel={t.prefs.theme}
+            languageLabel={t.prefs.language}
+            items={[
+              { href: "/awards", label: t.nav.awards },
+              { href: "/lists", label: t.nav.lists },
+              { href: "/topics", label: t.nav.topics },
+              { href: "/about", label: t.nav.about },
+            ]}
+          />
         </div>
       </div>
     </header>

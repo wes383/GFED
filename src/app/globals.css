@@ -645,10 +645,11 @@ body:has([data-hero-backdrop]) header [role="search"] button[data-search-cancel]
 }
 
 /* On phones the expanded search takes over the bar: the left links and the
-   theme/language controls step aside so the field can use the full shell width
-   without painting an opaque backdrop over hero artwork. */
+   menu/theme/language controls step aside so the field can use the full shell
+   width without painting an opaque backdrop over hero artwork. */
 @media (max-width: 639px) {
   header:has([role="search"]) [data-header-left],
+  header:has([role="search"]) [data-header-menu],
   header:has([role="search"]) [data-tone-region="theme"],
   header:has([role="search"]) [data-tone-region="locale"] {
     display: none;
