@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRightIcon, MenuIcon, XIcon } from "lucide-react";
+import { ChevronRightIcon, MenuIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, useEffect, useState } from "react";
@@ -59,7 +59,7 @@ export default function HeaderMenu({
             size="icon-sm"
             aria-label={label}
             title={label}
-            className="size-10 rounded-xl"
+            className="size-10 rounded-xl aria-expanded:bg-transparent aria-expanded:text-text-secondary"
           >
             <MenuIcon className="size-4" aria-hidden />
           </Button>
@@ -84,7 +84,37 @@ export default function HeaderMenu({
                   aria-label={closeLabel}
                   className="size-10 rounded-xl"
                 >
-                  <XIcon className="size-4" aria-hidden />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2.25}
+                    strokeLinecap="round"
+                    aria-hidden
+                    className="size-4"
+                  >
+                    <g transform="translate(12 6)">
+                      <line
+                        x1={-8}
+                        x2={8}
+                        className="menu-close-line menu-close-top"
+                      />
+                    </g>
+                    <g transform="translate(12 12)">
+                      <line
+                        x1={-8}
+                        x2={8}
+                        className="menu-close-line menu-close-mid"
+                      />
+                    </g>
+                    <g transform="translate(12 18)">
+                      <line
+                        x1={-8}
+                        x2={8}
+                        className="menu-close-line menu-close-bottom"
+                      />
+                    </g>
+                  </svg>
                 </Button>
               </Dialog.Close>
             </div>

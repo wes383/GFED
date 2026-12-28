@@ -701,6 +701,79 @@ body:has([data-hero-backdrop]) header [role="search"] button[data-search-cancel]
   }
 }
 
+/* Hamburger-to-X morph on the close button, aligned 1:1 with the trigger icon.
+   Lines sit inside translated <g> groups so (0, 0) is each line's midpoint. */
+.menu-close-top {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-close-mid {
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+.menu-close-bottom {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@keyframes menu-close-top-in {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(6px) rotate(45deg);
+  }
+}
+
+@keyframes menu-close-top-out {
+  from {
+    transform: translateY(6px) rotate(45deg);
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes menu-close-mid-in {
+  from {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+@keyframes menu-close-mid-out {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes menu-close-bottom-in {
+  from {
+    transform: translateY(0) rotate(0deg);
+  }
+  to {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+}
+
+@keyframes menu-close-bottom-out {
+  from {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .header-menu-surface[data-state="open"] {
     animation: header-menu-fade-in 240ms ease-out both;
@@ -709,6 +782,30 @@ body:has([data-hero-backdrop]) header [role="search"] button[data-search-cancel]
   /* forwards keeps the surface at opacity 0 until Radix unmounts on animationend. */
   .header-menu-surface[data-state="closed"] {
     animation: header-menu-fade-out 170ms ease-in forwards;
+  }
+
+  .header-menu-surface[data-state="open"] .menu-close-top {
+    animation: menu-close-top-in 320ms var(--motion-soft) both;
+  }
+
+  .header-menu-surface[data-state="open"] .menu-close-mid {
+    animation: menu-close-mid-in 220ms var(--motion-soft) both;
+  }
+
+  .header-menu-surface[data-state="open"] .menu-close-bottom {
+    animation: menu-close-bottom-in 320ms var(--motion-soft) both;
+  }
+
+  .header-menu-surface[data-state="closed"] .menu-close-top {
+    animation: menu-close-top-out 170ms var(--motion-soft) both;
+  }
+
+  .header-menu-surface[data-state="closed"] .menu-close-mid {
+    animation: menu-close-mid-out 130ms ease-out both;
+  }
+
+  .header-menu-surface[data-state="closed"] .menu-close-bottom {
+    animation: menu-close-bottom-out 170ms var(--motion-soft) both;
   }
 
   .header-menu-surface[data-state="open"] .header-menu-item {
