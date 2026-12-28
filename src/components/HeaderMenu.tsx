@@ -1,9 +1,16 @@
 "use client";
 
-import { ChevronRightIcon, MenuIcon } from "lucide-react";
-import Link from "next/link";
+import { ChevronRightIcon, Loader2Icon, MenuIcon } from "lucide-react";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { type CSSProperties, useEffect, useState } from "react";
+import {
+  type CSSProperties,
+  type MouseEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Dialog } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/prefs";
@@ -25,6 +32,29 @@ interface Props {
   languageLabel: string;
 }
 
+/** Renders nothing; watches its parent Link's pending transition. */
+function MenuLinkStatus({
+  href,
+  onSettled,
+}: {
+  href: string;
+  onSettled: (href: string) => void;
+}) {
+  const { pending } = useLinkStatus();
+  const wasPending = useRef(false);
+
+  useEffect(() => {
+    if (pending) {
+      wasPending.current = true;
+    } else if (wasPending.current) {
+      wasPending.current = false;
+      onSettled(href);
+    }
+  }, [pending, href, onSettled]);
+
+  return null;
+}
+
 export default function HeaderMenu({
   items,
   locale,
@@ -35,23 +65,66 @@ export default function HeaderMenu({
 }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const pendingHrefRef = useRef<string | null>(null);
+
+  const closeMenu = useCallback(() => {
+    pendingHrefRef.current = null;
+    setPendingHref(null);
+    setOpen(false);
+  }, []);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+    closeMenu();
+  }, [pathname, closeMenu]);
+
+  // Close only once the navigation transition commits so the outgoing page
+  // never flashes underneath the closing menu.
+  const handleSettled = useCallback(
+    (href: string) => {
+      if (pendingHrefRef.current === href) closeMenu();
+    },
+    [closeMenu],
+  );
+
+  const handleLinkClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    ) {
+      closeMenu();
+      return;
+    }
+    if (href === window.location.pathname && !window.location.search) {
+      event.preventDefault();
+      closeMenu();
+      return;
+    }
+    pendingHrefRef.current = href;
+    setPendingHref(href);
+  };
 
   // The trigger is hidden at sm; close an open sheet when resizing to desktop.
   useEffect(() => {
     const media = window.matchMedia("(min-width: 640px)");
     const sync = () => {
-      if (media.matches) setOpen(false);
+      if (media.matches) closeMenu();
     };
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
-  }, []);
+  }, [closeMenu]);
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (next) setOpen(true);
+        else closeMenu();
+      }}
+    >
       <div data-header-menu data-tone-region="menu" className="flex sm:hidden">
         <Dialog.Trigger asChild>
           <Button
@@ -127,6 +200,7 @@ export default function HeaderMenu({
                 const active =
                   pathname === item.href ||
                   pathname.startsWith(`${item.href}/`);
+                const pending = pendingHref === item.href;
 
                 return (
                   <Link
@@ -134,20 +208,33 @@ export default function HeaderMenu({
                     href={item.href}
                     prefetch={false}
                     aria-current={active ? "page" : undefined}
-                    onClick={() => setOpen(false)}
+                    aria-busy={pending || undefined}
+                    onClick={(event) => handleLinkClick(event, item.href)}
                     style={{ "--menu-index": index } as CSSProperties}
                     className={cn(
-                      "header-menu-item flex h-12 shrink-0 items-center justify-between rounded-xl px-3 text-[16px] font-medium outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring",
-                      active
+                      "header-menu-item flex h-12 shrink-0 items-center justify-between rounded-xl px-3 text-[16px] font-medium outline-none transition-[background-color,color,opacity] duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring",
+                      active || pending
                         ? "bg-surface-3 text-text"
                         : "text-text-secondary hover:bg-surface-2 hover:text-text",
+                      pendingHref && !pending && "opacity-50",
                     )}
                   >
-                    <span>{item.label}</span>
-                    <ChevronRightIcon
-                      className="size-4 text-text-quaternary"
-                      aria-hidden
+                    <MenuLinkStatus
+                      href={item.href}
+                      onSettled={handleSettled}
                     />
+                    <span>{item.label}</span>
+                    {pending ? (
+                      <Loader2Icon
+                        className="size-3.5 animate-spin text-text-tertiary"
+                        aria-hidden
+                      />
+                    ) : (
+                      <ChevronRightIcon
+                        className="size-4 text-text-quaternary"
+                        aria-hidden
+                      />
+                    )}
                   </Link>
                 );
               })}
