@@ -8,7 +8,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
-import { MultiSelectFilter, SingleSelectFilter, type FilterOption } from "@/components/FilterSelects";
+import { MultiSelectFilter, type FilterOption } from "@/components/FilterSelects";
 import { RangeSliderField, SingleSliderField } from "@/components/SliderFilterField";
 import NativeSelect from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
@@ -189,27 +189,42 @@ export default function MovieFilters({
     [locale],
   );
 
-  const genreModeFooter =
-    draft.genres.length >= 2 ? (
-      <div className="flex items-center gap-1">
-        {(["any", "all"] as const).map((mode) => (
-          <button
-            key={mode}
-            type="button"
-            onClick={() => update({ genreMode: mode })}
-            aria-pressed={draft.genreMode === mode}
-            className={cn(
-              "rounded-sm px-1.5 py-1 text-[11px] transition-colors duration-150",
-              draft.genreMode === mode
-                ? "bg-surface-3 font-medium text-text"
-                : "text-text-tertiary hover:text-text",
-            )}
-          >
-            {mode === "all" ? t.genreModeAll : t.genreModeAny}
-          </button>
-        ))}
-      </div>
-    ) : undefined;
+  const modeSwitch = (
+    mode: "any" | "all",
+    onChange: (next: "any" | "all") => void,
+    desktop: boolean,
+  ) => (
+    <div
+      className={cn(
+        "inline-flex items-center rounded-md bg-surface-2 p-0.5",
+        desktop ? "gap-0.5" : "gap-1",
+      )}
+    >
+      {(["any", "all"] as const).map((value) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={mode === value}
+          onClick={() => onChange(value)}
+          className={cn(
+            "rounded-sm font-medium transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-ring",
+            desktop ? "px-2 py-0.5 text-[11px]" : "px-3 py-1.5 text-[12px]",
+            mode === value
+              ? "bg-surface-1 text-text shadow-xs"
+              : "text-text-tertiary hover:text-text",
+          )}
+        >
+          {value === "all" ? t.modeAll : t.modeAny}
+        </button>
+      ))}
+    </div>
+  );
+
+  const modeFooter = (
+    count: number,
+    mode: "any" | "all",
+    onChange: (next: "any" | "all") => void,
+  ) => (count >= 2 ? modeSwitch(mode, onChange, true) : undefined);
 
   const sortSelectDesktop = (
     <div className="flex items-center gap-2">
@@ -415,7 +430,9 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
-            footer={genreModeFooter}
+            footer={modeFooter(draft.genres.length, draft.genreMode, (genreMode) =>
+              update({ genreMode }),
+            )}
           />
           <MultiSelectFilter
             label={t.countryLabel}
@@ -426,17 +443,26 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            footer={modeFooter(
+              draft.countries.length,
+              draft.countryMode,
+              (countryMode) => update({ countryMode }),
+            )}
           />
-          <SingleSelectFilter
+          <MultiSelectFilter
             label={t.languageLabel}
             options={languageOptions}
-            selected={draft.language ?? ""}
-            onChange={(language) =>
-              applyDraft({ ...draft, language: language || undefined, page: 1 })
-            }
-            allLabel={t.allLanguages}
+            selected={draft.languages}
+            onChange={(languages) => update({ languages })}
+            onOpenChange={popoverAutoApply}
             searchPlaceholder={t.popoverSearch}
+            clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            footer={modeFooter(
+              draft.languages.length,
+              draft.languageMode,
+              (languageMode) => update({ languageMode }),
+            )}
           />
           <MultiSelectFilter
             label={t.listsLabel}
@@ -447,6 +473,9 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            footer={modeFooter(draft.lists.length, draft.listMode, (listMode) =>
+              update({ listMode }),
+            )}
           />
           <MultiSelectFilter
             label={t.awardsLabel}
@@ -457,6 +486,11 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            footer={modeFooter(
+              draft.awards.length,
+              draft.awardMode,
+              (awardMode) => update({ awardMode }),
+            )}
           />
           <MultiSelectFilter
             label={t.categoryLabel}
@@ -467,6 +501,11 @@ export default function MovieFilters({
             searchPlaceholder={t.categorySearchPlaceholder}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            footer={modeFooter(
+              draft.categories.length,
+              draft.categoryMode,
+              (categoryMode) => update({ categoryMode }),
+            )}
           />
           <button
             type="button"
@@ -599,23 +638,12 @@ export default function MovieFilters({
                     ))}
                   </div>
                   {draft.genres.length >= 2 && (
-                    <div className="flex items-center gap-2 pt-1 text-[12px]">
-                      {(["any", "all"] as const).map((mode) => (
-                        <button
-                          key={mode}
-                          type="button"
-                          onClick={() => update({ genreMode: mode })}
-                          aria-pressed={draft.genreMode === mode}
-                          className={cn(
-                            "rounded-md px-2.5 py-1.5 text-[12px]",
-                            draft.genreMode === mode
-                              ? "bg-surface-3 font-medium text-text"
-                              : "text-text-tertiary",
-                          )}
-                        >
-                          {mode === "all" ? t.genreModeAll : t.genreModeAny}
-                        </button>
-                      ))}
+                    <div className="pt-1.5">
+                      {modeSwitch(
+                        draft.genreMode,
+                        (genreMode) => update({ genreMode }),
+                        false,
+                      )}
                     </div>
                   )}
                 </section>
@@ -639,6 +667,15 @@ export default function MovieFilters({
                       </Chip>
                     ))}
                   </div>
+                  {draft.lists.length >= 2 && (
+                    <div className="pt-1.5">
+                      {modeSwitch(
+                        draft.listMode,
+                        (listMode) => update({ listMode }),
+                        false,
+                      )}
+                    </div>
+                  )}
                 </section>
 
                 <section className="space-y-3">
@@ -683,22 +720,67 @@ export default function MovieFilters({
                         ))}
                       </div>
                     )}
+                    {draft.countries.length >= 2 && (
+                      <div className="mt-2.5">
+                        {modeSwitch(
+                          draft.countryMode,
+                          (countryMode) => update({ countryMode }),
+                          false,
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <div>
                     <FieldLabel htmlFor={`${uid}-m-language`} label={t.languageLabel} />
                     <NativeSelect
-                      value={draft.language ?? ""}
-                      onChange={(next) =>
-                        update({ language: next || undefined })
-                      }
+                      value=""
+                      onChange={(next) => {
+                        if (next && !draft.languages.includes(next)) {
+                          update({ languages: [...draft.languages, next] });
+                        }
+                      }}
                       options={[
-                        { value: "", label: t.allLanguages },
-                        ...languageOptions,
+                        {
+                          value: "",
+                          label: draft.languages.length
+                            ? t.languageLabel
+                            : `${t.languageLabel}…`,
+                        },
+                        ...languageOptions.filter(
+                          (option) => !draft.languages.includes(option.value),
+                        ),
                       ]}
                       label={t.languageLabel}
                       className="w-full"
                     />
+                    {draft.languages.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {draft.languages.map((lang) => (
+                          <Chip
+                            key={lang}
+                            active
+                            onClick={() =>
+                              update({
+                                languages: draft.languages.filter((item) => item !== lang),
+                              })
+                            }
+                          >
+                            {languageLabel(lang, locale)}
+                            <XIcon className="size-3 opacity-70" aria-hidden />
+                          </Chip>
+                        ))}
+                      </div>
+                    )}
+                    {draft.languages.length >= 2 && (
+                      <div className="mt-2.5">
+                        {modeSwitch(
+                          draft.languageMode,
+                          (languageMode) => update({ languageMode }),
+                          false,
+                        )}
+                      </div>
+                    )}
                   </div>
                 </section>
 
@@ -759,6 +841,15 @@ export default function MovieFilters({
                       })}
                     </div>
                   )}
+                  {draft.awards.length >= 2 && (
+                    <div className="pt-1">
+                      {modeSwitch(
+                        draft.awardMode,
+                        (awardMode) => update({ awardMode }),
+                        false,
+                      )}
+                    </div>
+                  )}
                   {draft.prizeTop && (
                     <p className="text-[11.5px] leading-relaxed text-text-tertiary">
                       {t.prizeTopHint}
@@ -805,6 +896,15 @@ export default function MovieFilters({
                           </Chip>
                         );
                       })}
+                    </div>
+                  )}
+                  {draft.categories.length >= 2 && (
+                    <div className="pt-1">
+                      {modeSwitch(
+                        draft.categoryMode,
+                        (categoryMode) => update({ categoryMode }),
+                        false,
+                      )}
                     </div>
                   )}
                 </section>

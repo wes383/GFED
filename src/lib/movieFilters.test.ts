@@ -83,8 +83,57 @@ describe("movieFilters", () => {
   });
 
   it("normalises case-insensitive language names to canonical API spelling", () => {
-    expect(parseMovieFilters({ language: "korean" }).language).toBe("Korean");
-    expect(parseMovieFilters({ language: "KOREAN" }).language).toBe("Korean");
+    expect(parseMovieFilters({ language: "korean" }).languages).toEqual([
+      "Korean",
+    ]);
+    expect(
+      parseMovieFilters({ language: ["french,ITALIAN", "French"] }).languages,
+    ).toEqual(["French", "Italian"]);
+  });
+
+  it("supports AND/OR aliases and case-insensitive values for every mode param", () => {
+    const filters = parseMovieFilters({
+      genre: "Drama,Romance",
+      genre_mode: "AND",
+      country: "FR,IT",
+      country_mode: "and",
+      language: "French,Italian",
+      language_mode: "OR",
+      list: "sight-and-sound-critics,afi-100",
+      list_mode: "All",
+      award: "cannes_film_festival,oscar",
+      award_mode: "or",
+      category: "Best Picture,Directing",
+      category_mode: "AND",
+    });
+    expect(filters.genreMode).toBe("all");
+    expect(filters.countryMode).toBe("all");
+    expect(filters.languageMode).toBe("any");
+    expect(filters.listMode).toBe("all");
+    expect(filters.awardMode).toBe("any");
+    expect(filters.categoryMode).toBe("all");
+
+    const api = movieFiltersToApiParams(filters, 36, 0);
+    expect(api.genre_mode).toBe("all");
+    expect(api.country_mode).toBe("all");
+    expect(api.language_mode).toBeUndefined();
+    expect(api.list_mode).toBe("all");
+    expect(api.award_mode).toBeUndefined();
+    expect(api.category_mode).toBe("all");
+    expect(api.language).toEqual(["French", "Italian"]);
+
+    const query = movieFiltersToQuery(filters);
+    expect(query.list_mode).toBe("all");
+    expect(query.award_mode).toBeUndefined();
+  });
+
+  it("drops mode=all when fewer than two values are selected", () => {
+    const filters = parseMovieFilters({
+      list: "sight-and-sound-critics",
+      list_mode: "all",
+    });
+    expect(filters.listMode).toBe("any");
+    expect(movieFiltersToQuery(filters)).not.toHaveProperty("list_mode");
   });
 
   it("round-trips query params and omits defaults", () => {

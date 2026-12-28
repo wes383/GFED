@@ -43,13 +43,18 @@ export interface MovieFilters {
   genres: string[];
   genreMode: "any" | "all";
   countries: string[];
-  language?: string;
+  countryMode: "any" | "all";
+  languages: string[];
+  languageMode: "any" | "all";
   lists: string[];
+  listMode: "any" | "all";
   maxRank?: number;
   minLists?: number;
   prizeTop: boolean;
   awards: string[];
+  awardMode: "any" | "all";
   categories: string[];
+  categoryMode: "any" | "all";
   minAwards?: number;
   sort: MovieSort;
   page: number;
@@ -100,10 +105,16 @@ export const DEFAULT_FILTERS: MovieFilters = {
   genres: [],
   genreMode: "any",
   countries: [],
+  countryMode: "any",
+  languages: [],
+  languageMode: "any",
   lists: [],
+  listMode: "any",
   prizeTop: false,
   awards: [],
+  awardMode: "any",
   categories: [],
+  categoryMode: "any",
   sort: DEFAULT_SORT,
   page: 1,
 };
@@ -466,15 +477,32 @@ function text(value: string | string[] | undefined, maxLength = 80) {
   return trimmed || undefined;
 }
 
+function modeParam(value: string | string[] | undefined): "any" | "all" {
+  const raw = Array.isArray(value) ? value[0] : value;
+  const normalised = raw?.trim().toLowerCase();
+  return normalised === "all" || normalised === "and" ? "all" : "any";
+}
+
+function canonicalLanguage(value: string): string {
+  const match = [...LANGUAGE_SET].find(
+    (name) => name.toLowerCase() === value.toLowerCase(),
+  );
+  return match ?? value;
+}
+
+/** Mode flags only take effect when at least two values are selected. */
+function activeMode(mode: "any" | "all", count: number): "any" | "all" {
+  return mode === "all" && count >= 2 ? "all" : "any";
+}
+
 /** Parses and sanitises URL query params so upstream never rejects them with 400. */
 export function parseMovieFilters(raw: RawParams): MovieFilters {
   const genres = uniqueStrings(raw.genre);
-  const language = text(raw.language, 60);
-  const languageMatch = language
-    ? [...LANGUAGE_SET].find(
-        (name) => name.toLowerCase() === language.toLowerCase(),
-      )
-    : undefined;
+  const languages = uniqueStrings(
+    uniqueStrings(raw.language)
+      .map((item) => item.slice(0, 60))
+      .map(canonicalLanguage),
+  );
 
   const yearFrom = intInRange(raw.year_from, 1850, 2100);
   const yearTo = intInRange(raw.year_to, 1850, 2100);
@@ -489,9 +517,14 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
   const sort = SORT_SET.has(sortRaw ?? "")
     ? (sortRaw as MovieSort)
     : DEFAULT_SORT;
-  const genreModeRaw = Array.isArray(raw.genre_mode)
-    ? raw.genre_mode[0]
-    : raw.genre_mode;
+  const countries = uniqueStrings(raw.country)
+    .map((code) => code.toUpperCase())
+    .filter((code) => /^[A-Z]{2}$/.test(code));
+  const lists = slugArray(raw.list);
+  const awards = slugArray(raw.award);
+  const categories = uniqueStrings(raw.category).map((item) =>
+    item.slice(0, 120),
+  );
   const includeUnknownRaw = Array.isArray(raw.include_unknown)
     ? raw.include_unknown[0]
     : raw.include_unknown;
@@ -504,17 +537,26 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
     runtimeMax,
     includeUnknown: includeUnknownRaw === "true" || includeUnknownRaw === "1",
     genres,
-    genreMode: genreModeRaw === "all" && genres.length >= 2 ? "all" : "any",
-    countries: uniqueStrings(raw.country)
-      .map((code) => code.toUpperCase())
-      .filter((code) => /^[A-Z]{2}$/.test(code)),
-    language: languageMatch ?? language,
-    lists: slugArray(raw.list),
+    genreMode: activeMode(modeParam(raw.genre_mode), genres.length),
+    countries,
+    countryMode: activeMode(modeParam(raw.country_mode), countries.length),
+    languages,
+    languageMode: activeMode(
+      modeParam(raw.language_mode),
+      languages.length,
+    ),
+    lists,
+    listMode: activeMode(modeParam(raw.list_mode), lists.length),
     maxRank,
     minLists,
     prizeTop: prizeRaw === "top",
-    awards: slugArray(raw.award),
-    categories: uniqueStrings(raw.category).map((item) => item.slice(0, 120)),
+    awards,
+    awardMode: activeMode(modeParam(raw.award_mode), awards.length),
+    categories,
+    categoryMode: activeMode(
+      modeParam(raw.category_mode),
+      categories.length,
+    ),
     minAwards,
     sort,
     page: Math.max(1, intInRange(raw.page, 1, 100000) ?? 1),
@@ -536,13 +578,30 @@ export function movieFiltersToQuery(
     out.genre_mode = "all";
   }
   if (filters.countries.length) out.country = filters.countries;
-  if (filters.language) out.language = filters.language;
+  if (activeMode(filters.countryMode, filters.countries.length) === "all") {
+    out.country_mode = "all";
+  }
+  if (filters.languages.length) out.language = filters.languages;
+  if (activeMode(filters.languageMode, filters.languages.length) === "all") {
+    out.language_mode = "all";
+  }
   if (filters.lists.length) out.list = filters.lists;
+  if (activeMode(filters.listMode, filters.lists.length) === "all") {
+    out.list_mode = "all";
+  }
   if (filters.maxRank != null) out.max_rank = String(filters.maxRank);
   if (filters.minLists != null) out.min_lists = String(filters.minLists);
   if (filters.prizeTop) out.prize_tier = "top";
   if (filters.awards.length) out.award = filters.awards;
+  if (activeMode(filters.awardMode, filters.awards.length) === "all") {
+    out.award_mode = "all";
+  }
   if (filters.categories.length) out.category = filters.categories;
+  if (
+    activeMode(filters.categoryMode, filters.categories.length) === "all"
+  ) {
+    out.category_mode = "all";
+  }
   if (filters.minAwards != null) out.min_awards = String(filters.minAwards);
   if (filters.sort !== DEFAULT_SORT) out.sort = filters.sort;
   if (filters.page > 1) out.page = String(filters.page);
@@ -584,7 +643,7 @@ export function countActiveFilters(filters: MovieFilters): number {
   if (filters.runtimeMin != null || filters.runtimeMax != null) count++;
   if (filters.genres.length) count++;
   if (filters.countries.length) count++;
-  if (filters.language) count++;
+  if (filters.languages.length) count++;
   if (filters.lists.length) count++;
   if (filters.maxRank != null) count++;
   if (filters.minLists != null) count++;
@@ -613,13 +672,33 @@ export function movieFiltersToApiParams(
         ? "all"
         : undefined,
     country: filters.countries.length ? filters.countries : undefined,
-    language: filters.language,
+    country_mode:
+      activeMode(filters.countryMode, filters.countries.length) === "all"
+        ? "all"
+        : undefined,
+    language: filters.languages.length ? filters.languages : undefined,
+    language_mode:
+      activeMode(filters.languageMode, filters.languages.length) === "all"
+        ? "all"
+        : undefined,
     list: filters.lists.length ? filters.lists : undefined,
+    list_mode:
+      activeMode(filters.listMode, filters.lists.length) === "all"
+        ? "all"
+        : undefined,
     max_rank: filters.maxRank,
     min_lists: filters.minLists,
     prize_tier: filters.prizeTop ? "top" : undefined,
     award: filters.awards.length ? filters.awards : undefined,
+    award_mode:
+      activeMode(filters.awardMode, filters.awards.length) === "all"
+        ? "all"
+        : undefined,
     category: filters.categories.length ? filters.categories : undefined,
+    category_mode:
+      activeMode(filters.categoryMode, filters.categories.length) === "all"
+        ? "all"
+        : undefined,
     min_awards: filters.minAwards,
     sort: filters.sort,
     limit: pageSize,
