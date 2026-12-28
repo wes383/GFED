@@ -123,19 +123,13 @@ export default function HeaderMenu({
               })}
             </nav>
 
-            <div className="header-menu-footer space-y-2 border-t border-border-subtle px-1 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-[13px] text-text-secondary">
-                  {themeLabel}
-                </span>
-                <ThemeSwitch label={themeLabel} />
-              </div>
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-[13px] text-text-secondary">
-                  {languageLabel}
-                </span>
-                <LocaleSwitch locale={locale} label={languageLabel} />
-              </div>
+            <div className="header-menu-footer space-y-1 border-t border-border-subtle py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+              <ThemeSwitch label={themeLabel} layout="row" />
+              <LocaleSwitch
+                locale={locale}
+                label={languageLabel}
+                layout="row"
+              />
             </div>
           </div>
         </Dialog.Content>

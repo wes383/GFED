@@ -5,7 +5,12 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { THEME_COOKIE } from "@/lib/prefs";
 
-export default function ThemeSwitch({ label }: { label: string }) {
+interface Props {
+  label: string;
+  layout?: "icon" | "row";
+}
+
+export default function ThemeSwitch({ label, layout = "icon" }: Props) {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
@@ -24,18 +29,31 @@ export default function ThemeSwitch({ label }: { label: string }) {
     window.setTimeout(() => root.classList.remove("theme-anim"), 200);
   };
 
+  const isRow = layout === "row";
+
   return (
     <Button
       variant="ghost"
-      size="icon-sm"
-      aria-label={label}
+      size={isRow ? "md" : "icon-sm"}
+      aria-label={isRow ? undefined : label}
       aria-pressed={dark}
       title={label}
       onClick={toggle}
-      className="size-10 rounded-xl sm:size-7 sm:rounded-md"
+      className={
+        isRow
+          ? "h-11 w-full justify-between rounded-xl px-3 text-[13px] font-normal text-text-secondary hover:bg-surface-2 hover:text-text"
+          : "size-10 rounded-xl sm:size-7 sm:rounded-md"
+      }
     >
-      <MoonIcon className="size-3.5 dark:hidden" />
-      <SunIcon className="hidden size-3.5 dark:block" />
+      {isRow && <span>{label}</span>}
+      <MoonIcon
+        className={isRow ? "size-4 dark:hidden" : "size-3.5 dark:hidden"}
+        aria-hidden
+      />
+      <SunIcon
+        className={isRow ? "hidden size-4 dark:block" : "hidden size-3.5 dark:block"}
+        aria-hidden
+      />
     </Button>
   );
 }
