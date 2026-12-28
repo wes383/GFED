@@ -110,7 +110,10 @@ export function RangeSliderField({
         display={display}
         active={active}
         clearLabel={clearLabel}
-        onClear={() => onChange(undefined, undefined)}
+        onClear={() => {
+          onChange(undefined, undefined);
+          onCommit?.(undefined, undefined);
+        }}
       />
       <Slider
         min={min}
@@ -169,7 +172,10 @@ export function SingleSliderField({
         display={display}
         active={active}
         clearLabel={clearLabel}
-        onClear={() => onChange(undefined)}
+        onClear={() => {
+          onChange(undefined);
+          onCommit?.(undefined);
+        }}
       />
       <Slider
         min={sliderMin}
