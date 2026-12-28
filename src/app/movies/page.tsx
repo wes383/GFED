@@ -8,7 +8,7 @@ import { PendingDim, PendingNavProvider } from "@/components/PendingNav";
 import type { FilterOption } from "@/components/FilterSelects";
 import { awardRank, getAwardBodyMeta } from "@/lib/awardBodies";
 import { buildCategoryOptions } from "@/lib/awardCategories";
-import { getAwardCategories, getAwards, queryMovies } from "@/lib/awards";
+import { getAwards, queryMovies } from "@/lib/awards";
 import { mapWithConcurrency } from "@/lib/concurrency";
 import { fill, formatNumber } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
@@ -59,15 +59,12 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
   const filters = parseMovieFilters(raw);
   const current = filters.page;
 
-  const [catalog, result, allCategories] = await Promise.all([
+  const [catalog, result] = await Promise.all([
     getAwards().catch(() => null),
     queryMovies(filters, {
       limit: PAGE_SIZE,
       offset: (current - 1) * PAGE_SIZE,
     }).catch(() => null),
-    getAwardCategories(filters.awards).catch(
-      (): Record<string, string[]> => ({}),
-    ),
   ]);
 
   const awardOptions: FilterOption[] = (catalog?.awards ?? [])
@@ -97,14 +94,21 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
     }
   }
 
-  const categoryOptionsByAward: Record<string, FilterOption[]> = {};
+  const categoryNamesBySlug: Record<string, string[]> = {};
+  for (const body of catalog?.awards ?? []) {
+    categoryNamesBySlug[body.slug] = (body.categories ?? []).map(
+      (item) => item.name,
+    );
+  }
   for (const slug of filters.awards) {
-    const fetched = allCategories[slug];
-    if (!fetched && !(filters.categoryByAward[slug]?.length > 0)) continue;
-    const names = [...(fetched ?? [])];
+    const names = [...(categoryNamesBySlug[slug] ?? [])];
     for (const extra of filters.categoryByAward[slug] ?? []) {
       if (!names.includes(extra)) names.push(extra);
     }
+    categoryNamesBySlug[slug] = names;
+  }
+  const categoryOptionsByAward: Record<string, FilterOption[]> = {};
+  for (const [slug, names] of Object.entries(categoryNamesBySlug)) {
     categoryOptionsByAward[slug] = buildCategoryOptions(names, locale);
   }
 

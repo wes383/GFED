@@ -14,7 +14,7 @@ const BASE =
  * without this a page revisits a payload captured before the change (e.g. award
  * bodies served without `categories`).
  */
-const SCHEMA = "5";
+const SCHEMA = "6";
 
 export interface Award {
   body: string;
@@ -114,6 +114,14 @@ export interface MovieSearchResult {
   items: MovieSearchItem[];
 }
 
+export interface AwardCategoryInfo {
+  name: string;
+  wins_count: number;
+  first_year: number | null;
+  last_year: number | null;
+  top: boolean;
+}
+
 export interface AwardBody {
   slug: string;
   name: string;
@@ -121,6 +129,7 @@ export interface AwardBody {
   country: string | null;
   wins_count: number;
   categories_count: number;
+  categories?: AwardCategoryInfo[];
   years: number[];
   years_count: number;
   first_year: number | null;
@@ -285,29 +294,3 @@ export async function getAward(
   }
 }
 
-const getAwardCategoriesCached = unstable_cache(
-  async (slug: string): Promise<string[]> => {
-    const detail = await getAward(slug, { limit: 1, offset: 0 });
-    if (!detail) throw new Error(`Award categories unavailable: ${slug}`);
-    return detail.categories;
-  },
-  ["award-categories"],
-  { revalidate: 86400 },
-);
-
-/** Loads categories on demand for the requested bodies only; failures are omitted so callers can retry. */
-export async function getAwardCategories(
-  slugs: string[],
-): Promise<Record<string, string[]>> {
-  const unique = [...new Set(slugs)].slice(0, 40);
-  const settled = await Promise.allSettled(
-    unique.map(
-      async (slug) => [slug, await getAwardCategoriesCached(slug)] as const,
-    ),
-  );
-  const out: Record<string, string[]> = {};
-  for (const item of settled) {
-    if (item.status === "fulfilled") out[item.value[0]] = item.value[1];
-  }
-  return out;
-}
