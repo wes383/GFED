@@ -1,7 +1,9 @@
 import {
   ArrowUpRightIcon,
+  LayersIcon,
   ListIcon,
   ShuffleIcon,
+  SlidersHorizontalIcon,
   TrophyIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
@@ -79,7 +81,7 @@ export default async function HomePage({ searchParams }: Props) {
           {randomAction}
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Link
             href="/awards"
             prefetch={false}
@@ -106,6 +108,40 @@ export default async function HomePage({ searchParams }: Props) {
             <span className="min-w-0 flex-1">
               <span className="block text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
                 {t.nav.lists}
+              </span>
+            </span>
+            <ArrowUpRightIcon
+              aria-hidden
+              className="size-4 shrink-0 text-text-quaternary opacity-60 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100"
+            />
+          </Link>
+
+          <Link
+            href="/movies"
+            prefetch={false}
+            className="group relative flex items-center gap-3 rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3"
+          >
+            <SlidersHorizontalIcon className="size-4 shrink-0 text-brand" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
+                {t.nav.movies}
+              </span>
+            </span>
+            <ArrowUpRightIcon
+              aria-hidden
+              className="size-4 shrink-0 text-text-quaternary opacity-60 transition-opacity duration-150 sm:opacity-0 sm:group-hover:opacity-100"
+            />
+          </Link>
+
+          <Link
+            href="/topics"
+            prefetch={false}
+            className="group relative flex items-center gap-3 rounded-lg border border-border-subtle bg-surface-1 p-4 outline-none transition-colors duration-150 ease-soft hover:border-border-strong hover:bg-surface-2 focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3"
+          >
+            <LayersIcon className="size-4 shrink-0 text-brand" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-[14px] font-medium text-text transition-colors duration-150 group-hover:text-brand">
+                {t.nav.topics}
               </span>
             </span>
             <ArrowUpRightIcon
