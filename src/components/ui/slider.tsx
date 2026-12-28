@@ -8,7 +8,32 @@ interface Props extends React.ComponentProps<typeof SliderPrimitive.Root> {
   thumbLabels?: string[];
 }
 
-function Slider({ className, thumbLabels, value, defaultValue, ...props }: Props) {
+// Radix Slider calls target.releasePointerCapture on pointerup after only checking
+// hasPointerCapture. Touch pointer IDs can already be invalidated by the browser at
+// that point, throwing NotFoundError and aborting onSlideEnd (onValueCommit).
+function guardPointerRelease(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return;
+  const release = target.releasePointerCapture;
+  target.releasePointerCapture = (pointerId: number) => {
+    try {
+      release.call(target, pointerId);
+    } catch {
+      // Pointer was already released by the browser.
+    }
+  };
+  queueMicrotask(() => {
+    Reflect.deleteProperty(target, "releasePointerCapture");
+  });
+}
+
+function Slider({
+  className,
+  thumbLabels,
+  value,
+  defaultValue,
+  onPointerUp,
+  ...props
+}: Props) {
   const count = thumbLabels?.length ?? value?.length ?? defaultValue?.length ?? 1;
 
   return (
@@ -16,6 +41,10 @@ function Slider({ className, thumbLabels, value, defaultValue, ...props }: Props
       data-slot="slider"
       value={value}
       defaultValue={defaultValue}
+      onPointerUp={(event) => {
+        guardPointerRelease(event.target);
+        onPointerUp?.(event);
+      }}
       className={cn(
         "relative flex w-full touch-none items-center select-none py-2",
         "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
