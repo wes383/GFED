@@ -11,10 +11,10 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-28",
-    tag: { zh: "找片", en: "Discover" },
+    tag: { zh: "筛选", en: "Filter" },
     title: {
-      zh: "新增多维找片筛选页",
-      en: "New multi-facet movie filter",
+      zh: "新增多维筛选页",
+      en: "New multi-facet filter",
     },
     items: {
       zh: [

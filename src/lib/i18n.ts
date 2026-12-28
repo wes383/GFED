@@ -9,7 +9,7 @@ const zh = {
     primary: "主导航",
     search: "搜索",
     lists: "榜单",
-    movies: "找片",
+    movies: "筛选",
     awards: "奖项",
     topics: "专题",
     about: "关于",
@@ -134,7 +134,7 @@ const zh = {
     filterCentury: "21 世纪榜单",
   },
   moviesFilter: {
-    title: "找片筛选",
+    title: "筛选",
     subtitle: "按年份、类型、国家、片长、榜单与奖项自由组合筛选。",
     yearLabel: "上映年份",
     yearFromPlaceholder: "起始年",
@@ -417,7 +417,7 @@ const en: Dictionary = {
     primary: "Main",
     search: "Search",
     lists: "Lists",
-    movies: "Discover",
+    movies: "Filter",
     awards: "Awards",
     topics: "Topics",
     about: "About",
@@ -544,7 +544,7 @@ const en: Dictionary = {
     filterCentury: "21st century",
   },
   moviesFilter: {
-    title: "Movie filter",
+    title: "Film filters",
     subtitle:
       "Combine year, genre, country, runtime, list and award filters to find films.",
     yearLabel: "Release year",
