@@ -11,12 +11,14 @@ import { getList } from "@/lib/awards";
 import { mapWithConcurrency } from "@/lib/concurrency";
 import { fill } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
-import { getListMeta } from "@/lib/lists";
+import { getListMeta, listSectionKey } from "@/lib/lists";
 import type { Locale } from "@/lib/prefs";
 import { findByImdbId, posterUrl } from "@/lib/tmdb";
 import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 60;
+/** API maximum page size; large enough to fetch any annual edition whole. */
+const ANNUAL_FETCH_LIMIT = 500;
 
 /** Sections used by split lists such as Kinema Junpo's two annual top tens. */
 const SECTION_LABELS: Record<string, Record<Locale, string>> = {
@@ -24,6 +26,8 @@ const SECTION_LABELS: Record<string, Record<Locale, string>> = {
   "Foreign films": { zh: "外国电影", en: "Foreign films" },
   Released: { zh: "已发行", en: "Released" },
   Undistributed: { zh: "未发行", en: "Undistributed" },
+  US: { zh: "美国版", en: "US edition" },
+  UK: { zh: "英国版", en: "UK edition" },
 };
 
 /** Display order for split lists; unknown sections keep API order after these. */
@@ -32,6 +36,8 @@ const SECTION_ORDER = [
   "Foreign films",
   "Released",
   "Undistributed",
+  "US",
+  "UK",
 ];
 
 interface Props {
@@ -51,7 +57,7 @@ export async function generateMetadata({
   const meta = getListMeta(slug);
   if (!meta) return { title: "GFED" };
 
-  const current = Math.max(1, Number(page) || 1);
+  const current = meta.annual ? 1 : Math.max(1, Number(page) || 1);
   const editionLabel = edition?.trim() || null;
   const title = [
     meta.title[locale],
@@ -90,11 +96,14 @@ export default async function ListPage({ params, searchParams }: Props) {
   const meta = getListMeta(slug);
   if (!meta) notFound();
 
-  const current = Math.max(1, Number(page) || 1);
+  // Split annual sub-lists (US/UK, Released/Undistributed) restart their ranks
+  // and can exceed 60 rows; paginating by 60 cuts each section in half.
+  const current = meta.annual ? 1 : Math.max(1, Number(page) || 1);
+  const pageSize = meta.annual ? ANNUAL_FETCH_LIMIT : PAGE_SIZE;
   const list = await getList(slug, {
     edition,
-    limit: PAGE_SIZE,
-    offset: (current - 1) * PAGE_SIZE,
+    limit: pageSize,
+    offset: (current - 1) * pageSize,
   });
   if (!list) notFound();
 
@@ -111,7 +120,7 @@ export default async function ListPage({ params, searchParams }: Props) {
   const rankOffset =
     firstRank == null
       ? 0
-      : Math.max(0, firstRank - 1 - (current - 1) * PAGE_SIZE);
+      : Math.max(0, firstRank - 1 - (current - 1) * pageSize);
 
   // Split lists such as Kinema Junpo's two annual top tens are shown as
   // separate blocks instead of interleaving their ranks.
@@ -121,7 +130,7 @@ export default async function ListPage({ params, searchParams }: Props) {
     items: typeof entries;
   }[] = [];
   for (const item of entries) {
-    const key = item.entry.section ?? "";
+    const key = listSectionKey(slug, item.entry.section);
     let group = sections.find((section) => section.key === key);
     if (!group) {
       group = {
@@ -180,12 +189,12 @@ export default async function ListPage({ params, searchParams }: Props) {
               {fill(t.lists.entries, { n: list.total })}
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              {list.total > PAGE_SIZE && (
+              {list.total > pageSize && (
                 <RankRange
                   basePath={`/lists/${slug}`}
                   params={{ edition: list.edition }}
                   total={list.total}
-                  pageSize={PAGE_SIZE}
+                  pageSize={pageSize}
                   page={current}
                   offset={rankOffset}
                   label={t.lists.rankJump}
@@ -248,7 +257,13 @@ export default async function ListPage({ params, searchParams }: Props) {
                             : `/search?q=${encodeURIComponent(entry.movie.title)}`
                       }
                       title={tmdb?.title ?? entry.movie.title}
-                      meta={[entry.movie.year, entry.movie.director]
+                      meta={[
+                        entry.movie.year,
+                        entry.movie.director,
+                        entry.points != null
+                          ? `${t.movie.points} ${entry.points}`
+                          : null,
+                      ]
                         .filter(Boolean)
                         .join(" · ")}
                       poster={posterUrl(tmdb?.poster_path ?? null, "w342")}
@@ -266,7 +281,7 @@ export default async function ListPage({ params, searchParams }: Props) {
           basePath={`/lists/${slug}`}
           params={{ edition: list.edition }}
           page={current}
-          totalPages={Math.max(1, Math.ceil(list.total / PAGE_SIZE))}
+          totalPages={Math.max(1, Math.ceil(list.total / pageSize))}
           t={t}
         />
 

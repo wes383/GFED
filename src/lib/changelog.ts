@@ -10,6 +10,22 @@ export interface ChangelogEntry {
 /** Newest first. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-28",
+    tag: { zh: "榜单", en: "Lists" },
+    title: {
+      zh: "新增四份年度电影榜单",
+      en: "Four new annual film lists",
+    },
+    items: {
+      zh: [
+        "新增 IndieWire 影评人票选、Metacritic 年度十佳汇总、《卫报》年度佳片与 Cineuropa 年度佳片；支持版本切换与上下年步进，分段榜单整版展示，影片详情页的榜单排名同步显示对应榜名与分组。",
+      ],
+      en: [
+        "Added IndieWire Critics Poll, Metacritic Critics Top Ten Tally, The Guardian Best Films of the Year and Cineuropa Best Films of the Year, with edition switching, year stepping, full-edition section display, and localized titles and sections on film pages.",
+      ],
+    },
+  },
+  {
     date: "2026-12-24",
     tag: { zh: "专题", en: "Topics" },
     title: {

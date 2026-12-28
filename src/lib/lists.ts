@@ -160,6 +160,67 @@ export const LISTS: ListMeta[] = [
     yearRange: "2018",
   },
   {
+    slug: "indiewire-critics-poll",
+    title: { zh: "IndieWire 影评人票选", en: "IndieWire Critics Poll" },
+    description: {
+      zh: "IndieWire 每年邀请影评人投票评选的年度最佳影片，早期版本篇幅较短。",
+      en: "IndieWire's annual critics' poll for the best film of the year; earlier editions are shorter.",
+    },
+    publisher: "IndieWire",
+    type: "annual",
+    editions: 21,
+    yearRange: "2006 – 2026",
+    annual: true,
+  },
+  {
+    slug: "metacritic-critics-top10-tally",
+    title: {
+      zh: "Metacritic 年度十佳汇总",
+      en: "Metacritic Critics Top Ten Tally",
+    },
+    description: {
+      zh: "Metacritic 汇总影评人的年度十佳选票，按加权票分排出的年度佳片榜。",
+      en: "Metacritic's annual tally of film critics' top-ten ballots, ranked by weighted points.",
+    },
+    publisher: "Metacritic",
+    type: "annual",
+    editions: 14,
+    yearRange: "2009 – 2022",
+    annual: true,
+  },
+  {
+    slug: "guardian-best-films",
+    title: {
+      zh: "《卫报》年度佳片",
+      en: "The Guardian Best Films of the Year",
+    },
+    description: {
+      zh: "英国《卫报》评选的年度佳片，近年分美国版与英国版两组发布。",
+      en: "The Guardian's best films of the year, published in separate US and UK editions in recent years.",
+    },
+    publisher: "The Guardian",
+    type: "annual",
+    editions: 17,
+    yearRange: "2007 – 2026",
+    annual: true,
+  },
+  {
+    slug: "cineuropa-best-films",
+    title: {
+      zh: "Cineuropa 年度佳片",
+      en: "Cineuropa Best Films of the Year",
+    },
+    description: {
+      zh: "欧洲电影网站 Cineuropa 评选的年度佳片。",
+      en: "The European film outlet Cineuropa’s picks for the year’s best films.",
+    },
+    publisher: "Cineuropa",
+    type: "annual",
+    editions: 6,
+    yearRange: "2021 – 2026",
+    annual: true,
+  },
+  {
     slug: "nscf-top3",
     title: { zh: "美国影评人协会年度前三", en: "NSFC Best Picture Top 3" },
     description: {
@@ -208,4 +269,10 @@ export function getListMeta(slug: string) {
 
 export function isListType(value: string | undefined): value is ListType {
   return (LIST_TYPES as readonly string[]).includes(value ?? "");
+}
+
+/** IndieWire tags every row of its single Best Film chart with a redundant section. */
+export function listSectionKey(listSlug: string, section: string | null) {
+  if (listSlug === "indiewire-critics-poll" && section === "Best Film") return "";
+  return section ?? "";
 }
