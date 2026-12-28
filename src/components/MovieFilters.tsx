@@ -553,31 +553,25 @@ export default function MovieFilters({
                 type="checkbox"
                 checked={draft.includeUnknown}
                 onChange={(event) =>
-                  update({ includeUnknown: event.target.checked })
+                  applyDraft({
+                    ...draft,
+                    includeUnknown: event.target.checked,
+                    page: 1,
+                  })
                 }
                 className="size-3.5 accent-[var(--brand-solid)]"
               />
               {t.includeUnknown}
             </label>
-            <div className="flex items-center gap-2">
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={resetAll}
-                disabled={resetDisabled}
-              >
-                {t.reset}
-              </Button>
-              <Button
-                type="submit"
-                variant="primary"
-                size="sm"
-                disabled={!dirty}
-              >
-                {t.apply}
-              </Button>
-            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={resetAll}
+              disabled={resetDisabled}
+            >
+              {t.reset}
+            </Button>
           </div>
         </div>
       </form>
