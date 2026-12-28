@@ -35,8 +35,6 @@ export const MOVIE_SORTS: MovieSort[] = [
 ];
 
 export interface MovieFilters {
-  q?: string;
-  director?: string;
   yearFrom?: number;
   yearTo?: number;
   runtimeMin?: number;
@@ -52,7 +50,6 @@ export interface MovieFilters {
   prizeTop: boolean;
   awards: string[];
   categories: string[];
-  awardYear?: number;
   minAwards?: number;
   sort: MovieSort;
   page: number;
@@ -432,61 +429,6 @@ export function countryLabel(code: string, locale: Locale) {
   }
 }
 
-export interface MovieFilterPreset {
-  id: string;
-  label: Record<Locale, string>;
-  filters: Partial<MovieFilters>;
-}
-
-export const MOVIE_PRESETS: MovieFilterPreset[] = [
-  {
-    id: "ss-top10",
-    label: { zh: "视与听 Top 10", en: "S&S Top 10" },
-    filters: {
-      lists: ["sight-and-sound-critics"],
-      maxRank: 10,
-      sort: "best_rank",
-    },
-  },
-  {
-    id: "cannes-90s",
-    label: { zh: "90 年代金棕榈", en: "90s Palme d'Or" },
-    filters: {
-      awards: ["cannes_film_festival"],
-      categories: ["Palme d'Or"],
-      yearFrom: 1990,
-      yearTo: 1999,
-      sort: "year",
-    },
-  },
-  {
-    id: "jp-top-prizes",
-    label: { zh: "日本片最高奖", en: "Japan Top Prizes" },
-    filters: {
-      prizeTop: true,
-      countries: ["JP"],
-      sort: "-top_prizes_count",
-    },
-  },
-  {
-    id: "korean-crime-100",
-    label: { zh: "百分钟韩语犯罪片", en: "Korean Crime ≤100m" },
-    filters: {
-      language: "Korean",
-      genres: ["Crime"],
-      runtimeMax: 100,
-    },
-  },
-  {
-    id: "consensus",
-    label: { zh: "多次入榜经典", en: "Multi-list Classics" },
-    filters: {
-      minLists: 10,
-      sort: "-lists_count",
-    },
-  },
-];
-
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const SORT_SET = new Set<string>(MOVIE_SORTS);
 const LANGUAGE_SET = new Set<string>(LANGUAGES);
@@ -542,7 +484,6 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
   // Minimum thresholds of 0 match every film, so treat them as unset.
   const minLists = intInRange(raw.min_lists, 1, 10000);
   const minAwards = intInRange(raw.min_awards, 1, 10000);
-  const awardYear = intInRange(raw.award_year, 1900, 2100);
 
   const sortRaw = Array.isArray(raw.sort) ? raw.sort[0] : raw.sort;
   const sort = SORT_SET.has(sortRaw ?? "")
@@ -557,8 +498,6 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
   const prizeRaw = Array.isArray(raw.prize_tier) ? raw.prize_tier[0] : raw.prize_tier;
 
   return {
-    q: text(raw.q),
-    director: text(raw.director),
     yearFrom,
     yearTo,
     runtimeMin,
@@ -576,17 +515,10 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
     prizeTop: prizeRaw === "top",
     awards: slugArray(raw.award),
     categories: uniqueStrings(raw.category).map((item) => item.slice(0, 120)),
-    awardYear,
     minAwards,
     sort,
     page: Math.max(1, intInRange(raw.page, 1, 100000) ?? 1),
   };
-}
-
-export function presetToFilters(
-  preset: MovieFilterPreset,
-): MovieFilters {
-  return { ...DEFAULT_FILTERS, ...preset.filters };
 }
 
 /** Converts filters to clean URL params (defaults and `page=1` are omitted). */
@@ -594,8 +526,6 @@ export function movieFiltersToQuery(
   filters: MovieFilters,
 ): Record<string, string | string[] | undefined> {
   const out: Record<string, string | string[] | undefined> = {};
-  if (filters.q) out.q = filters.q;
-  if (filters.director) out.director = filters.director;
   if (filters.yearFrom != null) out.year_from = String(filters.yearFrom);
   if (filters.yearTo != null) out.year_to = String(filters.yearTo);
   if (filters.runtimeMin != null) out.runtime_min = String(filters.runtimeMin);
@@ -613,7 +543,6 @@ export function movieFiltersToQuery(
   if (filters.prizeTop) out.prize_tier = "top";
   if (filters.awards.length) out.award = filters.awards;
   if (filters.categories.length) out.category = filters.categories;
-  if (filters.awardYear != null) out.award_year = String(filters.awardYear);
   if (filters.minAwards != null) out.min_awards = String(filters.minAwards);
   if (filters.sort !== DEFAULT_SORT) out.sort = filters.sort;
   if (filters.page > 1) out.page = String(filters.page);
@@ -651,8 +580,6 @@ export function movieFiltersKey(filters: MovieFilters): string {
 
 export function countActiveFilters(filters: MovieFilters): number {
   let count = 0;
-  if (filters.q) count++;
-  if (filters.director) count++;
   if (filters.yearFrom != null || filters.yearTo != null) count++;
   if (filters.runtimeMin != null || filters.runtimeMax != null) count++;
   if (filters.genres.length) count++;
@@ -664,7 +591,6 @@ export function countActiveFilters(filters: MovieFilters): number {
   if (filters.prizeTop) count++;
   if (filters.awards.length) count++;
   if (filters.categories.length) count++;
-  if (filters.awardYear != null) count++;
   if (filters.minAwards != null) count++;
   return count;
 }
@@ -676,8 +602,6 @@ export function movieFiltersToApiParams(
   offset: number,
 ): Record<string, string | number | string[] | undefined> {
   return {
-    q: filters.q,
-    director: filters.director,
     year_from: filters.yearFrom,
     year_to: filters.yearTo,
     runtime_min: filters.runtimeMin,
@@ -696,7 +620,6 @@ export function movieFiltersToApiParams(
     prize_tier: filters.prizeTop ? "top" : undefined,
     award: filters.awards.length ? filters.awards : undefined,
     category: filters.categories.length ? filters.categories : undefined,
-    award_year: filters.awardYear,
     min_awards: filters.minAwards,
     sort: filters.sort,
     limit: pageSize,

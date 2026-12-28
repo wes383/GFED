@@ -111,8 +111,6 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
     }
   }
 
-  const awardYears = (singleAwardDetail?.years ?? []).map(String);
-
   const cards = await mapWithConcurrency(
     result?.items ?? [],
     8,
@@ -145,7 +143,6 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
           awardOptions={awardOptions}
           listOptions={listOptions}
           categoryOptions={categoryOptions}
-          awardYears={awardYears}
         />
 
         <PendingDim>

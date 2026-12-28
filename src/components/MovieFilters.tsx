@@ -2,11 +2,9 @@
 
 import {
   CheckIcon,
-  SearchIcon,
   SlidersHorizontalIcon,
   XIcon,
 } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
@@ -14,7 +12,6 @@ import { MultiSelectFilter, SingleSelectFilter, type FilterOption } from "@/comp
 import { RangeSliderField, SingleSliderField } from "@/components/SliderFilterField";
 import NativeSelect from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
@@ -34,13 +31,11 @@ import {
   languageLabel,
   MAX_RANK_STOPS,
   maxRankToSliderIndex,
-  MOVIE_PRESETS,
   RUNTIME_SLIDER_MAX,
   type MovieFilters as MovieFiltersState,
   movieFiltersKey,
   movieFiltersToPath,
   parseMovieFilters,
-  presetToFilters,
   sliderIndexToMaxRank,
   SORT_OPTIONS,
   YEAR_SLIDER_MAX,
@@ -60,7 +55,6 @@ interface Props {
   awardOptions: FilterOption[];
   listOptions: FilterOption[];
   categoryOptions: FilterOption[];
-  awardYears: string[];
 }
 
 function sortLabel(
@@ -68,12 +62,6 @@ function sortLabel(
   labels: Dictionary["moviesFilter"]["sortOptions"],
 ) {
   return labels[sort as keyof typeof labels] ?? sort;
-}
-
-function parseNum(value: string): number | undefined {
-  const trimmed = value.trim();
-  if (!trimmed || !/^\d+$/.test(trimmed)) return undefined;
-  return Number(trimmed);
 }
 
 function Chip({
@@ -133,7 +121,6 @@ export default function MovieFilters({
   awardOptions,
   listOptions,
   categoryOptions,
-  awardYears,
 }: Props) {
   const router = useRouter();
   const { run } = usePendingNav();
@@ -266,82 +253,29 @@ export default function MovieFilters({
     </div>
   );
 
-  const presetsRow = (
-    <div className="mb-4 flex flex-wrap items-center gap-1.5">
-      <span className="eyebrow mr-1 hidden sm:inline">{t.presetsLabel}</span>
-      {MOVIE_PRESETS.map((preset) => {
-        const presetFilters = presetToFilters(preset);
-        const active = movieFiltersKey(presetFilters) === currentKey;
-        return (
-          <Link
-            key={preset.id}
-            href={movieFiltersToPath(presetFilters)}
-            prefetch={false}
-            scroll={false}
-            aria-current={active ? "true" : undefined}
-            className={cn(
-              "flex h-10 items-center rounded-xl border px-3 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:h-7 sm:rounded-md sm:px-2.5",
-              active
-                ? "border-border-strong bg-surface-3 font-medium text-text"
-                : "border-border bg-surface-1 text-text-secondary hover:border-border-strong hover:bg-surface-2 hover:text-text",
-            )}
-          >
-            {preset.label[locale]}
-          </Link>
-        );
-      })}
-    </div>
-  );
-
   const popoverAutoApply = (open: boolean) => {
     if (!open && movieFiltersKey(draft) !== currentKey) applyDraft();
   };
 
-  const numberField = (
-    id: string,
-    label: string,
-    value: number | undefined,
-    onChange: (next: number | undefined) => void,
-    placeholder: string,
-    min: number,
-    max: number,
-    listId?: string,
-  ) => (
-    <div>
-      <FieldLabel htmlFor={id} label={label} />
-      <Input
-        id={id}
-        type="number"
-        inputMode="numeric"
-        min={min}
-        max={max}
-        list={listId}
-        value={value ?? ""}
-        placeholder={placeholder}
-        onChange={(event) => onChange(parseNum(event.target.value))}
-        className="h-10 rounded-xl text-[16px] sm:h-8 sm:rounded-md sm:text-[13px]"
-      />
-    </div>
-  );
-
-  // Plain JSX builders (not nested components) so focus and thumb drags are never reset by re-renders.
   const commitSlider = (patch: Partial<MovieFiltersState>) =>
     applyDraft({ ...draft, ...patch, page: 1 });
 
   const yearSlider = (desktop: boolean) => (
     <RangeSliderField
-      id={`${uid}-${desktop ? "year" : "m-year"}`}
       label={t.yearLabel}
       min={YEAR_SLIDER_MIN}
       max={YEAR_SLIDER_MAX}
       step={1}
       minGap={1}
-      inputMax={2100}
       low={draft.yearFrom}
       high={draft.yearTo}
-      lowPlaceholder={t.yearFromPlaceholder}
-      highPlaceholder={t.yearToPlaceholder}
+      anyLabel={t.anyValue}
       clearLabel={t.popoverClear}
+      tickLabels={[String(YEAR_SLIDER_MIN), String(YEAR_SLIDER_MAX)]}
+      thumbLabels={[
+        `${t.yearLabel} ${t.yearFromPlaceholder}`,
+        `${t.yearLabel} ${t.yearToPlaceholder}`,
+      ]}
       onChange={(yearFrom, yearTo) => update({ yearFrom, yearTo })}
       onCommit={
         desktop
@@ -353,18 +287,20 @@ export default function MovieFilters({
 
   const runtimeSlider = (desktop: boolean) => (
     <RangeSliderField
-      id={`${uid}-${desktop ? "runtime" : "m-runtime"}`}
       label={t.runtimeLabel}
       min={0}
       max={RUNTIME_SLIDER_MAX}
       step={5}
       minGap={1}
-      inputMax={2000}
       low={draft.runtimeMin}
       high={draft.runtimeMax}
-      lowPlaceholder={t.runtimeMinPlaceholder}
-      highPlaceholder={t.runtimeMaxPlaceholder}
+      anyLabel={t.anyValue}
       clearLabel={t.popoverClear}
+      tickLabels={["0", String(RUNTIME_SLIDER_MAX)]}
+      thumbLabels={[
+        `${t.runtimeLabel} ${t.runtimeMinPlaceholder}`,
+        `${t.runtimeLabel} ${t.runtimeMaxPlaceholder}`,
+      ]}
       onChange={(runtimeMin, runtimeMax) => update({ runtimeMin, runtimeMax })}
       onCommit={
         desktop
@@ -376,15 +312,12 @@ export default function MovieFilters({
 
   const rankSlider = (desktop: boolean) => (
     <SingleSliderField
-      id={`${uid}-${desktop ? "max-rank" : "m-max-rank"}`}
       label={t.maxRankLabel}
       value={draft.maxRank}
+      display={draft.maxRank != null ? `Top ${draft.maxRank}` : t.anyValue}
       sliderMin={0}
       sliderMax={MAX_RANK_STOPS.length}
       step={1}
-      inputMin={1}
-      inputMax={100000}
-      placeholder={t.maxRankPlaceholder}
       clearLabel={t.popoverClear}
       toSlider={maxRankToSliderIndex}
       fromSlider={sliderIndexToMaxRank}
@@ -398,15 +331,12 @@ export default function MovieFilters({
 
   const minListsSlider = (desktop: boolean) => (
     <SingleSliderField
-      id={`${uid}-${desktop ? "min-lists" : "m-min-lists"}`}
       label={t.minListsLabel}
       value={draft.minLists}
+      display={draft.minLists != null ? String(draft.minLists) : t.anyValue}
       sliderMin={0}
       sliderMax={50}
       step={1}
-      inputMin={1}
-      inputMax={10000}
-      placeholder="0"
       clearLabel={t.popoverClear}
       tickLabels={["0", "25", "50"]}
       onChange={(minLists) => update({ minLists })}
@@ -418,15 +348,12 @@ export default function MovieFilters({
 
   const minAwardsSlider = (desktop: boolean) => (
     <SingleSliderField
-      id={`${uid}-${desktop ? "min-awards" : "m-min-awards"}`}
       label={t.minAwardsLabel}
       value={draft.minAwards}
+      display={draft.minAwards != null ? String(draft.minAwards) : t.anyValue}
       sliderMin={0}
       sliderMax={35}
       step={1}
-      inputMin={1}
-      inputMax={10000}
-      placeholder="0"
       clearLabel={t.popoverClear}
       tickLabels={["0", "35"]}
       onChange={(minAwards) => update({ minAwards })}
@@ -438,7 +365,6 @@ export default function MovieFilters({
 
   return (
     <div>
-      {presetsRow}
 
       {/* Mobile toolbar */}
       <div className="mb-4 flex items-center justify-between gap-3 sm:hidden">
@@ -575,67 +501,7 @@ export default function MovieFilters({
             {minListsSlider(true)}
             {minAwardsSlider(true)}
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4">
-            <div>
-              <FieldLabel htmlFor={`${uid}-q`} label={t.searchLabel} />
-              <div className="relative">
-                <SearchIcon
-                  aria-hidden
-                  className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-text-quaternary"
-                />
-                <Input
-                  id={`${uid}-q`}
-                  value={draft.q ?? ""}
-                  placeholder={t.searchPlaceholder}
-                  onChange={(event) =>
-                    update({ q: event.target.value || undefined })
-                  }
-                  className="pl-8"
-                />
-              </div>
-            </div>
-            <div>
-              <FieldLabel htmlFor={`${uid}-director`} label={t.directorLabel} />
-              <Input
-                id={`${uid}-director`}
-                value={draft.director ?? ""}
-                placeholder={t.directorPlaceholder}
-                onChange={(event) =>
-                  update({ director: event.target.value || undefined })
-                }
-              />
-            </div>
-            {numberField(
-              `${uid}-award-year`,
-              t.awardYearLabel,
-              draft.awardYear,
-              (awardYear) => update({ awardYear }),
-              t.awardYearPlaceholder,
-              1900,
-              2100,
-              awardYears.length ? `${uid}-award-years` : undefined,
-            )}
-            <label className="flex min-h-8 cursor-pointer items-center gap-2 self-end text-[12px] text-text-secondary">
-              <input
-                type="checkbox"
-                checked={draft.includeUnknown}
-                onChange={(event) =>
-                  update({ includeUnknown: event.target.checked })
-                }
-                className="size-3.5 accent-[var(--brand-solid)]"
-              />
-              {t.includeUnknown}
-            </label>
-          </div>
         </div>
-
-        {awardYears.length > 0 && (
-          <datalist id={`${uid}-award-years`}>
-            {awardYears.map((year) => (
-              <option key={year} value={year} />
-            ))}
-          </datalist>
-        )}
 
         <div className="mt-3 space-y-2 border-t border-border-subtle pt-3">
           {draft.prizeTop && (
@@ -646,7 +512,18 @@ export default function MovieFilters({
           <p className="text-[11px] leading-relaxed text-text-quaternary">
             {categoryHint} {t.bindingHint}
           </p>
-          <div className="flex flex-wrap items-center justify-end gap-3 pt-0.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
+            <label className="flex min-h-7 cursor-pointer items-center gap-2 text-[12px] text-text-secondary">
+              <input
+                type="checkbox"
+                checked={draft.includeUnknown}
+                onChange={(event) =>
+                  update({ includeUnknown: event.target.checked })
+                }
+                className="size-3.5 accent-[var(--brand-solid)]"
+              />
+              {t.includeUnknown}
+            </label>
             <div className="flex items-center gap-2">
               <Button
                 type="button"
@@ -939,48 +816,12 @@ export default function MovieFilters({
                   </p>
                 </section>
 
-                <section className="grid grid-cols-2 gap-x-3 gap-y-3">
-                  <div className="col-span-2">
-                    <FieldLabel htmlFor={`${uid}-m-q`} label={t.searchLabel} />
-                    <Input
-                      id={`${uid}-m-q`}
-                      value={draft.q ?? ""}
-                      placeholder={t.searchPlaceholder}
-                      onChange={(event) =>
-                        update({ q: event.target.value || undefined })
-                      }
-                    />
-                    <p className="mt-1 text-[11px] text-text-quaternary">{t.searchHint}</p>
-                  </div>
-                  <div className="col-span-2">
-                    <FieldLabel htmlFor={`${uid}-m-director`} label={t.directorLabel} />
-                    <Input
-                      id={`${uid}-m-director`}
-                      value={draft.director ?? ""}
-                      placeholder={t.directorPlaceholder}
-                      onChange={(event) =>
-                        update({ director: event.target.value || undefined })
-                      }
-                    />
-                  </div>
-
+                <section className="grid grid-cols-2 gap-x-3 gap-y-4">
                   <div className="col-span-2">{yearSlider(false)}</div>
                   <div className="col-span-2">{runtimeSlider(false)}</div>
                   <div className="col-span-2">{rankSlider(false)}</div>
                   {minListsSlider(false)}
                   {minAwardsSlider(false)}
-                  <div className="col-span-2">
-                    {numberField(
-                      `${uid}-m-award-year`,
-                      t.awardYearLabel,
-                      draft.awardYear,
-                      (awardYear) => update({ awardYear }),
-                      t.awardYearPlaceholder,
-                      1900,
-                      2100,
-                      awardYears.length ? `${uid}-award-years` : undefined,
-                    )}
-                  </div>
 
                   <label className="col-span-2 flex min-h-10 items-center gap-2 text-[12.5px] text-text-secondary">
                     <input

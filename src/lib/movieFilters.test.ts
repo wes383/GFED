@@ -9,8 +9,6 @@ import {
   movieFiltersToApiParams,
   movieFiltersToQuery,
   parseMovieFilters,
-  presetToFilters,
-  MOVIE_PRESETS,
   maxRankToSliderIndex,
   sliderIndexToMaxRank,
 } from "./movieFilters";
@@ -47,7 +45,6 @@ describe("movieFilters", () => {
       runtime_min: "-1",
       max_rank: "0",
       min_awards: "abc",
-      award_year: "1850",
       sort: "invalid",
       genre_mode: "sometimes",
       prize_tier: "top",
@@ -59,7 +56,6 @@ describe("movieFilters", () => {
     expect(filters.runtimeMin).toBeUndefined();
     expect(filters.maxRank).toBeUndefined();
     expect(filters.minAwards).toBeUndefined();
-    expect(filters.awardYear).toBeUndefined();
     expect(filters.sort).toBe(DEFAULT_FILTERS.sort);
     expect(filters.genreMode).toBe("any");
     expect(filters.prizeTop).toBe(true);
@@ -74,7 +70,6 @@ describe("movieFilters", () => {
       runtime_min: "0",
       runtime_max: "2000",
       max_rank: "1",
-      award_year: "1900",
       include_unknown: "true",
       genre_mode: "all",
       genre: "Crime,Thriller",
@@ -83,7 +78,6 @@ describe("movieFilters", () => {
     expect(filters.yearTo).toBe(2100);
     expect(filters.runtimeMax).toBe(2000);
     expect(filters.maxRank).toBe(1);
-    expect(filters.awardYear).toBe(1900);
     expect(filters.includeUnknown).toBe(true);
     expect(filters.genreMode).toBe("all");
   });
@@ -131,12 +125,19 @@ describe("movieFilters", () => {
     expect(movieFiltersKey(a)).toBe(movieFiltersKey(b));
   });
 
-  it("every preset builds valid, active filters", () => {
-    for (const preset of MOVIE_PRESETS) {
-      const filters = presetToFilters(preset);
-      expect(countActiveFilters(filters)).toBeGreaterThan(0);
-      expect(parseMovieFilters(movieFiltersToQuery(filters))).toEqual(filters);
-    }
+  it("ignores unsupported legacy query params", () => {
+    const filters = parseMovieFilters({
+      q: "jaws",
+      director: "Spielberg",
+      award_year: "1995",
+      year_from: "1990",
+    });
+    expect(filters.yearFrom).toBe(1990);
+    expect(countActiveFilters(filters)).toBe(1);
+    const api = movieFiltersToApiParams(filters, 36, 0);
+    expect(api).not.toHaveProperty("q");
+    expect(api).not.toHaveProperty("director");
+    expect(api).not.toHaveProperty("award_year");
   });
 
   it("treats zero minimum list/award thresholds as unset", () => {
