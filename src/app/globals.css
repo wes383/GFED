@@ -668,3 +668,56 @@ body:has([data-hero-backdrop]) header [role="search"] button[data-search-cancel]
     border-radius: var(--radius-xl);
   }
 }
+
+/* Fullscreen mobile menu motion: the backdrop only fades while items rise in
+   sequence. Items use backwards fill so completed animations never override
+   link hover or active states. Exit skips staggering to keep closing snappy. */
+@keyframes header-menu-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes header-menu-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes header-menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .header-menu-surface[data-state="open"] {
+    animation: header-menu-fade-in 240ms ease-out both;
+  }
+
+  /* forwards keeps the surface at opacity 0 until Radix unmounts on animationend. */
+  .header-menu-surface[data-state="closed"] {
+    animation: header-menu-fade-out 170ms ease-in forwards;
+  }
+
+  .header-menu-surface[data-state="open"] .header-menu-item {
+    animation: header-menu-item-in 380ms var(--motion-soft) backwards;
+    animation-delay: calc(35ms + var(--menu-index, 0) * 35ms);
+  }
+
+  .header-menu-surface[data-state="open"] .header-menu-footer {
+    animation: header-menu-item-in 340ms var(--motion-soft) backwards;
+    animation-delay: 170ms;
+  }
+}

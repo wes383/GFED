@@ -3,7 +3,7 @@
 import { ChevronRightIcon, MenuIcon, XIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { Dialog } from "radix-ui";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/prefs";
@@ -67,8 +67,7 @@ export default function HeaderMenu({
       </div>
 
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/40 duration-150 data-closed:animate-out data-closed:fade-out-0 data-open:animate-in data-open:fade-in-0 sm:hidden" />
-        <Dialog.Content className="fixed inset-0 z-50 bg-bg text-text outline-none duration-150 data-closed:animate-out data-closed:fade-out-0 data-open:animate-in data-open:fade-in-0 sm:hidden">
+        <Dialog.Content className="header-menu-surface fixed inset-0 z-50 bg-bg text-text outline-none sm:hidden">
           <Dialog.Description className="sr-only">
             {label}
           </Dialog.Description>
@@ -94,7 +93,7 @@ export default function HeaderMenu({
               aria-label={label}
               className="mt-2 flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto pt-1"
             >
-              {items.map((item) => {
+              {items.map((item, index) => {
                 const active =
                   pathname === item.href ||
                   pathname.startsWith(`${item.href}/`);
@@ -106,8 +105,9 @@ export default function HeaderMenu({
                     prefetch={false}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setOpen(false)}
+                    style={{ "--menu-index": index } as CSSProperties}
                     className={cn(
-                      "flex h-12 shrink-0 items-center justify-between rounded-xl px-3 text-[16px] font-medium outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring",
+                      "header-menu-item flex h-12 shrink-0 items-center justify-between rounded-xl px-3 text-[16px] font-medium outline-none transition-colors duration-150 ease-soft focus-visible:ring-2 focus-visible:ring-brand-ring",
                       active
                         ? "bg-surface-3 text-text"
                         : "text-text-secondary hover:bg-surface-2 hover:text-text",
@@ -123,7 +123,7 @@ export default function HeaderMenu({
               })}
             </nav>
 
-            <div className="space-y-2 border-t border-border-subtle px-1 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="header-menu-footer space-y-2 border-t border-border-subtle px-1 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-[13px] text-text-secondary">
                   {themeLabel}
