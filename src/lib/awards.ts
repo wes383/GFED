@@ -14,7 +14,7 @@ const BASE =
  * without this a page revisits a payload captured before the change (e.g. award
  * bodies served without `categories`).
  */
-const SCHEMA = "7";
+const SCHEMA = "8";
 
 export interface Award {
   body: string;
