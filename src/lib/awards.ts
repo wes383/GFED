@@ -1,4 +1,5 @@
 import { unstable_cache } from "next/cache";
+import { mapWithConcurrency } from "./concurrency";
 import {
   type MovieFilters,
   movieFiltersToApiParams,
@@ -284,3 +285,19 @@ export async function getAward(
     throw error;
   }
 }
+
+/** Fetches every body's category names once so per-body pickers work offline of further API calls. */
+export const getAllAwardCategories = unstable_cache(
+  async (): Promise<Record<string, string[]>> => {
+    const catalog = await getAwards();
+    if (!catalog) throw new Error("Awards catalog unavailable");
+    const slugs = catalog.awards.map((body) => body.slug);
+    const pairs = await mapWithConcurrency(slugs, 8, async (slug) => {
+      const detail = await getAward(slug, { limit: 1, offset: 0 });
+      return [slug, detail?.categories ?? []] as const;
+    });
+    return Object.fromEntries(pairs);
+  },
+  ["all-award-categories"],
+  { revalidate: 86400 },
+);

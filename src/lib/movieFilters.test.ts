@@ -26,7 +26,7 @@ describe("movieFilters", () => {
       country: "jp,fr",
       list: "sight-and-sound-critics,tspdt-1000",
       award: ["oscar", "cannes_film_festival"],
-      category: "Best Picture,Directing",
+      award_cat: ["oscar|Best Picture", "oscar|Directing", "oscar|Best Picture"],
     });
     expect(filters.genres).toEqual(["Crime", "Thriller"]);
     expect(filters.countries).toEqual(["JP", "FR"]);
@@ -35,7 +35,78 @@ describe("movieFilters", () => {
       "tspdt-1000",
     ]);
     expect(filters.awards).toEqual(["oscar", "cannes_film_festival"]);
-    expect(filters.categories).toEqual(["Best Picture", "Directing"]);
+    expect(filters.categoryByAward).toEqual({
+      oscar: ["Best Picture", "Directing"],
+    });
+  });
+
+  it("binds categories per selected body without comma-splitting category names", () => {
+    const commaCategory =
+      "Best Feature Film with Mass Appeal, Wholesome Entertainment and Aesthetic Value";
+    const filters = parseMovieFilters({
+      award: "oscar,bafta,india_national_film_awards",
+      award_cat: [
+        "oscar|Best Picture",
+        "bafta|Best Film",
+        `india_national_film_awards|${commaCategory}`,
+        "cannes_film_festival|Palme d'Or",
+      ],
+    });
+    expect(filters.categoryByAward).toEqual({
+      oscar: ["Best Picture"],
+      bafta: ["Best Film"],
+      india_national_film_awards: [commaCategory],
+    });
+    expect(parseMovieFilters(movieFiltersToQuery(filters))).toEqual(filters);
+    expect(countActiveFilters(filters)).toBe(2);
+
+    const api = movieFiltersToApiParams(filters, 36, 0);
+    expect(api.award).toBeUndefined();
+    expect(api).not.toHaveProperty("category");
+    expect(api.award_category).toEqual([
+      "oscar|Best Picture",
+      "bafta|Best Film",
+      `india_national_film_awards|${commaCategory}`,
+    ]);
+  });
+
+  it("uses plain award params when no body has category selections", () => {
+    const filters = parseMovieFilters({
+      award: "oscar,bafta",
+      award_mode: "all",
+    });
+    const api = movieFiltersToApiParams(filters, 36, 0);
+    expect(api.award).toEqual(["oscar", "bafta"]);
+    expect(api.award_mode).toBe("all");
+    expect(api.award_category).toBeUndefined();
+    expect(api.category_mode).toBeUndefined();
+  });
+
+  it("scopes category_mode=all to bodies with at least two categories", () => {
+    const spreadOut = parseMovieFilters({
+      award: "oscar,bafta",
+      award_cat: ["oscar|Best Picture", "bafta|Best Film"],
+      category_mode: "all",
+    });
+    expect(spreadOut.categoryMode).toBe("any");
+    expect(movieFiltersToQuery(spreadOut).category_mode).toBeUndefined();
+    expect(movieFiltersToApiParams(spreadOut, 36, 0).category_mode).toBeUndefined();
+
+    const sameBody = parseMovieFilters({
+      award: "oscar,bafta",
+      award_cat: ["oscar|Best Picture", "oscar|Directing"],
+      category_mode: "all",
+      award_mode: "all",
+    });
+    expect(sameBody.categoryMode).toBe("all");
+    const api = movieFiltersToApiParams(sameBody, 36, 0);
+    expect(api.category_mode).toBe("all");
+    expect(api.award_mode).toBe("all");
+    expect(api.award_category).toEqual([
+      "oscar|Best Picture",
+      "oscar|Directing",
+      "bafta",
+    ]);
   });
 
   it("drops invalid numeric values and slugs so the API never returns 400", () => {
@@ -103,7 +174,7 @@ describe("movieFilters", () => {
       list_mode: "All",
       award: "cannes_film_festival,oscar",
       award_mode: "or",
-      category: "Best Picture,Directing",
+      award_cat: ["oscar|Best Picture", "oscar|Directing"],
       category_mode: "AND",
     });
     expect(filters.genreMode).toBe("all");
@@ -120,6 +191,11 @@ describe("movieFilters", () => {
     expect(api.list_mode).toBe("all");
     expect(api.award_mode).toBeUndefined();
     expect(api.category_mode).toBe("all");
+    expect(api.award_category).toEqual([
+      "cannes_film_festival",
+      "oscar|Best Picture",
+      "oscar|Directing",
+    ]);
     expect(api.language).toEqual(["French", "Italian"]);
 
     const query = movieFiltersToQuery(filters);
@@ -179,14 +255,17 @@ describe("movieFilters", () => {
       q: "jaws",
       director: "Spielberg",
       award_year: "1995",
+      category: "Best Picture",
       year_from: "1990",
     });
     expect(filters.yearFrom).toBe(1990);
+    expect(filters.categoryByAward).toEqual({});
     expect(countActiveFilters(filters)).toBe(1);
     const api = movieFiltersToApiParams(filters, 36, 0);
     expect(api).not.toHaveProperty("q");
     expect(api).not.toHaveProperty("director");
     expect(api).not.toHaveProperty("award_year");
+    expect(api).not.toHaveProperty("category");
   });
 
   it("treats zero minimum list/award thresholds as unset", () => {

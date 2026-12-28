@@ -54,13 +54,36 @@ interface Props {
   filters: MovieFiltersState;
   awardOptions: FilterOption[];
   listOptions: FilterOption[];
-  categoryOptions: FilterOption[];
+  categoryOptionsByAward: Record<string, FilterOption[]>;
 }
 
 function categoryOptionLabel(option: FilterOption) {
   return option.subLabel
     ? `${option.label} · ${option.subLabel}`
     : option.label;
+}
+
+function withAwards(
+  prev: MovieFiltersState,
+  awards: string[],
+): Partial<MovieFiltersState> {
+  const nextMap: Record<string, string[]> = {};
+  for (const slug of awards) {
+    const list = prev.categoryByAward[slug];
+    if (list?.length) nextMap[slug] = list;
+  }
+  return { awards, categoryByAward: nextMap };
+}
+
+function withBodyCategories(
+  prev: MovieFiltersState,
+  slug: string,
+  categories: string[],
+): Partial<MovieFiltersState> {
+  const nextMap = { ...prev.categoryByAward };
+  if (categories.length) nextMap[slug] = categories;
+  else delete nextMap[slug];
+  return { categoryByAward: nextMap };
 }
 
 function sortLabel(
@@ -126,7 +149,7 @@ export default function MovieFilters({
   filters,
   awardOptions,
   listOptions,
-  categoryOptions,
+  categoryOptionsByAward,
 }: Props) {
   const router = useRouter();
   const { run } = usePendingNav();
@@ -496,7 +519,7 @@ export default function MovieFilters({
             label={t.awardsLabel}
             options={awardOptions}
             selected={draft.awards}
-            onChange={(awards) => update({ awards })}
+            onChange={(awards) => update(withAwards(draft, awards))}
             onOpenChange={popoverAutoApply}
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
@@ -505,21 +528,6 @@ export default function MovieFilters({
               draft.awards.length,
               draft.awardMode,
               (awardMode) => update({ awardMode }),
-            )}
-          />
-          <MultiSelectFilter
-            label={t.categoryLabel}
-            options={categoryOptions}
-            selected={draft.categories}
-            onChange={(categories) => update({ categories })}
-            onOpenChange={popoverAutoApply}
-            searchPlaceholder={t.categorySearchPlaceholder}
-            clearLabel={t.popoverClear}
-            emptyLabel={t.popoverEmpty}
-            footer={modeFooter(
-              draft.categories.length,
-              draft.categoryMode,
-              (categoryMode) => update({ categoryMode }),
             )}
           />
           <button
@@ -539,6 +547,105 @@ export default function MovieFilters({
             {t.prizeTopLabel}
           </button>
           <div className="ml-auto">{sortSelectDesktop}</div>
+        </div>
+
+        <div className="mt-3 border-t border-border-subtle pt-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-[11.5px] font-medium text-text-tertiary">
+              {t.categoryByAwardLabel}
+            </p>
+            {draft.awards.length >= 2 && (
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] text-text-quaternary">
+                  {t.awardModeBetweenLabel}
+                </span>
+                {modeSwitch(
+                  draft.awardMode,
+                  (awardMode) => applyDraft({ ...draft, awardMode }),
+                  true,
+                )}
+              </div>
+            )}
+          </div>
+          {draft.awards.length === 0 ? (
+            <p className="mt-1.5 text-[11px] text-text-quaternary">
+              {t.selectAwardFirstHint}
+            </p>
+          ) : (
+            <div className="mt-2.5 grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
+              {draft.awards.map((slug) => {
+                const bodyLabel =
+                  awardOptions.find((option) => option.value === slug)
+                    ?.label ?? slug;
+                const baseOptions = categoryOptionsByAward[slug] ?? [];
+                const selected = draft.categoryByAward[slug] ?? [];
+                const options = [...baseOptions];
+                for (const value of selected) {
+                  if (!options.some((option) => option.value === value)) {
+                    options.push({ value, label: value });
+                  }
+                }
+                return (
+                  <div
+                    key={slug}
+                    className="rounded-lg border border-border-subtle bg-surface-2/40 p-2.5"
+                  >
+                    <div className="mb-1.5 flex items-center justify-between gap-2">
+                      <span
+                        className="min-w-0 flex-1 truncate text-[12px] font-medium text-text"
+                        title={bodyLabel}
+                      >
+                        {bodyLabel}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`${t.popoverClear} ${bodyLabel}`}
+                        title={t.popoverClear}
+                        onClick={() =>
+                          applyDraft({
+                            ...draft,
+                            ...withAwards(
+                              draft,
+                              draft.awards.filter((item) => item !== slug),
+                            ),
+                          })
+                        }
+                        className="rounded p-0.5 text-text-quaternary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+                      >
+                        <XIcon className="size-3.5" aria-hidden />
+                      </button>
+                    </div>
+                    <MultiSelectFilter
+                      label={t.categoryLabel}
+                      options={options}
+                      selected={selected}
+                      onChange={(categories) =>
+                        update(withBodyCategories(draft, slug, categories))
+                      }
+                      onOpenChange={popoverAutoApply}
+                      searchPlaceholder={t.categorySearchPlaceholder}
+                      clearLabel={t.popoverClear}
+                      emptyLabel={t.popoverEmpty}
+                      className="w-full"
+                      footer={
+                        selected.length >= 2 ? (
+                          <div className="flex items-center gap-1.5 text-[11px] text-text-tertiary">
+                            <span>{t.categoryModeWithinLabel}</span>
+                            {modeSwitch(
+                              draft.categoryMode,
+                              (categoryMode) =>
+                                update({ categoryMode }),
+                              true,
+                            )}
+                          </div>
+                        ) : undefined
+                      }
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         <div className="mt-4 space-y-3.5">
@@ -815,7 +922,7 @@ export default function MovieFilters({
                     value=""
                     onChange={(next) => {
                       if (next && !draft.awards.includes(next)) {
-                        update({ awards: [...draft.awards, next] });
+                        update(withAwards(draft, [...draft.awards, next]));
                       }
                     }}
                     options={[
@@ -838,9 +945,14 @@ export default function MovieFilters({
                             key={slug}
                             active
                             onClick={() =>
-                              update({
-                                awards: draft.awards.filter((item) => item !== slug),
-                              })
+                              update(
+                                withAwards(
+                                  draft,
+                                  draft.awards.filter(
+                                    (item) => item !== slug,
+                                  ),
+                                ),
+                              )
                             }
                           >
                             {label}
@@ -866,63 +978,114 @@ export default function MovieFilters({
                   )}
                 </section>
 
-                <section className="space-y-2">
-                  <p className="text-[12px] font-medium text-text">{t.categoryLabel}</p>
-                  <NativeSelect
-                    value=""
-                    onChange={(next) => {
-                      if (next && !draft.categories.includes(next)) {
-                        update({ categories: [...draft.categories, next] });
-                      }
-                    }}
-                    options={[
-                      { value: "", label: t.categoryLabel },
-                      ...categoryOptions
-                        .filter(
-                          (option) =>
-                            !draft.categories.includes(option.value),
-                        )
-                        .map((option) => ({
-                          value: option.value,
-                          label: categoryOptionLabel(option),
-                        })),
-                    ]}
-                    label={t.categoryLabel}
-                    className="w-full"
-                  />
-                  {draft.categories.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {draft.categories.map((value) => {
-                        const option = categoryOptions.find(
-                          (item) => item.value === value,
-                        );
-                        const label = option
-                          ? categoryOptionLabel(option)
-                          : value;
+                <section className="space-y-2.5">
+                  <p className="text-[12px] font-medium text-text">
+                    {t.categoryByAwardLabel}
+                  </p>
+                  {draft.awards.length === 0 ? (
+                    <p className="text-[11.5px] leading-relaxed text-text-quaternary">
+                      {t.selectAwardFirstHint}
+                    </p>
+                  ) : (
+                    <div className="space-y-3">
+                      {draft.awards.map((slug) => {
+                        const bodyLabel =
+                          awardOptions.find((option) => option.value === slug)
+                            ?.label ?? slug;
+                        const baseOptions = categoryOptionsByAward[slug] ?? [];
+                        const selected = draft.categoryByAward[slug] ?? [];
+                        const options = [...baseOptions];
+                        for (const value of selected) {
+                          if (!options.some((option) => option.value === value)) {
+                            options.push({ value, label: value });
+                          }
+                        }
                         return (
-                          <Chip
-                            key={value}
-                            active
-                            onClick={() =>
-                              update({
-                                categories: draft.categories.filter((item) => item !== value),
-                              })
-                            }
+                          <div
+                            key={slug}
+                            className="space-y-2 rounded-xl border border-border-subtle p-3"
                           >
-                            {label}
-                            <XIcon className="size-3 opacity-70" aria-hidden />
-                          </Chip>
+                            <p className="text-[12px] font-medium text-text">
+                              {bodyLabel}
+                            </p>
+                            <NativeSelect
+                              value=""
+                              onChange={(next) => {
+                                if (next && !selected.includes(next)) {
+                                  update(
+                                    withBodyCategories(draft, slug, [
+                                      ...selected,
+                                      next,
+                                    ]),
+                                  );
+                                }
+                              }}
+                              options={[
+                                { value: "", label: t.categoryLabel },
+                                ...options
+                                  .filter(
+                                    (option) =>
+                                      !selected.includes(option.value),
+                                  )
+                                  .map((option) => ({
+                                    value: option.value,
+                                    label: categoryOptionLabel(option),
+                                  })),
+                              ]}
+                              label={`${bodyLabel} ${t.categoryLabel}`}
+                              className="w-full"
+                            />
+                            {selected.length > 0 && (
+                              <div className="flex flex-wrap gap-1.5">
+                                {selected.map((value) => {
+                                  const option = options.find(
+                                    (item) => item.value === value,
+                                  );
+                                  const label = option
+                                    ? categoryOptionLabel(option)
+                                    : value;
+                                  return (
+                                    <Chip
+                                      key={value}
+                                      active
+                                      onClick={() =>
+                                        update(
+                                          withBodyCategories(
+                                            draft,
+                                            slug,
+                                            selected.filter(
+                                              (item) => item !== value,
+                                            ),
+                                          ),
+                                        )
+                                      }
+                                    >
+                                      {label}
+                                      <XIcon
+                                        className="size-3 opacity-70"
+                                        aria-hidden
+                                      />
+                                    </Chip>
+                                  );
+                                })}
+                              </div>
+                            )}
+                            {selected.length >= 2 && (
+                              <div className="flex items-center gap-2 pt-1">
+                                <span className="text-[11px] text-text-tertiary">
+                                  {t.categoryModeWithinLabel}
+                                </span>
+                                {modeSwitch(
+                                  draft.categoryMode,
+                                  (categoryMode) =>
+                                    update({ categoryMode }),
+                                  false,
+                                )}
+                              </div>
+                            )}
+                          </div>
                         );
                       })}
-                    </div>
-                  )}
-                  {draft.categories.length >= 2 && (
-                    <div className="pt-1">
-                      {modeSwitch(
-                        draft.categoryMode,
-                        (categoryMode) => update({ categoryMode }),
-                        false,
-                      )}
                     </div>
                   )}
                 </section>

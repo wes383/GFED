@@ -158,10 +158,14 @@ const zh = {
     prizeTopHint:
       "仅计入 34 个奖项的 42 项最高荣誉，如金棕榈、金狮、金熊、金贝壳、奥斯卡与各国最佳影片、主要影评人协会最佳影片、金球剧情/喜剧最佳影片、圣丹斯剧情评审团大奖、釜山新潮流奖、多伦多观众奖、DGA 长片导演奖等。",
     categoryLabel: "获奖类目",
+    categoryByAwardLabel: "各机构获奖类目",
+    awardModeBetweenLabel: "机构之间",
+    categoryModeWithinLabel: "该机构内",
+    selectAwardFirstHint: "先在上方选择获奖机构，再分别勾选各机构的获奖类目。",
     categorySearchPlaceholder: "搜索中文或英文类目…",
     minAwardsLabel: "获奖数 ≥",
     bindingHint:
-      "多选项可在下拉框内切换「满足任一 / 全部满足」。跨机构找同一奖项（如奥斯卡与 BAFTA 最佳影片）：机构选「全部满足」、类目保持「满足任一」，把各家叫法一起勾上（中文同名项右侧标有英文原名，搜索「最佳影片」即可看到）；找最高荣誉也可直接点「只看最高奖」。",
+      "每个入选机构可单独勾选类目，不勾则不限类目。「机构之间」控制各机构条件全部满足还是满足任一；下拉框内的「满足任一 / 全部满足」只作用于该机构内选中的多个类目。勾「只看最高奖」时，各机构分别限定在其最高荣誉内。",
     apply: "应用筛选",
     reset: "清空全部",
     filterButton: "筛选",
@@ -567,10 +571,15 @@ const en: Dictionary = {
     prizeTopHint:
       "Counts only the 42 top prizes across 34 bodies: Palme d'Or, Golden Lion, Golden Bear, Golden Shell, Best Film prizes at Oscar and major national academies, leading critics' awards, Golden Globe drama/comedy Best Film, Sundance drama grand juries, Busan New Currents, TIFF People's Choice, DGA feature director and similar honours.",
     categoryLabel: "Award category",
+    categoryByAwardLabel: "Award categories by body",
+    awardModeBetweenLabel: "Between bodies",
+    categoryModeWithinLabel: "Within this body",
+    selectAwardFirstHint:
+      "Select award bodies first, then choose categories for each body.",
     categorySearchPlaceholder: "Search Chinese or English categories…",
     minAwardsLabel: "Wins ≥",
     bindingHint:
-      "Multi-select dropdowns switch between Match any and Match all. To find the same honour across bodies (e.g. Oscar and BAFTA Best Film), set bodies to Match all and keep categories on Match any, then select each body's category (English names appear beside shared Chinese labels); or simply use Top prizes only.",
+      "Each selected body can have its own categories (leave empty for any category). 'Between bodies' combines bodies with Match all or Match any; the mode inside each dropdown only applies to multiple categories chosen within that body. With Top prizes only, each body is limited to its top honours.",
     apply: "Apply filters",
     reset: "Reset all",
     filterButton: "Filters",

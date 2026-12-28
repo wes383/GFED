@@ -53,7 +53,7 @@ export interface MovieFilters {
   prizeTop: boolean;
   awards: string[];
   awardMode: "any" | "all";
-  categories: string[];
+  categoryByAward: Record<string, string[]>;
   categoryMode: "any" | "all";
   minAwards?: number;
   sort: MovieSort;
@@ -113,7 +113,7 @@ export const DEFAULT_FILTERS: MovieFilters = {
   prizeTop: false,
   awards: [],
   awardMode: "any",
-  categories: [],
+  categoryByAward: {},
   categoryMode: "any",
   sort: DEFAULT_SORT,
   page: 1,
@@ -465,6 +465,55 @@ function activeMode(mode: "any" | "all", count: number): "any" | "all" {
   return mode === "all" && count >= 2 ? "all" : "any";
 }
 
+/** Keeps non-empty category lists whose slugs are in the selected award bodies. */
+export function normalizeCategoryByAward(
+  awards: string[],
+  map: Record<string, string[]> | undefined,
+): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  if (!map) return out;
+  for (const slug of awards) {
+    const list = map[slug];
+    if (!list?.length) continue;
+    const clean = [
+      ...new Set(
+        list
+          .map((item) => item.trim())
+          .filter((item) => item.length > 0 && item.length <= 120),
+      ),
+    ];
+    if (clean.length) out[slug] = clean;
+  }
+  return out;
+}
+
+/** Category mode applies within each body's own category list, so it needs a body with >=2. */
+function activeCategoryMode(
+  mode: "any" | "all",
+  map: Record<string, string[]>,
+): "any" | "all" {
+  return mode === "all" && Object.values(map).some((list) => list.length >= 2)
+    ? "all"
+    : "any";
+}
+
+function parseCategoryPairs(
+  value: string | string[] | undefined,
+): Array<[string, string]> {
+  const list = Array.isArray(value) ? value : value != null ? [value] : [];
+  const pairs: Array<[string, string]> = [];
+  for (const item of list) {
+    const trimmed = item.trim();
+    const sep = trimmed.indexOf("|");
+    if (sep <= 0) continue;
+    const slug = trimmed.slice(0, sep).trim();
+    const category = trimmed.slice(sep + 1).trim().slice(0, 120);
+    if (!SLUG_RE.test(slug) || !category) continue;
+    pairs.push([slug, category]);
+  }
+  return pairs;
+}
+
 /** Parses and sanitises URL query params so upstream never rejects them with 400. */
 export function parseMovieFilters(raw: RawParams): MovieFilters {
   const genres = uniqueStrings(raw.genre);
@@ -492,9 +541,11 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
     .filter((code) => /^[A-Z]{2}$/.test(code));
   const lists = slugArray(raw.list);
   const awards = slugArray(raw.award);
-  const categories = uniqueStrings(raw.category).map((item) =>
-    item.slice(0, 120),
-  );
+  const rawCategoryMap: Record<string, string[]> = {};
+  for (const [slug, category] of parseCategoryPairs(raw.award_cat)) {
+    (rawCategoryMap[slug] ??= []).push(category);
+  }
+  const categoryByAward = normalizeCategoryByAward(awards, rawCategoryMap);
   const includeUnknownRaw = Array.isArray(raw.include_unknown)
     ? raw.include_unknown[0]
     : raw.include_unknown;
@@ -522,10 +573,10 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
     prizeTop: prizeRaw === "top",
     awards,
     awardMode: activeMode(modeParam(raw.award_mode), awards.length),
-    categories,
-    categoryMode: activeMode(
+    categoryByAward,
+    categoryMode: activeCategoryMode(
       modeParam(raw.category_mode),
-      categories.length,
+      categoryByAward,
     ),
     minAwards,
     sort,
@@ -566,10 +617,18 @@ export function movieFiltersToQuery(
   if (activeMode(filters.awardMode, filters.awards.length) === "all") {
     out.award_mode = "all";
   }
-  if (filters.categories.length) out.category = filters.categories;
-  if (
-    activeMode(filters.categoryMode, filters.categories.length) === "all"
-  ) {
+  const cleanCategories = normalizeCategoryByAward(
+    filters.awards,
+    filters.categoryByAward,
+  );
+  const categoryParams: string[] = [];
+  for (const slug of filters.awards) {
+    for (const category of cleanCategories[slug] ?? []) {
+      categoryParams.push(`${slug}|${category}`);
+    }
+  }
+  if (categoryParams.length) out.award_cat = categoryParams;
+  if (activeCategoryMode(filters.categoryMode, cleanCategories) === "all") {
     out.category_mode = "all";
   }
   if (filters.minAwards != null) out.min_awards = String(filters.minAwards);
@@ -619,7 +678,13 @@ export function countActiveFilters(filters: MovieFilters): number {
   if (filters.minLists != null) count++;
   if (filters.prizeTop) count++;
   if (filters.awards.length) count++;
-  if (filters.categories.length) count++;
+  if (
+    Object.keys(
+      normalizeCategoryByAward(filters.awards, filters.categoryByAward),
+    ).length > 0
+  ) {
+    count++;
+  }
   if (filters.minAwards != null) count++;
   return count;
 }
@@ -630,6 +695,25 @@ export function movieFiltersToApiParams(
   pageSize: number,
   offset: number,
 ): Record<string, string | number | string[] | undefined> {
+  const cleanCategories = normalizeCategoryByAward(
+    filters.awards,
+    filters.categoryByAward,
+  );
+  const awardCategoryParams: string[] = [];
+  let hasBoundCategory = false;
+  for (const slug of filters.awards) {
+    const categories = cleanCategories[slug] ?? [];
+    if (categories.length) {
+      hasBoundCategory = true;
+      for (const category of categories) {
+        awardCategoryParams.push(`${slug}|${category}`);
+      }
+    } else {
+      awardCategoryParams.push(slug);
+    }
+  }
+  const useAwardCategory = filters.awards.length > 0 && hasBoundCategory;
+
   return {
     year_from: filters.yearFrom,
     year_to: filters.yearTo,
@@ -659,14 +743,18 @@ export function movieFiltersToApiParams(
     max_rank: filters.maxRank,
     min_lists: filters.minLists,
     prize_tier: filters.prizeTop ? "top" : undefined,
-    award: filters.awards.length ? filters.awards : undefined,
+    award:
+      !useAwardCategory && filters.awards.length
+        ? filters.awards
+        : undefined,
     award_mode:
       activeMode(filters.awardMode, filters.awards.length) === "all"
         ? "all"
         : undefined,
-    category: filters.categories.length ? filters.categories : undefined,
+    award_category: useAwardCategory ? awardCategoryParams : undefined,
     category_mode:
-      activeMode(filters.categoryMode, filters.categories.length) === "all"
+      useAwardCategory &&
+      activeCategoryMode(filters.categoryMode, cleanCategories) === "all"
         ? "all"
         : undefined,
     min_awards: filters.minAwards,

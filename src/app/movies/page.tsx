@@ -7,8 +7,8 @@ import Pagination from "@/components/Pagination";
 import { PendingDim, PendingNavProvider } from "@/components/PendingNav";
 import type { FilterOption } from "@/components/FilterSelects";
 import { awardRank, getAwardBodyMeta } from "@/lib/awardBodies";
-import { AWARD_CATEGORIES, categoryName } from "@/lib/awardCategories";
-import { getAward, getAwards, queryMovies } from "@/lib/awards";
+import { categoryName } from "@/lib/awardCategories";
+import { getAllAwardCategories, getAwards, queryMovies } from "@/lib/awards";
 import { mapWithConcurrency } from "@/lib/concurrency";
 import { fill, formatNumber } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
@@ -58,17 +58,14 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
   ]);
   const filters = parseMovieFilters(raw);
   const current = filters.page;
-  const singleAwardSlug = filters.awards.length === 1 ? filters.awards[0] : null;
 
-  const [catalog, result, singleAwardDetail] = await Promise.all([
+  const [catalog, result, allCategories] = await Promise.all([
     getAwards().catch(() => null),
     queryMovies(filters, {
       limit: PAGE_SIZE,
       offset: (current - 1) * PAGE_SIZE,
     }).catch(() => null),
-    singleAwardSlug
-      ? getAward(singleAwardSlug, { limit: 1, offset: 0 }).catch(() => null)
-      : Promise.resolve(null),
+    getAllAwardCategories().catch(() => ({}) as Record<string, string[]>),
   ]);
 
   const awardOptions: FilterOption[] = (catalog?.awards ?? [])
@@ -98,29 +95,43 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
     }
   }
 
-  const baseCategories = singleAwardDetail?.categories?.length
-    ? singleAwardDetail.categories
-    : Object.keys(AWARD_CATEGORIES);
-  const allCategories = [...baseCategories];
-  for (const name of filters.categories) {
-    if (!allCategories.includes(name)) allCategories.push(name);
+  const categoryCollator =
+    locale === "zh"
+      ? new Intl.Collator("zh-Hans-CN-u-co-pinyin", { sensitivity: "base" })
+      : new Intl.Collator("en", { sensitivity: "base" });
+  const categoryOptionsByAward: Record<string, FilterOption[]> = {};
+  const categorySlugs = new Set([
+    ...Object.keys(allCategories),
+    ...filters.awards,
+  ]);
+  for (const slug of categorySlugs) {
+    const names = [...(allCategories[slug] ?? [])];
+    for (const extra of filters.categoryByAward[slug] ?? []) {
+      if (!names.includes(extra)) names.push(extra);
+    }
+    const labelCounts = new Map<string, number>();
+    for (const name of names) {
+      const label = categoryName(name, locale);
+      labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
+    }
+    categoryOptionsByAward[slug] = names
+      .map((name) => {
+        const label = categoryName(name, locale);
+        return {
+          value: name,
+          label,
+          subLabel:
+            label !== name && (labelCounts.get(label) ?? 0) > 1
+              ? name
+              : undefined,
+        };
+      })
+      .sort(
+        (a, b) =>
+          categoryCollator.compare(a.label, b.label) ||
+          a.value.localeCompare(b.value),
+      );
   }
-  const categoryLabelCounts = new Map<string, number>();
-  for (const name of allCategories) {
-    const label = categoryName(name, locale);
-    categoryLabelCounts.set(label, (categoryLabelCounts.get(label) ?? 0) + 1);
-  }
-  const categoryOptions: FilterOption[] = allCategories.map((name) => {
-    const label = categoryName(name, locale);
-    return {
-      value: name,
-      label,
-      subLabel:
-        label !== name && (categoryLabelCounts.get(label) ?? 0) > 1
-          ? name
-          : undefined,
-    };
-  });
 
   const cards = await mapWithConcurrency(
     result?.items ?? [],
@@ -150,7 +161,7 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
           filters={filters}
           awardOptions={awardOptions}
           listOptions={listOptions}
-          categoryOptions={categoryOptions}
+          categoryOptionsByAward={categoryOptionsByAward}
         />
 
         <PendingDim>
