@@ -9,6 +9,7 @@ import {
   movieFiltersToApiParams,
   movieFiltersToQuery,
   parseMovieFilters,
+  currentYearMax,
   maxRankToSliderIndex,
   sliderIndexToMaxRank,
 } from "./movieFilters";
@@ -222,6 +223,18 @@ describe("movieFilters", () => {
     });
     expect(parseMovieFilters(movieFiltersToQuery(original))).toEqual(original);
     expect(movieFiltersToQuery(DEFAULT_FILTERS)).toEqual({});
+  });
+
+  it("computes year slider max from the current year with a 2026 floor", () => {
+    const realNow = Date.prototype.getFullYear;
+    try {
+      Date.prototype.getFullYear = () => 2027;
+      expect(currentYearMax()).toBe(2027);
+      Date.prototype.getFullYear = () => 2025;
+      expect(currentYearMax()).toBe(2026);
+    } finally {
+      Date.prototype.getFullYear = realNow;
+    }
   });
 
   it("supports a single year when year_from equals year_to", () => {

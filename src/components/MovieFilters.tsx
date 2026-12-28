@@ -45,7 +45,7 @@ import {
   parseMovieFilters,
   sliderIndexToMaxRank,
   SORT_OPTIONS,
-  YEAR_SLIDER_MAX,
+  currentYearMax,
   YEAR_SLIDER_MIN,
   type MovieSort,
   movieFiltersToQuery,
@@ -329,30 +329,33 @@ export default function MovieFilters({
   const commitSlider = (patch: Partial<MovieFiltersState>) =>
     applyDraft({ ...draft, ...patch, page: 1 });
 
-  const yearSlider = (desktop: boolean) => (
-    <RangeSliderField
-      label={t.yearLabel}
-      min={YEAR_SLIDER_MIN}
-      max={YEAR_SLIDER_MAX}
-      step={1}
-      minGap={0}
-      low={draft.yearFrom}
-      high={draft.yearTo}
-      anyLabel={t.anyValue}
-      clearLabel={t.popoverClear}
-      tickLabels={[String(YEAR_SLIDER_MIN), String(YEAR_SLIDER_MAX)]}
-      thumbLabels={[
-        `${t.yearLabel} ${t.yearFromPlaceholder}`,
-        `${t.yearLabel} ${t.yearToPlaceholder}`,
-      ]}
-      onChange={(yearFrom, yearTo) => update({ yearFrom, yearTo })}
-      onCommit={
-        desktop
-          ? (yearFrom, yearTo) => commitSlider({ yearFrom, yearTo })
-          : undefined
-      }
-    />
-  );
+  const yearSlider = (desktop: boolean) => {
+    const yearMax = currentYearMax();
+    return (
+      <RangeSliderField
+        label={t.yearLabel}
+        min={YEAR_SLIDER_MIN}
+        max={yearMax}
+        step={1}
+        minGap={0}
+        low={draft.yearFrom}
+        high={draft.yearTo}
+        anyLabel={t.anyValue}
+        clearLabel={t.popoverClear}
+        tickLabels={[String(YEAR_SLIDER_MIN), String(yearMax)]}
+        thumbLabels={[
+          `${t.yearLabel} ${t.yearFromPlaceholder}`,
+          `${t.yearLabel} ${t.yearToPlaceholder}`,
+        ]}
+        onChange={(yearFrom, yearTo) => update({ yearFrom, yearTo })}
+        onCommit={
+          desktop
+            ? (yearFrom, yearTo) => commitSlider({ yearFrom, yearTo })
+            : undefined
+        }
+      />
+    );
+  };
 
   const runtimeSlider = (desktop: boolean) => (
     <RangeSliderField

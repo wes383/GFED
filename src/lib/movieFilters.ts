@@ -73,7 +73,9 @@ export const SORT_OPTIONS: MovieSort[] = [
 ];
 
 export const YEAR_SLIDER_MIN = 1895;
-export const YEAR_SLIDER_MAX = 2026;
+export function currentYearMax(): number {
+  return Math.max(2026, new Date().getFullYear());
+}
 export const RUNTIME_SLIDER_MAX = 300;
 
 /** Non-linear rank cutoffs so Top 10 and Top 1000 both get comfortable slider room. */
