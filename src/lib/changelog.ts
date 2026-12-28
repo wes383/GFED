@@ -11,6 +11,22 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-28",
+    tag: { zh: "找片", en: "Discover" },
+    title: {
+      zh: "新增多维找片筛选页",
+      en: "New multi-facet movie filter",
+    },
+    items: {
+      zh: [
+        "支持按年份、类型、国家、语言、片长、导演、榜单名次与奖项类目组合筛选，并提供快捷筛选场景。",
+      ],
+      en: [
+        "Filter films by year, genre, country, language, runtime, director, list rank and award category, with quick presets.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-28",
     tag: { zh: "榜单", en: "Lists" },
     title: {
       zh: "新增四份年度榜单并计入荣誉分",
