@@ -757,7 +757,7 @@ export default function MovieFilters({
                 </Dialog.Close>
               </div>
 
-              <div className="min-h-0 min-w-0 flex-1 space-y-5 overflow-y-auto overflow-x-hidden py-3">
+              <div className="min-h-0 min-w-0 flex-1 space-y-5 overflow-y-auto overflow-x-hidden py-3 pr-5">
                 <section className="space-y-2">
                   <p className="text-[12px] font-medium text-text">{t.genresLabel}</p>
                   <div className="flex flex-wrap gap-1.5">
