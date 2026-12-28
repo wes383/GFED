@@ -12,7 +12,7 @@ export default async function Footer() {
     <footer className="mt-16 border-t border-border-subtle">
       <div className="shell flex flex-col gap-4 py-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[11.5px] tabular-nums text-text-quaternary">
-          © {year} GFED · {t.footer.rights}
+          © {year} GFED
         </p>
 
         <nav

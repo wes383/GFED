@@ -279,7 +279,6 @@ const zh = {
     changelog: "更新日志",
     privacy: "隐私政策",
     terms: "用户协议",
-    rights: "保留所有权利",
   },
   changelog: {
     title: "更新日志",
@@ -631,7 +630,6 @@ const en: Dictionary = {
     changelog: "Changelog",
     privacy: "Privacy Policy",
     terms: "Terms of Use",
-    rights: "All rights reserved",
   },
   changelog: {
     title: "Changelog",
