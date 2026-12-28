@@ -140,6 +140,7 @@ export default function HeaderMenu({
       </div>
 
       <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-transparent sm:hidden" />
         <Dialog.Content className="header-menu-surface fixed inset-0 z-50 bg-bg text-text outline-none sm:hidden">
           <Dialog.Description className="sr-only">
             {label}
