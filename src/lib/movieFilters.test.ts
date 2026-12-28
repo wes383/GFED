@@ -1,0 +1,145 @@
+import { describe, expect, it } from "vitest";
+import {
+  countActiveFilters,
+  DEFAULT_FILTERS,
+  LANGUAGES,
+  COUNTRY_CODES,
+  GENRES,
+  movieFiltersKey,
+  movieFiltersToApiParams,
+  movieFiltersToQuery,
+  parseMovieFilters,
+  presetToFilters,
+  MOVIE_PRESETS,
+} from "./movieFilters";
+
+describe("movieFilters", () => {
+  it("returns clean defaults for empty params", () => {
+    const filters = parseMovieFilters({});
+    expect(filters).toEqual(DEFAULT_FILTERS);
+    expect(countActiveFilters(filters)).toBe(0);
+  });
+
+  it("parses repeated and comma-separated list values and dedupes", () => {
+    const filters = parseMovieFilters({
+      genre: ["Crime,Thriller", "Crime"],
+      country: "jp,fr",
+      list: "sight-and-sound-critics,tspdt-1000",
+      award: ["oscar", "cannes_film_festival"],
+      category: "Best Picture,Directing",
+    });
+    expect(filters.genres).toEqual(["Crime", "Thriller"]);
+    expect(filters.countries).toEqual(["JP", "FR"]);
+    expect(filters.lists).toEqual([
+      "sight-and-sound-critics",
+      "tspdt-1000",
+    ]);
+    expect(filters.awards).toEqual(["oscar", "cannes_film_festival"]);
+    expect(filters.categories).toEqual(["Best Picture", "Directing"]);
+  });
+
+  it("drops invalid numeric values and slugs so the API never returns 400", () => {
+    const filters = parseMovieFilters({
+      year_from: "1800",
+      year_to: "2200",
+      runtime_min: "-1",
+      max_rank: "0",
+      min_awards: "abc",
+      award_year: "1850",
+      sort: "invalid",
+      genre_mode: "sometimes",
+      prize_tier: "top",
+      award: "BadSlug$",
+      list: "also_bad!",
+    });
+    expect(filters.yearFrom).toBeUndefined();
+    expect(filters.yearTo).toBeUndefined();
+    expect(filters.runtimeMin).toBeUndefined();
+    expect(filters.maxRank).toBeUndefined();
+    expect(filters.minAwards).toBeUndefined();
+    expect(filters.awardYear).toBeUndefined();
+    expect(filters.sort).toBe(DEFAULT_FILTERS.sort);
+    expect(filters.genreMode).toBe("any");
+    expect(filters.prizeTop).toBe(true);
+    expect(filters.awards).toEqual([]);
+    expect(filters.lists).toEqual([]);
+  });
+
+  it("accepts the boundary values documented by the API", () => {
+    const filters = parseMovieFilters({
+      year_from: "1850",
+      year_to: "2100",
+      runtime_min: "0",
+      runtime_max: "2000",
+      max_rank: "1",
+      award_year: "1900",
+      include_unknown: "true",
+      genre_mode: "all",
+      genre: "Crime,Thriller",
+    });
+    expect(filters.yearFrom).toBe(1850);
+    expect(filters.yearTo).toBe(2100);
+    expect(filters.runtimeMax).toBe(2000);
+    expect(filters.maxRank).toBe(1);
+    expect(filters.awardYear).toBe(1900);
+    expect(filters.includeUnknown).toBe(true);
+    expect(filters.genreMode).toBe("all");
+  });
+
+  it("normalises case-insensitive language names to canonical API spelling", () => {
+    expect(parseMovieFilters({ language: "korean" }).language).toBe("Korean");
+    expect(parseMovieFilters({ language: "KOREAN" }).language).toBe("Korean");
+  });
+
+  it("round-trips query params and omits defaults", () => {
+    const original = parseMovieFilters({
+      genre: ["Crime", "Thriller"],
+      genre_mode: "all",
+      prize_tier: "top",
+      sort: "-year",
+      page: "3",
+    });
+    expect(parseMovieFilters(movieFiltersToQuery(original))).toEqual(original);
+    expect(movieFiltersToQuery(DEFAULT_FILTERS)).toEqual({});
+  });
+
+  it("ignores genre_mode=all when fewer than two genres are chosen", () => {
+    const filters = parseMovieFilters({
+      genre: "Crime",
+      genre_mode: "all",
+    });
+    expect(filters.genreMode).toBe("any");
+    expect(movieFiltersToQuery(filters).genre_mode).toBeUndefined();
+  });
+
+  it("serializes repeated arrays for API requests", () => {
+    const filters = parseMovieFilters({
+      genre: ["Crime", "Thriller"],
+      list: ["sight-and-sound-critics"],
+    });
+    const api = movieFiltersToApiParams(filters, 36, 0);
+    expect(api.genre).toEqual(["Crime", "Thriller"]);
+    expect(api.limit).toBe(36);
+    expect(api.offset).toBe(0);
+  });
+
+  it("keys ignore page and array order", () => {
+    const a = parseMovieFilters({ genre: ["Crime", "Drama"], page: "2" });
+    const b = parseMovieFilters({ genre: ["Drama", "Crime"] });
+    expect(movieFiltersKey(a)).toBe(movieFiltersKey(b));
+  });
+
+  it("every preset builds valid, active filters", () => {
+    for (const preset of MOVIE_PRESETS) {
+      const filters = presetToFilters(preset);
+      expect(countActiveFilters(filters)).toBeGreaterThan(0);
+      expect(parseMovieFilters(movieFiltersToQuery(filters))).toEqual(filters);
+    }
+  });
+
+  it("keeps facet option sets unique and non-empty", () => {
+    expect(new Set(GENRES).size).toBe(GENRES.length);
+    expect(new Set(LANGUAGES).size).toBe(LANGUAGES.length);
+    expect(new Set(COUNTRY_CODES).size).toBe(COUNTRY_CODES.length);
+  });
+});

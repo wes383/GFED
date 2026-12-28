@@ -23,6 +23,7 @@ const TONE_SIDE: Record<string, "left" | "right"> = {
   logo: "left",
   awards: "left",
   lists: "left",
+  movies: "left",
   topics: "left",
   search: "right",
   menu: "right",

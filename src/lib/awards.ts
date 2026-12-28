@@ -1,4 +1,8 @@
 import { unstable_cache } from "next/cache";
+import {
+  type MovieFilters,
+  movieFiltersToApiParams,
+} from "./movieFilters";
 
 const BASE =
   process.env.AWARDS_API_BASE ??
@@ -83,6 +87,31 @@ export interface ListDetail {
   limit: number;
   offset: number;
   entries: ListEntry[];
+}
+
+export interface MovieSearchItem {
+  imdb_id: string;
+  title: string;
+  year: number | null;
+  director: string | null;
+  runtime_min: number | null;
+  countries: string[];
+  country_codes: string[];
+  languages: string[];
+  genres: string[];
+  awards_count: number;
+  top_prizes_count: number;
+  top_award_bodies: string[];
+  lists_count: number;
+  best_rank: number | null;
+}
+
+export interface MovieSearchResult {
+  total: number;
+  limit: number;
+  offset: number;
+  next_offset: number | null;
+  items: MovieSearchItem[];
 }
 
 export interface AwardBody {
@@ -200,6 +229,30 @@ export function getList(
   options: { edition?: string; limit: number; offset: number },
 ) {
   return request<ListDetail>(`/lists/${slug}`, options);
+}
+
+export async function queryMovies(
+  filters: MovieFilters,
+  options: { limit: number; offset: number },
+): Promise<MovieSearchResult> {
+  const empty: MovieSearchResult = {
+    total: 0,
+    limit: options.limit,
+    offset: options.offset,
+    next_offset: null,
+    items: [],
+  };
+  try {
+    return (
+      (await request<MovieSearchResult>(
+        "/movies",
+        movieFiltersToApiParams(filters, options.limit, options.offset),
+      )) ?? empty
+    );
+  } catch (error) {
+    if (error instanceof AwardsApiError && error.status === 400) return empty;
+    throw error;
+  }
 }
 
 export function getAwards() {

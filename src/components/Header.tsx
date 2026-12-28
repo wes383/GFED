@@ -37,6 +37,11 @@ export default async function Header() {
                   toneRegion: "lists",
                 },
                 {
+                  href: "/movies",
+                  label: t.nav.movies,
+                  toneRegion: "movies",
+                },
+                {
                   href: "/topics",
                   label: t.nav.topics,
                   toneRegion: "topics",
@@ -70,6 +75,7 @@ export default async function Header() {
             items={[
               { href: "/awards", label: t.nav.awards },
               { href: "/lists", label: t.nav.lists },
+              { href: "/movies", label: t.nav.movies },
               { href: "/topics", label: t.nav.topics },
               { href: "/about", label: t.nav.about },
             ]}

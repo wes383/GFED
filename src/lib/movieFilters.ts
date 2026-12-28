@@ -1,0 +1,675 @@
+import type { Locale } from "./prefs";
+
+export type MovieSort =
+  | "-lists_count"
+  | "lists_count"
+  | "-awards_count"
+  | "awards_count"
+  | "-top_prizes_count"
+  | "top_prizes_count"
+  | "best_rank"
+  | "-best_rank"
+  | "year"
+  | "-year"
+  | "title"
+  | "-title"
+  | "runtime"
+  | "-runtime";
+
+export const DEFAULT_SORT: MovieSort = "-lists_count";
+
+export const MOVIE_SORTS: MovieSort[] = [
+  "-lists_count",
+  "-top_prizes_count",
+  "-awards_count",
+  "best_rank",
+  "-year",
+  "year",
+  "runtime",
+  "-runtime",
+  "-best_rank",
+  "lists_count",
+  "awards_count",
+  "title",
+  "-title",
+];
+
+export interface MovieFilters {
+  q?: string;
+  director?: string;
+  yearFrom?: number;
+  yearTo?: number;
+  runtimeMin?: number;
+  runtimeMax?: number;
+  includeUnknown: boolean;
+  genres: string[];
+  genreMode: "any" | "all";
+  countries: string[];
+  language?: string;
+  lists: string[];
+  maxRank?: number;
+  minLists?: number;
+  prizeTop: boolean;
+  awards: string[];
+  categories: string[];
+  awardYear?: number;
+  minAwards?: number;
+  sort: MovieSort;
+  page: number;
+}
+
+export const SORT_OPTIONS: MovieSort[] = [
+  "-lists_count",
+  "-top_prizes_count",
+  "-awards_count",
+  "best_rank",
+  "-year",
+  "year",
+  "runtime",
+  "-runtime",
+];
+
+export const DEFAULT_FILTERS: MovieFilters = {
+  includeUnknown: false,
+  genres: [],
+  genreMode: "any",
+  countries: [],
+  lists: [],
+  prizeTop: false,
+  awards: [],
+  categories: [],
+  sort: DEFAULT_SORT,
+  page: 1,
+};
+
+export const GENRES = [
+  "Drama",
+  "Comedy",
+  "Thriller",
+  "Crime",
+  "Romance",
+  "Documentary",
+  "Action",
+  "Adventure",
+  "Mystery",
+  "Science Fiction",
+  "Horror",
+  "Fantasy",
+  "Animation",
+  "Family",
+  "History",
+  "War",
+  "Music",
+  "Western",
+  "Biography",
+  "Short",
+  "Sport",
+  "Action & Adventure",
+  "Sci-Fi & Fantasy",
+  "War & Politics",
+  "News",
+  "Talk",
+] as const;
+
+export const GENRE_ZH: Record<string, string> = {
+  Drama: "剧情",
+  Comedy: "喜剧",
+  Thriller: "惊悚",
+  Crime: "犯罪",
+  Romance: "爱情",
+  Documentary: "纪录片",
+  Action: "动作",
+  Adventure: "冒险",
+  Mystery: "悬疑",
+  "Science Fiction": "科幻",
+  Horror: "恐怖",
+  Fantasy: "奇幻",
+  Animation: "动画",
+  Family: "家庭",
+  History: "历史",
+  War: "战争",
+  Music: "音乐",
+  Western: "西部",
+  Biography: "传记",
+  Short: "短片",
+  Sport: "运动",
+  "Action & Adventure": "动作与冒险",
+  "Sci-Fi & Fantasy": "科幻与奇幻",
+  "War & Politics": "战争与政治",
+  News: "新闻",
+  Talk: "脱口秀",
+};
+
+export function genreLabel(name: string, locale: Locale) {
+  return locale === "zh" ? (GENRE_ZH[name] ?? name) : name;
+}
+
+// English names are the API values for `language`.
+export const LANGUAGES = [
+  "Chinese",
+  "Cantonese",
+  "English",
+  "Japanese",
+  "Korean",
+  "French",
+  "Italian",
+  "German",
+  "Spanish",
+  "Hindi",
+  "Russian",
+  "Persian",
+  "Portuguese",
+  "Arabic",
+  "Polish",
+  "Swedish",
+  "Danish",
+  "Thai",
+  "Turkish",
+  "Vietnamese",
+  "Indonesian",
+  "Tamil",
+  "Telugu",
+  "Bengali",
+  "Hebrew",
+  "Dutch",
+  "Norwegian",
+  "Finnish",
+  "Czech",
+  "Hungarian",
+  "Romanian",
+  "Greek",
+  "Ukrainian",
+  "Urdu",
+  "Malay",
+  "Tagalog",
+  "Swahili",
+  "Afrikaans",
+  "Albanian",
+  "Amharic",
+  "Armenian",
+  "Assamese",
+  "Basque",
+  "Belarusian",
+  "Bosnian",
+  "Bulgarian",
+  "Burmese",
+  "Catalan",
+  "Croatian",
+  "Estonian",
+  "Georgian",
+  "Gujarati",
+  "Icelandic",
+  "Irish",
+  "Kannada",
+  "Kazakh",
+  "Khmer",
+  "Kurdish",
+  "Lao",
+  "Latvian",
+  "Lithuanian",
+  "Macedonian",
+  "Malayalam",
+  "Mongolian",
+  "Marathi",
+  "Nepali",
+  "Punjabi",
+  "Serbian",
+  "Sinhala",
+  "Slovak",
+  "Slovenian",
+  "Tibetan",
+  "Uzbek",
+  "Welsh",
+  "Yiddish",
+  "Abkhazian",
+  "Afar",
+  "Akan",
+  "Aragonese",
+  "Aymara",
+  "Azerbaijani",
+  "Bambara",
+  "Breton",
+  "Chechen",
+  "Chichewa",
+  "Cornish",
+  "Corsican",
+  "Cree",
+  "Dzongkha",
+  "Esperanto",
+  "Ewe",
+  "Faroese",
+  "Fulah",
+  "Galician",
+  "Guarani",
+  "Haitian",
+  "Hausa",
+  "Ido",
+  "Igbo",
+  "Inuktitut",
+  "Inupiaq",
+  "Javanese",
+  "Kalaallisut",
+  "Kashmiri",
+  "Kinyarwanda",
+  "Kyrgyz",
+  "Latin",
+  "Lingala",
+  "Luxembourgish",
+  "Malagasy",
+  "Maltese",
+  "Maori",
+  "Navajo",
+  "Northern Sami",
+  "Occitan",
+  "Oriya",
+  "Oromo",
+  "Ossetian",
+  "Pashto",
+  "Quechua",
+  "Romansh",
+  "Rundi",
+  "Samoan",
+  "Sanskrit",
+  "Sardinian",
+  "Scottish Gaelic",
+  "Serbo-Croatian",
+  "Somali",
+  "Southern Sotho",
+  "Sundanese",
+  "Tahitian",
+  "Tatar",
+  "Tswana",
+  "Turkmen",
+  "Twi",
+  "Uyghur",
+  "Wolof",
+  "Xhosa",
+  "Yoruba",
+  "Zulu",
+] as const;
+
+export const LANGUAGE_ZH: Record<string, string> = {
+  Chinese: "中文",
+  Cantonese: "粤语",
+  English: "英语",
+  Japanese: "日语",
+  Korean: "韩语",
+  French: "法语",
+  Italian: "意大利语",
+  German: "德语",
+  Spanish: "西班牙语",
+  Hindi: "印地语",
+  Russian: "俄语",
+  Persian: "波斯语",
+  Portuguese: "葡萄牙语",
+  Arabic: "阿拉伯语",
+  Polish: "波兰语",
+  Swedish: "瑞典语",
+  Danish: "丹麦语",
+  Thai: "泰语",
+  Turkish: "土耳其语",
+  Vietnamese: "越南语",
+  Indonesian: "印尼语",
+  Tamil: "泰米尔语",
+  Telugu: "泰卢固语",
+  Bengali: "孟加拉语",
+  Hebrew: "希伯来语",
+  Dutch: "荷兰语",
+  Norwegian: "挪威语",
+  Finnish: "芬兰语",
+  Czech: "捷克语",
+  Hungarian: "匈牙利语",
+  Romanian: "罗马尼亚语",
+  Greek: "希腊语",
+  Ukrainian: "乌克兰语",
+  Urdu: "乌尔都语",
+  Malay: "马来语",
+  Tagalog: "他加禄语",
+  Swahili: "斯瓦希里语",
+  Tibetan: "藏语",
+  Uyghur: "维吾尔语",
+  Mongolian: "蒙古语",
+  Pashto: "普什图语",
+  Kurdish: "库尔德语",
+  Armenian: "亚美尼亚语",
+  Georgian: "格鲁吉亚语",
+  Icelandic: "冰岛语",
+  Irish: "爱尔兰语",
+  Welsh: "威尔士语",
+  Catalan: "加泰罗尼亚语",
+  Basque: "巴斯克语",
+  Serbian: "塞尔维亚语",
+  Croatian: "克罗地亚语",
+  Bulgarian: "保加利亚语",
+  Slovak: "斯洛伐克语",
+  Slovenian: "斯洛文尼亚语",
+  Estonian: "爱沙尼亚语",
+  Latvian: "拉脱维亚语",
+  Lithuanian: "立陶宛语",
+};
+
+export function languageLabel(name: string, locale: Locale) {
+  return locale === "zh" ? (LANGUAGE_ZH[name] ?? name) : name;
+}
+
+export const COUNTRY_CODES = [
+  "CN", "HK", "TW", "JP", "KR", "US", "FR", "GB", "IT", "DE",
+  "ES", "IN", "IR", "RU", "SE", "DK", "PL", "TR", "BR", "MX",
+  "CA", "AU", "IL", "PT", "GR", "CZ", "HU", "AR", "TH", "PH",
+  "ID", "AE", "AF", "AL", "AM", "AO", "AQ", "AT", "BA", "BD",
+  "BE", "BF", "BG", "BJ", "BO", "BS", "BT", "BY", "CD", "CG",
+  "CH", "CI", "CL", "CM", "CO", "CR", "CS", "CU", "CV", "CY",
+  "DO", "DZ", "EC", "EE", "EG", "ET", "FI", "FO", "GA", "GE",
+  "GF", "GH", "GL", "GT", "GW", "HR", "HT", "IE", "IQ", "IS",
+  "JM", "JO", "KE", "KG", "KH", "KY", "KZ", "LA", "LB", "LI",
+  "LK", "LS", "LT", "LU", "LV", "MA", "MC", "ME", "MK", "ML",
+  "MM", "MN", "MO", "MR", "MT", "MY", "NA", "NG", "NL", "NO",
+  "NP", "NZ", "PA", "PE", "PF", "PG", "PK", "PR", "PS", "PY",
+  "QA", "RE", "RO", "RS", "RW", "SA", "SD", "SG", "SI", "SK",
+  "SN", "SO", "SR", "SU", "SV", "SY", "TD", "TN", "TZ", "UA",
+  "UY", "UZ", "VE", "VG", "VN", "XC", "XG", "XI", "XK", "YU",
+  "ZA", "ZM", "ZW",
+] as const;
+
+const COUNTRY_OVERRIDES: Record<string, Record<Locale, string>> = {
+  CN: { zh: "中国大陆", en: "China" },
+  HK: { zh: "中国香港", en: "Hong Kong, China" },
+  TW: { zh: "中国台湾", en: "Taiwan, China" },
+  MO: { zh: "中国澳门", en: "Macao, China" },
+  CS: { zh: "捷克斯洛伐克", en: "Czechoslovakia" },
+  XC: { zh: "捷克斯洛伐克（旧码）", en: "Czechoslovakia (legacy)" },
+  SU: { zh: "苏联", en: "Soviet Union" },
+  XG: { zh: "东德", en: "East Germany" },
+  XI: { zh: "北爱尔兰", en: "Northern Ireland" },
+  XK: { zh: "科索沃", en: "Kosovo" },
+  YU: { zh: "南斯拉夫", en: "Yugoslavia" },
+};
+
+const displayNamesCache: Partial<Record<Locale, Intl.DisplayNames>> = {};
+
+export function countryLabel(code: string, locale: Locale) {
+  const override = COUNTRY_OVERRIDES[code];
+  if (override) return override[locale];
+  if (!displayNamesCache[locale]) {
+    displayNamesCache[locale] = new Intl.DisplayNames(
+      [locale === "zh" ? "zh-CN" : "en"],
+      { type: "region" },
+    );
+  }
+  try {
+    return displayNamesCache[locale].of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+export interface MovieFilterPreset {
+  id: string;
+  label: Record<Locale, string>;
+  filters: Partial<MovieFilters>;
+}
+
+export const MOVIE_PRESETS: MovieFilterPreset[] = [
+  {
+    id: "ss-top10",
+    label: { zh: "视与听 Top 10", en: "S&S Top 10" },
+    filters: {
+      lists: ["sight-and-sound-critics"],
+      maxRank: 10,
+      sort: "best_rank",
+    },
+  },
+  {
+    id: "cannes-90s",
+    label: { zh: "90 年代金棕榈", en: "90s Palme d'Or" },
+    filters: {
+      awards: ["cannes_film_festival"],
+      categories: ["Palme d'Or"],
+      yearFrom: 1990,
+      yearTo: 1999,
+      sort: "year",
+    },
+  },
+  {
+    id: "jp-top-prizes",
+    label: { zh: "日本片最高奖", en: "Japan Top Prizes" },
+    filters: {
+      prizeTop: true,
+      countries: ["JP"],
+      sort: "-top_prizes_count",
+    },
+  },
+  {
+    id: "korean-crime-100",
+    label: { zh: "百分钟韩语犯罪片", en: "Korean Crime ≤100m" },
+    filters: {
+      language: "Korean",
+      genres: ["Crime"],
+      runtimeMax: 100,
+    },
+  },
+  {
+    id: "consensus",
+    label: { zh: "多次入榜经典", en: "Multi-list Classics" },
+    filters: {
+      minLists: 10,
+      sort: "-lists_count",
+    },
+  },
+];
+
+const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const SORT_SET = new Set<string>(MOVIE_SORTS);
+const LANGUAGE_SET = new Set<string>(LANGUAGES);
+
+type RawParams = Record<string, string | string[] | undefined>;
+
+function strings(value: string | string[] | undefined): string[] {
+  if (value == null) return [];
+  const list = Array.isArray(value) ? value : [value];
+  return list.flatMap((item) => item.split(",")).map((item) => item.trim());
+}
+
+function uniqueStrings(value: string | string[] | undefined): string[] {
+  return [...new Set(strings(value).filter(Boolean))];
+}
+
+function slugArray(value: string | string[] | undefined): string[] {
+  return uniqueStrings(value).filter((item) => SLUG_RE.test(item));
+}
+
+function intInRange(
+  value: string | string[] | undefined,
+  min: number,
+  max: number,
+): number | undefined {
+  const raw = Array.isArray(value) ? value[0] : value;
+  if (!raw || !/^\d+$/.test(raw.trim())) return undefined;
+  const n = Number(raw);
+  return n >= min && n <= max ? n : undefined;
+}
+
+function text(value: string | string[] | undefined, maxLength = 80) {
+  const raw = Array.isArray(value) ? value[0] : value;
+  const trimmed = (raw ?? "").trim().slice(0, maxLength);
+  return trimmed || undefined;
+}
+
+/** Parses and sanitises URL query params so upstream never rejects them with 400. */
+export function parseMovieFilters(raw: RawParams): MovieFilters {
+  const genres = uniqueStrings(raw.genre);
+  const language = text(raw.language, 60);
+  const languageMatch = language
+    ? [...LANGUAGE_SET].find(
+        (name) => name.toLowerCase() === language.toLowerCase(),
+      )
+    : undefined;
+
+  const yearFrom = intInRange(raw.year_from, 1850, 2100);
+  const yearTo = intInRange(raw.year_to, 1850, 2100);
+  const runtimeMin = intInRange(raw.runtime_min, 0, 2000);
+  const runtimeMax = intInRange(raw.runtime_max, 0, 2000);
+  const maxRank = intInRange(raw.max_rank, 1, 100000);
+  const minLists = intInRange(raw.min_lists, 0, 10000);
+  const minAwards = intInRange(raw.min_awards, 0, 10000);
+  const awardYear = intInRange(raw.award_year, 1900, 2100);
+
+  const sortRaw = Array.isArray(raw.sort) ? raw.sort[0] : raw.sort;
+  const sort = SORT_SET.has(sortRaw ?? "")
+    ? (sortRaw as MovieSort)
+    : DEFAULT_SORT;
+  const genreModeRaw = Array.isArray(raw.genre_mode)
+    ? raw.genre_mode[0]
+    : raw.genre_mode;
+  const includeUnknownRaw = Array.isArray(raw.include_unknown)
+    ? raw.include_unknown[0]
+    : raw.include_unknown;
+  const prizeRaw = Array.isArray(raw.prize_tier) ? raw.prize_tier[0] : raw.prize_tier;
+
+  return {
+    q: text(raw.q),
+    director: text(raw.director),
+    yearFrom,
+    yearTo,
+    runtimeMin,
+    runtimeMax,
+    includeUnknown: includeUnknownRaw === "true" || includeUnknownRaw === "1",
+    genres,
+    genreMode: genreModeRaw === "all" && genres.length >= 2 ? "all" : "any",
+    countries: uniqueStrings(raw.country)
+      .map((code) => code.toUpperCase())
+      .filter((code) => /^[A-Z]{2}$/.test(code)),
+    language: languageMatch ?? language,
+    lists: slugArray(raw.list),
+    maxRank,
+    minLists,
+    prizeTop: prizeRaw === "top",
+    awards: slugArray(raw.award),
+    categories: uniqueStrings(raw.category).map((item) => item.slice(0, 120)),
+    awardYear,
+    minAwards,
+    sort,
+    page: Math.max(1, intInRange(raw.page, 1, 100000) ?? 1),
+  };
+}
+
+export function presetToFilters(
+  preset: MovieFilterPreset,
+): MovieFilters {
+  return { ...DEFAULT_FILTERS, ...preset.filters };
+}
+
+/** Converts filters to clean URL params (defaults and `page=1` are omitted). */
+export function movieFiltersToQuery(
+  filters: MovieFilters,
+): Record<string, string | string[] | undefined> {
+  const out: Record<string, string | string[] | undefined> = {};
+  if (filters.q) out.q = filters.q;
+  if (filters.director) out.director = filters.director;
+  if (filters.yearFrom != null) out.year_from = String(filters.yearFrom);
+  if (filters.yearTo != null) out.year_to = String(filters.yearTo);
+  if (filters.runtimeMin != null) out.runtime_min = String(filters.runtimeMin);
+  if (filters.runtimeMax != null) out.runtime_max = String(filters.runtimeMax);
+  if (filters.includeUnknown) out.include_unknown = "true";
+  if (filters.genres.length) out.genre = filters.genres;
+  if (filters.genreMode === "all" && filters.genres.length >= 2) {
+    out.genre_mode = "all";
+  }
+  if (filters.countries.length) out.country = filters.countries;
+  if (filters.language) out.language = filters.language;
+  if (filters.lists.length) out.list = filters.lists;
+  if (filters.maxRank != null) out.max_rank = String(filters.maxRank);
+  if (filters.minLists != null) out.min_lists = String(filters.minLists);
+  if (filters.prizeTop) out.prize_tier = "top";
+  if (filters.awards.length) out.award = filters.awards;
+  if (filters.categories.length) out.category = filters.categories;
+  if (filters.awardYear != null) out.award_year = String(filters.awardYear);
+  if (filters.minAwards != null) out.min_awards = String(filters.minAwards);
+  if (filters.sort !== DEFAULT_SORT) out.sort = filters.sort;
+  if (filters.page > 1) out.page = String(filters.page);
+  return out;
+}
+
+export function movieFiltersToPath(filters: MovieFilters): string {
+  const search = new URLSearchParams();
+  const query = movieFiltersToQuery(filters);
+  for (const [key, value] of Object.entries(query)) {
+    if (Array.isArray(value)) {
+      for (const item of value) search.append(key, item);
+    } else if (value !== undefined) {
+      search.set(key, value);
+    }
+  }
+  const qs = search.toString();
+  return qs ? `/movies?${qs}` : "/movies";
+}
+
+/** Canonical comparable string for dirty-state and preset matching. */
+export function movieFiltersKey(filters: MovieFilters): string {
+  const query = movieFiltersToQuery({ ...filters, page: 1 });
+  const parts: string[] = [];
+  for (const key of Object.keys(query).sort()) {
+    const value = query[key];
+    if (Array.isArray(value)) {
+      for (const item of [...value].sort()) parts.push(`${key}=${item}`);
+    } else if (value !== undefined) {
+      parts.push(`${key}=${value}`);
+    }
+  }
+  return parts.join("&");
+}
+
+export function countActiveFilters(filters: MovieFilters): number {
+  let count = 0;
+  if (filters.q) count++;
+  if (filters.director) count++;
+  if (filters.yearFrom != null || filters.yearTo != null) count++;
+  if (filters.runtimeMin != null || filters.runtimeMax != null) count++;
+  if (filters.genres.length) count++;
+  if (filters.countries.length) count++;
+  if (filters.language) count++;
+  if (filters.lists.length) count++;
+  if (filters.maxRank != null) count++;
+  if (filters.minLists != null) count++;
+  if (filters.prizeTop) count++;
+  if (filters.awards.length) count++;
+  if (filters.categories.length) count++;
+  if (filters.awardYear != null) count++;
+  if (filters.minAwards != null) count++;
+  return count;
+}
+
+/** Maps filters to API query parameters (repeated arrays supported). */
+export function movieFiltersToApiParams(
+  filters: MovieFilters,
+  pageSize: number,
+  offset: number,
+): Record<string, string | number | string[] | undefined> {
+  return {
+    q: filters.q,
+    director: filters.director,
+    year_from: filters.yearFrom,
+    year_to: filters.yearTo,
+    runtime_min: filters.runtimeMin,
+    runtime_max: filters.runtimeMax,
+    include_unknown: filters.includeUnknown ? "true" : undefined,
+    genre: filters.genres.length ? filters.genres : undefined,
+    genre_mode:
+      filters.genreMode === "all" && filters.genres.length >= 2
+        ? "all"
+        : undefined,
+    country: filters.countries.length ? filters.countries : undefined,
+    language: filters.language,
+    list: filters.lists.length ? filters.lists : undefined,
+    max_rank: filters.maxRank,
+    min_lists: filters.minLists,
+    prize_tier: filters.prizeTop ? "top" : undefined,
+    award: filters.awards.length ? filters.awards : undefined,
+    category: filters.categories.length ? filters.categories : undefined,
+    award_year: filters.awardYear,
+    min_awards: filters.minAwards,
+    sort: filters.sort,
+    limit: pageSize,
+    offset,
+  };
+}

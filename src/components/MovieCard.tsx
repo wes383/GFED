@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import Poster from "./Poster";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
   poster: string | null;
   badge?: string;
   points?: string;
+  footer?: ReactNode;
   priority?: boolean;
 }
 
@@ -18,6 +20,7 @@ export default function MovieCard({
   poster,
   badge,
   points,
+  footer,
   priority,
 }: Props) {
   return (
@@ -52,6 +55,7 @@ export default function MovieCard({
           {points}
         </p>
       )}
+      {footer}
     </Link>
   );
 }
