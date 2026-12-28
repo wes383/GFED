@@ -301,8 +301,8 @@ export default async function ChristmasMoviesPage() {
         <h1
           className={
             (locale === "en"
-              ? "font-title text-[32px] leading-[1.1] font-semibold tracking-[-0.035em] text-text"
-              : "max-w-[18ch] font-title text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-text sm:text-[40px]") +
+              ? "w-full text-wrap font-title text-[32px] leading-[1.1] font-semibold tracking-[-0.035em] text-text"
+              : "w-full text-wrap font-title text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-text sm:text-[40px]") +
             " christmas-topic-title"
           }
         >

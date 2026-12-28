@@ -87,9 +87,9 @@ export default async function DirectorDebutsPage() {
   return (
     <div className="shell py-10 sm:py-16">
       <div className="relative">
-        <article className="mx-auto max-w-[43rem]">
+        <article className="mx-auto w-full max-w-[43rem]">
         <header>
-          <h1 className="font-title text-[28px] leading-[1.18] font-semibold tracking-[-0.025em] text-text sm:text-[36px]">
+          <h1 className="w-full text-wrap font-title text-[28px] leading-[1.18] font-semibold tracking-[-0.025em] text-text sm:text-[36px]">
             {t.topics.directorDebutsTitle}
           </h1>
           <p className="mt-3 text-[12px] leading-relaxed tabular-nums text-text-quaternary">
