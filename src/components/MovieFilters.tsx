@@ -238,8 +238,11 @@ export default function MovieFilters({
     });
   };
 
+  const lastSubmittedKeyRef = useRef<string | null>(null);
+
   const applyDraft = (next: MovieFiltersState = draft) => {
     const clean = parseMovieFilters(movieFiltersToQuery(next));
+    lastSubmittedKeyRef.current = movieFiltersKey(clean);
     appliedEditRef.current = editCountRef.current;
     setDraft(clean);
     navigate({ ...clean, page: 1 });
@@ -366,7 +369,12 @@ export default function MovieFilters({
   );
 
   const popoverAutoApply = (open: boolean) => {
-    if (!open && movieFiltersKey(draft) !== currentKey) applyDraft();
+    if (open) return;
+    const draftKey = movieFiltersKey(draft);
+    if (draftKey === currentKey || draftKey === lastSubmittedKeyRef.current) {
+      return;
+    }
+    applyDraft();
   };
 
   const commitSlider = (patch: Partial<MovieFiltersState>) =>
@@ -530,6 +538,9 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            applyLabel={t.apply}
+            applyDisabled={!dirty}
+            onApply={() => applyDraft()}
             footer={modeFooter(draft.genres.length, draft.genreMode, (genreMode) =>
               update({ genreMode }),
             )}
@@ -543,6 +554,9 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            applyLabel={t.apply}
+            applyDisabled={!dirty}
+            onApply={() => applyDraft()}
             footer={modeFooter(
               draft.countries.length,
               draft.countryMode,
@@ -558,6 +572,9 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            applyLabel={t.apply}
+            applyDisabled={!dirty}
+            onApply={() => applyDraft()}
             footer={modeFooter(
               draft.languages.length,
               draft.languageMode,
@@ -573,6 +590,9 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            applyLabel={t.apply}
+            applyDisabled={!dirty}
+            onApply={() => applyDraft()}
             footer={modeFooter(draft.lists.length, draft.listMode, (listMode) =>
               update({ listMode }),
             )}
@@ -586,6 +606,9 @@ export default function MovieFilters({
             searchPlaceholder={t.popoverSearch}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
+            applyLabel={t.apply}
+            applyDisabled={!dirty}
+            onApply={() => applyDraft()}
             footer={modeFooter(
               draft.awards.length,
               draft.awardMode,
@@ -694,6 +717,9 @@ export default function MovieFilters({
                       searchPlaceholder={t.categorySearchPlaceholder}
                       clearLabel={t.popoverClear}
                       emptyLabel={loading ? t.categoryLoading : t.popoverEmpty}
+                      applyLabel={t.apply}
+                      applyDisabled={!dirty}
+                      onApply={() => applyDraft()}
                       className="w-full"
                       footer={
                         selected.length >= 2 ? (

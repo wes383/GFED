@@ -34,6 +34,9 @@ interface MultiProps {
   clearLabel: string;
   emptyLabel: string;
   footer?: ReactNode;
+  applyLabel?: string;
+  applyDisabled?: boolean;
+  onApply?: () => void;
   align?: "start" | "end";
   className?: string;
 }
@@ -48,6 +51,9 @@ export function MultiSelectFilter({
   clearLabel,
   emptyLabel,
   footer,
+  applyLabel,
+  applyDisabled,
+  onApply,
   align = "start",
   className,
 }: MultiProps) {
@@ -166,16 +172,33 @@ export function MultiSelectFilter({
             )}
           </ul>
 
-          <div className="mt-1 flex items-center justify-between gap-2 border-t border-border-subtle pt-1.5">
-            <button
-              type="button"
-              onClick={() => onChange([])}
-              disabled={selected.length === 0}
-              className="min-h-10 rounded-sm px-1.5 py-1 text-[11.5px] text-text-secondary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 disabled:pointer-events-none disabled:opacity-40 sm:min-h-0"
-            >
-              {clearLabel}
-            </button>
-            {footer}
+          <div className="mt-1 space-y-1.5 border-t border-border-subtle pt-1.5">
+            {footer && (
+              <div className="flex items-center justify-end gap-2">{footer}</div>
+            )}
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => onChange([])}
+                disabled={selected.length === 0}
+                className="min-h-10 rounded-sm px-1.5 py-1 text-[11.5px] text-text-secondary transition-colors duration-150 outline-none hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 disabled:pointer-events-none disabled:opacity-40 sm:min-h-0"
+              >
+                {clearLabel}
+              </button>
+              {onApply && applyLabel && (
+                <button
+                  type="button"
+                  disabled={applyDisabled}
+                  onClick={() => {
+                    onApply();
+                    setOpen(false);
+                  }}
+                  className="min-h-10 rounded-md border border-brand-solid bg-brand-solid px-3 text-[12px] font-medium text-on-brand transition-colors duration-150 outline-none hover:border-brand-solid-hover hover:bg-brand-solid-hover focus-visible:ring-2 focus-visible:ring-brand-ring disabled:pointer-events-none disabled:opacity-40 sm:min-h-7"
+                >
+                  {applyLabel}
+                </button>
+              )}
+            </div>
           </div>
         </Popover.Content>
       </Popover.Portal>
