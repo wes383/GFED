@@ -224,6 +224,22 @@ describe("movieFilters", () => {
     expect(movieFiltersToQuery(DEFAULT_FILTERS)).toEqual({});
   });
 
+  it("parses and serializes list_latest only when enabled", () => {
+    const defaults = parseMovieFilters({});
+    expect(defaults.listLatest).toBe(false);
+    expect(movieFiltersToQuery(defaults)).not.toHaveProperty("list_latest");
+    expect(movieFiltersToApiParams(defaults, 36, 0).list_latest).toBeUndefined();
+
+    const on = parseMovieFilters({ list_latest: "true" });
+    expect(on.listLatest).toBe(true);
+    expect(countActiveFilters(on)).toBe(1);
+    expect(movieFiltersToQuery(on).list_latest).toBe("true");
+    expect(movieFiltersToApiParams(on, 36, 0).list_latest).toBe("true");
+    expect(parseMovieFilters(movieFiltersToQuery(on))).toEqual(on);
+
+    expect(parseMovieFilters({ list_latest: "false" }).listLatest).toBe(false);
+  });
+
   it("ignores genre_mode=all when fewer than two genres are chosen", () => {
     const filters = parseMovieFilters({
       genre: "Crime",

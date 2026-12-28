@@ -48,6 +48,7 @@ export interface MovieFilters {
   languageMode: "any" | "all";
   lists: string[];
   listMode: "any" | "all";
+  listLatest: boolean;
   maxRank?: number;
   minLists?: number;
   prizeTop: boolean;
@@ -110,6 +111,7 @@ export const DEFAULT_FILTERS: MovieFilters = {
   languageMode: "any",
   lists: [],
   listMode: "any",
+  listLatest: false,
   prizeTop: false,
   awards: [],
   awardMode: "any",
@@ -550,6 +552,9 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
     ? raw.include_unknown[0]
     : raw.include_unknown;
   const prizeRaw = Array.isArray(raw.prize_tier) ? raw.prize_tier[0] : raw.prize_tier;
+  const listLatestRaw = Array.isArray(raw.list_latest)
+    ? raw.list_latest[0]
+    : raw.list_latest;
 
   return {
     yearFrom,
@@ -568,6 +573,7 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
     ),
     lists,
     listMode: activeMode(modeParam(raw.list_mode), lists.length),
+    listLatest: listLatestRaw === "true" || listLatestRaw === "1",
     maxRank,
     minLists,
     prizeTop: prizeRaw === "top",
@@ -610,6 +616,7 @@ export function movieFiltersToQuery(
   if (activeMode(filters.listMode, filters.lists.length) === "all") {
     out.list_mode = "all";
   }
+  if (filters.listLatest) out.list_latest = "true";
   if (filters.maxRank != null) out.max_rank = String(filters.maxRank);
   if (filters.minLists != null) out.min_lists = String(filters.minLists);
   if (filters.prizeTop) out.prize_tier = "top";
@@ -674,6 +681,7 @@ export function countActiveFilters(filters: MovieFilters): number {
   if (filters.countries.length) count++;
   if (filters.languages.length) count++;
   if (filters.lists.length) count++;
+  if (filters.listLatest) count++;
   if (filters.maxRank != null) count++;
   if (filters.minLists != null) count++;
   if (filters.prizeTop) count++;
@@ -740,6 +748,7 @@ export function movieFiltersToApiParams(
       activeMode(filters.listMode, filters.lists.length) === "all"
         ? "all"
         : undefined,
+    list_latest: filters.listLatest ? "true" : undefined,
     max_rank: filters.maxRank,
     min_lists: filters.minLists,
     prize_tier: filters.prizeTop ? "top" : undefined,

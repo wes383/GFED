@@ -535,6 +535,26 @@ export default function MovieFilters({
               update({ listMode }),
             )}
           />
+          <button
+            type="button"
+            aria-pressed={draft.listLatest}
+            onClick={() =>
+              applyDraft({
+                ...draft,
+                listLatest: !draft.listLatest,
+                page: 1,
+              })
+            }
+            className={cn(
+              "flex h-7 items-center gap-1 rounded-md border px-2.5 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-ring",
+              draft.listLatest
+                ? "border-brand/40 bg-brand-soft text-brand"
+                : "border-border bg-surface-1 text-text-secondary hover:border-border-strong hover:text-text",
+            )}
+          >
+            {draft.listLatest && <CheckIcon className="size-3" aria-hidden />}
+            {t.listLatestLabel}
+          </button>
           <MultiSelectFilter
             label={t.awardsLabel}
             options={awardOptions}
@@ -692,6 +712,11 @@ export default function MovieFilters({
               {t.prizeTopHint}
             </p>
           )}
+          {draft.listLatest && (
+            <p className="text-[11px] leading-relaxed text-text-tertiary">
+              {t.listLatestHint}
+            </p>
+          )}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
             <label className="flex min-h-7 cursor-pointer items-center gap-2 text-[12px] text-text-secondary">
               <input
@@ -789,7 +814,27 @@ export default function MovieFilters({
                 </section>
 
                 <section className="space-y-2">
-                  <p className="text-[12px] font-medium text-text">{t.listsLabel}</p>
+                  <div className="flex items-center justify-between">
+                    <p className="text-[12px] font-medium text-text">{t.listsLabel}</p>
+                    <button
+                      type="button"
+                      aria-pressed={draft.listLatest}
+                      onClick={() =>
+                        update({ listLatest: !draft.listLatest })
+                      }
+                      className={cn(
+                        "flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-[12px]",
+                        draft.listLatest
+                          ? "border-brand/40 bg-brand-soft text-brand"
+                          : "border-border bg-surface-1 text-text-secondary",
+                      )}
+                    >
+                      {draft.listLatest && (
+                        <CheckIcon className="size-3" aria-hidden />
+                      )}
+                      {t.listLatestLabel}
+                    </button>
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
                     {listOptions.map((option) => (
                       <Chip
@@ -811,10 +856,15 @@ export default function MovieFilters({
                     <div className="pt-1.5">
                       {modeSwitch(
                         draft.listMode,
-                        (listMode) => update({ listMode }),
+                          (listMode) => update({ listMode }),
                         false,
                       )}
                     </div>
+                  )}
+                  {draft.listLatest && (
+                    <p className="text-[11.5px] leading-relaxed text-text-tertiary">
+                      {t.listLatestHint}
+                    </p>
                   )}
                 </section>
 
