@@ -356,6 +356,88 @@ describe("honours", () => {
       expect(score.acclaim).toBeCloseTo(66.9296, 3);
     });
 
+    it("includes the newly added annual lists with the era discount", () => {
+      // weight 0.25 * era 0.5 = 0.125; top rank -> value 1; evidence = 0.1875
+      const acclaim = (list_slug: string, list_title: string) =>
+        scoreMovie(
+          profile({
+            rankings: [
+              ranking({ list_slug, list_title, edition: "2026", rank: 1, edition_size: 25 }),
+            ],
+          }),
+          null,
+        ).acclaim!;
+
+      expect(acclaim("indiewire-critics-poll", "IndieWire")).toBeCloseTo(27.2727, 3);
+      expect(acclaim("cineuropa-best-films", "Cineuropa")).toBeCloseTo(27.2727, 3);
+      // Metacritic tally: weight 0.3 * era 0.5 = 0.15 -> evidence 0.225
+      expect(
+        acclaim("metacritic-critics-top10-tally", "Metacritic"),
+      ).toBeCloseTo((100 * 0.225) / 0.725, 3);
+    });
+
+    it("scores Guardian US and UK placements within their own section", () => {
+      const lastIn = (section: string) =>
+        scoreMovie(
+          profile({
+            rankings: [
+              ranking({
+                list_slug: "guardian-best-films",
+                list_title: "The Guardian",
+                edition: "2026",
+                section,
+                rank: 50,
+                section_start: 1,
+                section_size: 50,
+                edition_size: 100,
+              }),
+            ],
+          }),
+          null,
+        ).acclaim!;
+
+      // Last of 50 -> percentile 0.02, not 0.51 of the combined 100-entry edition.
+      const value = 0.15 + 0.85 * Math.pow(0.02, 1.5);
+      const evidence = 0.25 * 0.5 * value * 1.5;
+      const expected = (100 * evidence) / (evidence + 0.5);
+      expect(lastIn("UK")).toBeCloseTo(expected, 3);
+      expect(lastIn("US")).toBeCloseTo(expected, 3);
+    });
+
+    it("scores restarted sub-lists of Film Comment and Kinema by section size", () => {
+      const acclaimFor = (slug: string, section: string, rank: number, size: number, editionSize: number) =>
+        scoreMovie(
+          profile({
+            rankings: [
+              ranking({
+                list_slug: slug,
+                edition: "2026",
+                section,
+                rank,
+                section_start: 1,
+                section_size: size,
+                edition_size: editionSize,
+              }),
+            ],
+          }),
+          null,
+        ).acclaim!;
+
+      // Undistributed #10 of 10 is last in its section (percentile 0.1), not #10 of 80.
+      const value = 0.15 + 0.85 * Math.pow(0.1, 1.5);
+      const evidence = 0.25 * 0.5 * value * 1.5;
+      expect(
+        acclaimFor("film-comment-year-end", "Undistributed", 10, 10, 80),
+      ).toBeCloseTo((100 * evidence) / (evidence + 0.5), 3);
+
+      // A five-film historical Kinema section is scaled by 5 rather than 10.
+      const kinemaValue = 0.15 + 0.85 * Math.pow(0.2, 1.5);
+      const kinemaEvidence = 0.3 * 0.5 * kinemaValue * 1.5;
+      expect(
+        acclaimFor("kinema-junpo-best-ten", "Foreign films", 5, 5, 10),
+      ).toBeCloseTo((100 * kinemaEvidence) / (kinemaEvidence + 0.5), 3);
+    });
+
     it("ignores rankings from unknown lists", () => {
       const score = scoreMovie(
         profile({

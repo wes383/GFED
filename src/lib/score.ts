@@ -55,6 +55,11 @@ interface ListConfig {
    */
   eraLimited?: boolean;
   /**
+   * Sections restart their own rank numbering (Guardian US/UK, Kinema Junpo,
+   * Film Comment), so each placement is scored within its own section.
+   */
+  perSection?: boolean;
+  /**
    * Denominator for the percentile. Only TSPDT needs one: its two lists are a
    * single 1–2500 ranking split across two slugs, and the second half starts
    * at rank 1001, so its own entry count would place #1001 in the top third.
@@ -83,13 +88,35 @@ export const LISTS: Record<string, ListConfig> = {
     family: "filmcomment",
     weight: 0.25,
     eraLimited: true,
+    perSection: true,
+  },
+  "indiewire-critics-poll": {
+    family: "indiewire",
+    weight: 0.25,
+    eraLimited: true,
+  },
+  "metacritic-critics-top10-tally": {
+    family: "metacritic",
+    weight: 0.3,
+    eraLimited: true,
+  },
+  "guardian-best-films": {
+    family: "guardian",
+    weight: 0.25,
+    eraLimited: true,
+    perSection: true,
+  },
+  "cineuropa-best-films": {
+    family: "cineuropa",
+    weight: 0.25,
+    eraLimited: true,
   },
   "nscf-top3": { family: "nscf", weight: 0.25, eraLimited: true },
   "kinema-junpo-best-ten": {
     family: "kinema",
     weight: 0.3,
     eraLimited: true,
-    scale: 10,
+    perSection: true,
   },
   "bbc-21st-century-100": {
     family: "bbc21",
@@ -160,9 +187,20 @@ function aggregate(
   return total > 0 ? { score: weighted / total, count } : null;
 }
 
-function editionValue(ranking: Ranking, scale: number) {
+function editionValue(ranking: Ranking, config: ListConfig) {
+  const perSection =
+    config.perSection &&
+    ranking.section !== null &&
+    ranking.section_size > 0;
+  const scale = perSection
+    ? ranking.section_size
+    : (config.scale ?? ranking.edition_size);
+  // Section-relative position keeps restarting ranks inside one list comparable.
+  const position = perSection
+    ? ranking.rank - ranking.section_start + 1
+    : ranking.rank;
   // Ties share a position, so the group is scored at its middle rank.
-  const rank = ranking.rank + (ranking.tie_size - 1) / 2;
+  const rank = position + (ranking.tie_size - 1) / 2;
   const percentile = clamp(1 - (rank - 1) / scale, 0, 1);
   return LIST_FLOOR + (1 - LIST_FLOOR) * Math.pow(percentile, LIST_GAMMA);
 }
@@ -177,12 +215,14 @@ function listEvidence(rankings: Ranking[]) {
     const config = LISTS[ranking.list_slug];
     if (!config) continue;
 
-    const scale = config.scale ?? ranking.edition_size;
     const family = families.get(config.family) ?? {
       weight: config.weight * (config.eraLimited ? ERA_LIST_WEIGHT : 1),
       items: [],
     };
-    family.items.push({ edition: ranking.edition, value: editionValue(ranking, scale) });
+    family.items.push({
+      edition: ranking.edition,
+      value: editionValue(ranking, config),
+    });
     families.set(config.family, family);
   }
 

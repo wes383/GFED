@@ -11,6 +11,22 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-28",
+    tag: { zh: "评分算法", en: "Scoring" },
+    title: {
+      zh: "新榜单计入荣誉分，分段榜单按组内百分位计算",
+      en: "New lists join honours scoring; split sections use per-section percentiles",
+    },
+    items: {
+      zh: [
+        "四份新年度榜单按年代限定榜单权重计入荣誉分；《卫报》（美国版 / 英国版）、《电影旬报》与《电影评论》等组内重新编号的榜单改按组内位次与组内规模计百分位，关于页的算法说明与权重表已同步。",
+      ],
+      en: [
+        "The four new annual lists now count toward honours with the era-limited discount. Sectioned lists that restart numbering — The Guardian (US / UK), Kinema Junpo and Film Comment — are now scored by percentile within each section. Methodology and list weights on the About page were updated.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-28",
     tag: { zh: "榜单", en: "Lists" },
     title: {
       zh: "新增四份年度电影榜单",

@@ -312,7 +312,7 @@ const zh = {
     conversionTitle: "榜单与奖项如何折算",
     listsTitle: "榜单",
     listsBody:
-      "每个版本按版本内百分位计分：第 1 名满分，末位保留 {floor} 的底分，并列名次取该组的中位。同一榜单的多个年度版本合并计算，最新版占 {latest}，历版均值占其余部分。TSPDT 影史千佳与其 1001–2500 延伸榜按同一条 2500 名标尺计算。年度榜与 21 世纪限定榜单只覆盖特定时期，权重再乘以 {eraWeight}，避免当代影片靠年代限定榜单抬高证据。汇总时榜单证据按 {scale} 倍计入：榜单是影评人跨年代反复筛选的结果，而一次奖项横扫只反映某一年。",
+      "每个版本按版本内百分位计分：第 1 名满分，末位保留 {floor} 的底分，并列名次取该组的中位。同一榜单的多个年度版本合并计算，最新版占 {latest}，历版均值占其余部分。TSPDT 影史千佳与其 1001–2500 延伸榜按同一条 2500 名标尺计算。《卫报》（美国版 / 英国版）、《电影旬报》与《电影评论》等组内重新编号的榜单，按各组内部位次与组内条目数计算百分位。年度榜与 21 世纪限定榜单只覆盖特定时期，权重再乘以 {eraWeight}，避免当代影片靠年代限定榜单抬高证据。汇总时榜单证据按 {scale} 倍计入：榜单是影评人跨年代反复筛选的结果，而一次奖项横扫只反映某一年。",
     listFormula: "百分位 = 1 − (名次 + (并列人数 − 1) / 2 − 1) / 榜单规模",
     listsWeights: "各榜单权重",
     awardsTitle: "奖项",
@@ -663,7 +663,7 @@ const en: Dictionary = {
     conversionTitle: "How lists and awards are converted",
     listsTitle: "Lists",
     listsBody:
-      "Every edition is scored by percentile within that edition: first place earns full marks, the last entry keeps a floor of {floor}, and tied ranks take the middle of the group. Several editions of one list are combined, the newest counting for {latest} and the average of all editions for the rest. TSPDT's 1,000 and its 1001–2500 extension share a single 2,500-place scale. Annual and 21st-century-only lists cover a narrow period, so their weights are multiplied by {eraWeight} to keep contemporary films from inflating their evidence against all-time lists. List evidence then counts {scale} times in the total: lists are curated by critics across decades, while an award sweep reflects a single year.",
+      "Every edition is scored by percentile within that edition: first place earns full marks, the last entry keeps a floor of {floor}, and tied ranks take the middle of the group. Several editions of one list are combined, the newest counting for {latest} and the average of all editions for the rest. TSPDT's 1,000 and its 1001–2500 extension share a single 2,500-place scale. Lists whose sections restart numbering — The Guardian (US / UK), Kinema Junpo and Film Comment — are scored by position and size within each section. Annual and 21st-century-only lists cover a narrow period, so their weights are multiplied by {eraWeight} to keep contemporary films from inflating their evidence against all-time lists. List evidence then counts {scale} times in the total: lists are curated by critics across decades, while an award sweep reflects a single year.",
     listFormula: "percentile = 1 − (rank + (tie size − 1) / 2 − 1) / list size",
     listsWeights: "List weights",
     awardsTitle: "Awards",
