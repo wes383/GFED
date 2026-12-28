@@ -6,7 +6,14 @@ import {
   XIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useId, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useId,
+  useMemo,
+  useOptimistic,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Dialog } from "radix-ui";
 import { MultiSelectFilter, type FilterOption } from "@/components/FilterSelects";
 import { RangeSliderField, SingleSliderField } from "@/components/SliderFilterField";
@@ -176,6 +183,14 @@ export default function MovieFilters({
     });
   };
 
+  const [optimisticSort, addOptimisticSort] = useOptimistic(filters.sort);
+  const changeSort = (next: MovieSort) => {
+    run(() => {
+      addOptimisticSort(next);
+      navigate({ ...filters, sort: next, page: 1 });
+    });
+  };
+
   const lastSubmittedKeyRef = useRef<string | null>(null);
 
   const applyDraft = (next: MovieFiltersState = draft) => {
@@ -272,10 +287,8 @@ export default function MovieFilters({
       <span className="eyebrow">{t.sortLabel}</span>
       <span className="hidden [@media(pointer:coarse)]:inline-flex">
         <NativeSelect
-          value={filters.sort}
-          onChange={(next) =>
-            navigate({ ...filters, sort: next as MovieSort, page: 1 })
-          }
+          value={optimisticSort}
+          onChange={(next) => changeSort(next as MovieSort)}
           options={SORT_OPTIONS.map((value) => ({
             value,
             label: sortLabel(value, t.sortOptions),
@@ -286,10 +299,8 @@ export default function MovieFilters({
       </span>
       <span className="inline-flex [@media(pointer:coarse)]:hidden">
         <Select
-          value={filters.sort}
-          onValueChange={(next) =>
-            navigate({ ...filters, sort: next as MovieSort, page: 1 })
-          }
+          value={optimisticSort}
+          onValueChange={(next) => changeSort(next as MovieSort)}
         >
           <SelectTrigger size="sm" className="w-[8.5rem]" aria-label={t.sortLabel}>
             <SelectValue />
@@ -445,10 +456,8 @@ export default function MovieFilters({
           )}
         </Button>
         <NativeSelect
-          value={filters.sort}
-          onChange={(next) =>
-            navigate({ ...filters, sort: next as MovieSort, page: 1 })
-          }
+          value={optimisticSort}
+          onChange={(next) => changeSort(next as MovieSort)}
           options={SORT_OPTIONS.map((value) => ({
             value,
             label: sortLabel(value, t.sortOptions),
