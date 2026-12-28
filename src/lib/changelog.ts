@@ -18,10 +18,10 @@ export const CHANGELOG: ChangelogEntry[] = [
     },
     items: {
       zh: [
-        "支持按年份、类型、国家、语言、片长、导演、榜单名次与奖项类目组合筛选，并提供快捷筛选场景。",
+        "支持按年份、类型、国家、语言、片长、导演、榜单名次与奖项类目组合筛选；年份、片长、名次与数量阈值可用滑块调节。",
       ],
       en: [
-        "Filter films by year, genre, country, language, runtime, director, list rank and award category, with quick presets.",
+        "Filter films by year, genre, country, language, runtime, director, list rank and award category, with sliders for ranges and thresholds.",
       ],
     },
   },

@@ -11,6 +11,8 @@ import {
   parseMovieFilters,
   presetToFilters,
   MOVIE_PRESETS,
+  maxRankToSliderIndex,
+  sliderIndexToMaxRank,
 } from "./movieFilters";
 
 describe("movieFilters", () => {
@@ -135,6 +137,25 @@ describe("movieFilters", () => {
       expect(countActiveFilters(filters)).toBeGreaterThan(0);
       expect(parseMovieFilters(movieFiltersToQuery(filters))).toEqual(filters);
     }
+  });
+
+  it("treats zero minimum list/award thresholds as unset", () => {
+    const filters = parseMovieFilters({ min_lists: "0", min_awards: "0" });
+    expect(filters.minLists).toBeUndefined();
+    expect(filters.minAwards).toBeUndefined();
+    expect(countActiveFilters(filters)).toBe(0);
+    expect(parseMovieFilters({ min_lists: "3", min_awards: "2" }).minLists).toBe(3);
+  });
+
+  it("maps max-rank slider indices to non-linear stops and back", () => {
+    expect(sliderIndexToMaxRank(0)).toBeUndefined();
+    expect(sliderIndexToMaxRank(2)).toBe(10);
+    expect(sliderIndexToMaxRank(99)).toBe(1000);
+    expect(maxRankToSliderIndex(undefined)).toBe(0);
+    expect(maxRankToSliderIndex(10)).toBe(2);
+    expect(maxRankToSliderIndex(12)).toBe(2);
+    expect(maxRankToSliderIndex(300)).toBe(6);
+    expect(maxRankToSliderIndex(1000)).toBe(8);
   });
 
   it("keeps facet option sets unique and non-empty", () => {

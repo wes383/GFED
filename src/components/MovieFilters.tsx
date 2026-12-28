@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import { MultiSelectFilter, SingleSelectFilter, type FilterOption } from "@/components/FilterSelects";
+import { RangeSliderField, SingleSliderField } from "@/components/SliderFilterField";
 import NativeSelect from "@/components/ui/native-select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,13 +32,19 @@ import {
   genreLabel,
   LANGUAGES,
   languageLabel,
+  MAX_RANK_STOPS,
+  maxRankToSliderIndex,
   MOVIE_PRESETS,
+  RUNTIME_SLIDER_MAX,
   type MovieFilters as MovieFiltersState,
   movieFiltersKey,
   movieFiltersToPath,
   parseMovieFilters,
   presetToFilters,
+  sliderIndexToMaxRank,
   SORT_OPTIONS,
+  YEAR_SLIDER_MAX,
+  YEAR_SLIDER_MIN,
   type MovieSort,
   movieFiltersToQuery,
 } from "@/lib/movieFilters";
@@ -317,6 +324,118 @@ export default function MovieFilters({
     </div>
   );
 
+  // Plain JSX builders (not nested components) so focus and thumb drags are never reset by re-renders.
+  const commitSlider = (patch: Partial<MovieFiltersState>) =>
+    applyDraft({ ...draft, ...patch, page: 1 });
+
+  const yearSlider = (desktop: boolean) => (
+    <RangeSliderField
+      id={`${uid}-${desktop ? "year" : "m-year"}`}
+      label={t.yearLabel}
+      min={YEAR_SLIDER_MIN}
+      max={YEAR_SLIDER_MAX}
+      step={1}
+      minGap={1}
+      inputMax={2100}
+      low={draft.yearFrom}
+      high={draft.yearTo}
+      lowPlaceholder={t.yearFromPlaceholder}
+      highPlaceholder={t.yearToPlaceholder}
+      clearLabel={t.popoverClear}
+      onChange={(yearFrom, yearTo) => update({ yearFrom, yearTo })}
+      onCommit={
+        desktop
+          ? (yearFrom, yearTo) => commitSlider({ yearFrom, yearTo })
+          : undefined
+      }
+    />
+  );
+
+  const runtimeSlider = (desktop: boolean) => (
+    <RangeSliderField
+      id={`${uid}-${desktop ? "runtime" : "m-runtime"}`}
+      label={t.runtimeLabel}
+      min={0}
+      max={RUNTIME_SLIDER_MAX}
+      step={5}
+      minGap={1}
+      inputMax={2000}
+      low={draft.runtimeMin}
+      high={draft.runtimeMax}
+      lowPlaceholder={t.runtimeMinPlaceholder}
+      highPlaceholder={t.runtimeMaxPlaceholder}
+      clearLabel={t.popoverClear}
+      onChange={(runtimeMin, runtimeMax) => update({ runtimeMin, runtimeMax })}
+      onCommit={
+        desktop
+          ? (runtimeMin, runtimeMax) => commitSlider({ runtimeMin, runtimeMax })
+          : undefined
+      }
+    />
+  );
+
+  const rankSlider = (desktop: boolean) => (
+    <SingleSliderField
+      id={`${uid}-${desktop ? "max-rank" : "m-max-rank"}`}
+      label={t.maxRankLabel}
+      value={draft.maxRank}
+      sliderMin={0}
+      sliderMax={MAX_RANK_STOPS.length}
+      step={1}
+      inputMin={1}
+      inputMax={100000}
+      placeholder={t.maxRankPlaceholder}
+      clearLabel={t.popoverClear}
+      toSlider={maxRankToSliderIndex}
+      fromSlider={sliderIndexToMaxRank}
+      tickLabels={[t.anyValue, "10", "50", "250", "1000"]}
+      onChange={(maxRank) => update({ maxRank })}
+      onCommit={
+        desktop ? (maxRank) => commitSlider({ maxRank }) : undefined
+      }
+    />
+  );
+
+  const minListsSlider = (desktop: boolean) => (
+    <SingleSliderField
+      id={`${uid}-${desktop ? "min-lists" : "m-min-lists"}`}
+      label={t.minListsLabel}
+      value={draft.minLists}
+      sliderMin={0}
+      sliderMax={50}
+      step={1}
+      inputMin={1}
+      inputMax={10000}
+      placeholder="0"
+      clearLabel={t.popoverClear}
+      tickLabels={["0", "25", "50"]}
+      onChange={(minLists) => update({ minLists })}
+      onCommit={
+        desktop ? (minLists) => commitSlider({ minLists }) : undefined
+      }
+    />
+  );
+
+  const minAwardsSlider = (desktop: boolean) => (
+    <SingleSliderField
+      id={`${uid}-${desktop ? "min-awards" : "m-min-awards"}`}
+      label={t.minAwardsLabel}
+      value={draft.minAwards}
+      sliderMin={0}
+      sliderMax={35}
+      step={1}
+      inputMin={1}
+      inputMax={10000}
+      placeholder="0"
+      clearLabel={t.popoverClear}
+      tickLabels={["0", "35"]}
+      onChange={(minAwards) => update({ minAwards })}
+      onCommit={
+        desktop ? (minAwards) => commitSlider({ minAwards }) : undefined
+      }
+    />
+  );
+
   return (
     <div>
       {presetsRow}
@@ -446,134 +565,68 @@ export default function MovieFilters({
           <div className="ml-auto">{sortSelectDesktop}</div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4">
-          <div>
-            <FieldLabel
-              htmlFor={`${uid}-year-from`}
-              label={t.yearLabel}
-            />
-            <div className="flex items-center gap-1.5">
+        <div className="mt-4 space-y-3.5">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
+            {yearSlider(true)}
+            {runtimeSlider(true)}
+          </div>
+          <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-3">
+            {rankSlider(true)}
+            {minListsSlider(true)}
+            {minAwardsSlider(true)}
+          </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4">
+            <div>
+              <FieldLabel htmlFor={`${uid}-q`} label={t.searchLabel} />
+              <div className="relative">
+                <SearchIcon
+                  aria-hidden
+                  className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-text-quaternary"
+                />
+                <Input
+                  id={`${uid}-q`}
+                  value={draft.q ?? ""}
+                  placeholder={t.searchPlaceholder}
+                  onChange={(event) =>
+                    update({ q: event.target.value || undefined })
+                  }
+                  className="pl-8"
+                />
+              </div>
+            </div>
+            <div>
+              <FieldLabel htmlFor={`${uid}-director`} label={t.directorLabel} />
               <Input
-                id={`${uid}-year-from`}
-                type="number"
-                min={1850}
-                max={2100}
-                value={draft.yearFrom ?? ""}
-                placeholder={t.yearFromPlaceholder}
+                id={`${uid}-director`}
+                value={draft.director ?? ""}
+                placeholder={t.directorPlaceholder}
                 onChange={(event) =>
-                  update({ yearFrom: parseNum(event.target.value) })
-                }
-              />
-              <Input
-                aria-label={`${t.yearLabel} ${t.yearToPlaceholder}`}
-                type="number"
-                min={1850}
-                max={2100}
-                value={draft.yearTo ?? ""}
-                placeholder={t.yearToPlaceholder}
-                onChange={(event) =>
-                  update({ yearTo: parseNum(event.target.value) })
+                  update({ director: event.target.value || undefined })
                 }
               />
             </div>
-          </div>
-
-          <div>
-            <FieldLabel htmlFor={`${uid}-runtime-min`} label={t.runtimeLabel} />
-            <div className="flex items-center gap-1.5">
-              <Input
-                id={`${uid}-runtime-min`}
-                type="number"
-                min={0}
-                max={2000}
-                value={draft.runtimeMin ?? ""}
-                placeholder={t.runtimeMinPlaceholder}
+            {numberField(
+              `${uid}-award-year`,
+              t.awardYearLabel,
+              draft.awardYear,
+              (awardYear) => update({ awardYear }),
+              t.awardYearPlaceholder,
+              1900,
+              2100,
+              awardYears.length ? `${uid}-award-years` : undefined,
+            )}
+            <label className="flex min-h-8 cursor-pointer items-center gap-2 self-end text-[12px] text-text-secondary">
+              <input
+                type="checkbox"
+                checked={draft.includeUnknown}
                 onChange={(event) =>
-                  update({ runtimeMin: parseNum(event.target.value) })
+                  update({ includeUnknown: event.target.checked })
                 }
+                className="size-3.5 accent-[var(--brand-solid)]"
               />
-              <Input
-                aria-label={`${t.runtimeLabel} ${t.runtimeMaxPlaceholder}`}
-                type="number"
-                min={0}
-                max={2000}
-                value={draft.runtimeMax ?? ""}
-                placeholder={t.runtimeMaxPlaceholder}
-                onChange={(event) =>
-                  update({ runtimeMax: parseNum(event.target.value) })
-                }
-              />
-            </div>
+              {t.includeUnknown}
+            </label>
           </div>
-
-          <div>
-            <FieldLabel htmlFor={`${uid}-q`} label={t.searchLabel} />
-            <div className="relative">
-              <SearchIcon
-                aria-hidden
-                className="pointer-events-none absolute top-1/2 left-2.5 size-3.5 -translate-y-1/2 text-text-quaternary"
-              />
-              <Input
-                id={`${uid}-q`}
-                value={draft.q ?? ""}
-                placeholder={t.searchPlaceholder}
-                onChange={(event) =>
-                  update({ q: event.target.value || undefined })
-                }
-                className="pl-8"
-              />
-            </div>
-          </div>
-
-          <div>
-            <FieldLabel htmlFor={`${uid}-director`} label={t.directorLabel} />
-            <Input
-              id={`${uid}-director`}
-              value={draft.director ?? ""}
-              placeholder={t.directorPlaceholder}
-              onChange={(event) =>
-                update({ director: event.target.value || undefined })
-              }
-            />
-          </div>
-
-          {numberField(
-            `${uid}-max-rank`,
-            t.maxRankLabel,
-            draft.maxRank,
-            (maxRank) => update({ maxRank }),
-            t.maxRankPlaceholder,
-            1,
-            100000,
-          )}
-          {numberField(
-            `${uid}-award-year`,
-            t.awardYearLabel,
-            draft.awardYear,
-            (awardYear) => update({ awardYear }),
-            t.awardYearPlaceholder,
-            1900,
-            2100,
-            awardYears.length ? `${uid}-award-years` : undefined,
-          )}
-          {numberField(
-            `${uid}-min-lists`,
-            t.minListsLabel,
-            draft.minLists,
-            (minLists) => update({ minLists }),
-            "0",
-            0,
-            10000,
-          )}
-          {numberField(
-            `${uid}-min-awards`,
-            t.minAwardsLabel,
-            draft.minAwards,
-            (minAwards) => update({ minAwards }),
-            "0",
-            0,
-            10000,
-          )}
         </div>
 
         {awardYears.length > 0 && (
@@ -593,18 +646,7 @@ export default function MovieFilters({
           <p className="text-[11px] leading-relaxed text-text-quaternary">
             {categoryHint} {t.bindingHint}
           </p>
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
-            <label className="flex min-h-7 cursor-pointer items-center gap-2 text-[12px] text-text-secondary">
-              <input
-                type="checkbox"
-                checked={draft.includeUnknown}
-                onChange={(event) =>
-                  update({ includeUnknown: event.target.checked })
-                }
-                className="size-3.5 accent-[var(--brand-solid)]"
-              />
-              {t.includeUnknown}
-            </label>
+          <div className="flex flex-wrap items-center justify-end gap-3 pt-0.5">
             <div className="flex items-center gap-2">
               <Button
                 type="button"
@@ -922,93 +964,23 @@ export default function MovieFilters({
                     />
                   </div>
 
-                  <div>
-                    <FieldLabel label={t.yearLabel} />
-                    <div className="flex gap-1.5">
-                      <Input
-                        aria-label={t.yearFromPlaceholder}
-                        type="number"
-                        inputMode="numeric"
-                        placeholder={t.yearFromPlaceholder}
-                        value={draft.yearFrom ?? ""}
-                        onChange={(event) =>
-                          update({ yearFrom: parseNum(event.target.value) })
-                        }
-                      />
-                      <Input
-                        aria-label={t.yearToPlaceholder}
-                        type="number"
-                        inputMode="numeric"
-                        placeholder={t.yearToPlaceholder}
-                        value={draft.yearTo ?? ""}
-                        onChange={(event) =>
-                          update({ yearTo: parseNum(event.target.value) })
-                        }
-                      />
-                    </div>
+                  <div className="col-span-2">{yearSlider(false)}</div>
+                  <div className="col-span-2">{runtimeSlider(false)}</div>
+                  <div className="col-span-2">{rankSlider(false)}</div>
+                  {minListsSlider(false)}
+                  {minAwardsSlider(false)}
+                  <div className="col-span-2">
+                    {numberField(
+                      `${uid}-m-award-year`,
+                      t.awardYearLabel,
+                      draft.awardYear,
+                      (awardYear) => update({ awardYear }),
+                      t.awardYearPlaceholder,
+                      1900,
+                      2100,
+                      awardYears.length ? `${uid}-award-years` : undefined,
+                    )}
                   </div>
-                  <div>
-                    <FieldLabel label={t.runtimeLabel} />
-                    <div className="flex gap-1.5">
-                      <Input
-                        aria-label={t.runtimeMinPlaceholder}
-                        type="number"
-                        inputMode="numeric"
-                        placeholder={t.runtimeMinPlaceholder}
-                        value={draft.runtimeMin ?? ""}
-                        onChange={(event) =>
-                          update({ runtimeMin: parseNum(event.target.value) })
-                        }
-                      />
-                      <Input
-                        aria-label={t.runtimeMaxPlaceholder}
-                        type="number"
-                        inputMode="numeric"
-                        placeholder={t.runtimeMaxPlaceholder}
-                        value={draft.runtimeMax ?? ""}
-                        onChange={(event) =>
-                          update({ runtimeMax: parseNum(event.target.value) })
-                        }
-                      />
-                    </div>
-                  </div>
-
-                  {numberField(
-                    `${uid}-m-max-rank`,
-                    t.maxRankLabel,
-                    draft.maxRank,
-                    (maxRank) => update({ maxRank }),
-                    t.maxRankPlaceholder,
-                    1,
-                    100000,
-                  )}
-                  {numberField(
-                    `${uid}-m-award-year`,
-                    t.awardYearLabel,
-                    draft.awardYear,
-                    (awardYear) => update({ awardYear }),
-                    t.awardYearPlaceholder,
-                    1900,
-                    2100,
-                  )}
-                  {numberField(
-                    `${uid}-m-min-lists`,
-                    t.minListsLabel,
-                    draft.minLists,
-                    (minLists) => update({ minLists }),
-                    "0",
-                    0,
-                    10000,
-                  )}
-                  {numberField(
-                    `${uid}-m-min-awards`,
-                    t.minAwardsLabel,
-                    draft.minAwards,
-                    (minAwards) => update({ minAwards }),
-                    "0",
-                    0,
-                    10000,
-                  )}
 
                   <label className="col-span-2 flex min-h-10 items-center gap-2 text-[12.5px] text-text-secondary">
                     <input

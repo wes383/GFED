@@ -69,6 +69,35 @@ export const SORT_OPTIONS: MovieSort[] = [
   "-runtime",
 ];
 
+export const YEAR_SLIDER_MIN = 1895;
+export const YEAR_SLIDER_MAX = 2026;
+export const RUNTIME_SLIDER_MAX = 300;
+
+/** Non-linear rank cutoffs so Top 10 and Top 1000 both get comfortable slider room. */
+export const MAX_RANK_STOPS = [
+  5, 10, 20, 50, 100, 250, 500, 1000,
+] as const;
+
+/** Index 0 on the slider means unlimited; indices 1..n map onto MAX_RANK_STOPS. */
+export function maxRankToSliderIndex(value: number | undefined): number {
+  if (value == null || value <= 0) return 0;
+  let best = 0;
+  let bestDistance = Infinity;
+  MAX_RANK_STOPS.forEach((stop, index) => {
+    const distance = Math.abs(stop - value);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = index + 1;
+    }
+  });
+  return best;
+}
+
+export function sliderIndexToMaxRank(index: number): number | undefined {
+  if (index <= 0) return undefined;
+  return MAX_RANK_STOPS[Math.min(index, MAX_RANK_STOPS.length) - 1];
+}
+
 export const DEFAULT_FILTERS: MovieFilters = {
   includeUnknown: false,
   genres: [],
@@ -510,8 +539,9 @@ export function parseMovieFilters(raw: RawParams): MovieFilters {
   const runtimeMin = intInRange(raw.runtime_min, 0, 2000);
   const runtimeMax = intInRange(raw.runtime_max, 0, 2000);
   const maxRank = intInRange(raw.max_rank, 1, 100000);
-  const minLists = intInRange(raw.min_lists, 0, 10000);
-  const minAwards = intInRange(raw.min_awards, 0, 10000);
+  // Minimum thresholds of 0 match every film, so treat them as unset.
+  const minLists = intInRange(raw.min_lists, 1, 10000);
+  const minAwards = intInRange(raw.min_awards, 1, 10000);
   const awardYear = intInRange(raw.award_year, 1900, 2100);
 
   const sortRaw = Array.isArray(raw.sort) ? raw.sort[0] : raw.sort;
