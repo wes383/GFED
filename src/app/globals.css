@@ -459,6 +459,12 @@ body:has(.christmas-topic) > header {
     margin-right: 0 !important;
     padding-right: 0 !important;
   }
+
+  /* While a modal owns scrolling, collapse the reserved root gutter so it does
+     not render an empty second scrollbar track beside the modal scrollbar. */
+  html:has(body[data-scroll-locked]) {
+    scrollbar-gutter: auto;
+  }
 }
 
 /* Fade the hero image by alpha rather than blending it into a solid colour.

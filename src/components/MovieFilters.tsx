@@ -108,7 +108,7 @@ function Chip({
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "flex h-9 shrink-0 items-center gap-1 rounded-lg border px-2.5 text-[12px] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3",
+        "flex h-9 max-w-full shrink-0 items-center gap-1 rounded-lg border px-2.5 text-[12px] transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-3",
         active
           ? "border-border-strong bg-surface-3 font-medium text-text"
           : "border-border bg-surface-1 text-text-secondary",
@@ -730,11 +730,12 @@ export default function MovieFilters({
         }}
       >
         <Dialog.Portal>
-          <Dialog.Content className="header-menu-surface fixed inset-0 z-50 bg-bg text-text outline-none sm:hidden">
+          <Dialog.Overlay className="fixed inset-0 z-40 bg-transparent sm:hidden" />
+          <Dialog.Content className="header-menu-surface fixed inset-0 z-50 overflow-hidden bg-bg text-text outline-none sm:hidden">
             <Dialog.Description className="sr-only">
               {t.subtitle}
             </Dialog.Description>
-            <div className="shell flex h-dvh flex-col">
+            <div className="shell flex h-dvh w-full min-w-0 flex-col overflow-hidden">
               <div className="flex h-14 shrink-0 items-center justify-between">
                 <Dialog.Title className="text-[14px] font-medium text-text">
                   {t.filterButton}
@@ -756,7 +757,7 @@ export default function MovieFilters({
                 </Dialog.Close>
               </div>
 
-              <div className="min-h-0 flex-1 space-y-5 overflow-y-auto py-3">
+              <div className="min-h-0 min-w-0 flex-1 space-y-5 overflow-y-auto overflow-x-hidden py-3">
                 <section className="space-y-2">
                   <p className="text-[12px] font-medium text-text">{t.genresLabel}</p>
                   <div className="flex flex-wrap gap-1.5">
@@ -1084,9 +1085,9 @@ export default function MovieFilters({
                                         )
                                       }
                                     >
-                                      {label}
+                                      <span className="truncate">{label}</span>
                                       <XIcon
-                                        className="size-3 opacity-70"
+                                        className="size-3 shrink-0 opacity-70"
                                         aria-hidden
                                       />
                                     </Chip>
