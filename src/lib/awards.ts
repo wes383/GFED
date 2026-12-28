@@ -233,6 +233,18 @@ export async function getRandomMovie(): Promise<string | null> {
   return data.imdb_id ?? null;
 }
 
+export interface ListCatalogItem {
+  slug: string;
+  editions: string[];
+  first_edition: string | null;
+  last_edition: string | null;
+  editions_count: number;
+}
+
+export function getLists() {
+  return request<{ lists: ListCatalogItem[] }>("/lists");
+}
+
 export function getList(
   slug: string,
   options: { edition?: string; limit: number; offset: number },

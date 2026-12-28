@@ -3,11 +3,13 @@ import FeedbackLink from "@/components/FeedbackLink";
 import FilterTabs from "@/components/FilterTabs";
 import { PendingDim, PendingNavProvider } from "@/components/PendingNav";
 import RowLink from "@/components/RowLink";
+import { getLists } from "@/lib/awards";
 import { fill } from "@/lib/format";
 import { getI18n, type Dictionary } from "@/lib/i18n";
 import {
   isListType,
   LISTS,
+  resolveListEditionMeta,
   type ListType,
 } from "@/lib/lists";
 
@@ -44,10 +46,14 @@ export async function generateMetadata({
 }
 
 export default async function ListsPage({ searchParams }: Props) {
-  const [{ type }, { locale, t }] = await Promise.all([
+  const [{ type }, { locale, t }, catalog] = await Promise.all([
     searchParams,
     getI18n(),
+    getLists().catch(() => null),
   ]);
+  const catalogBySlug = new Map(
+    (catalog?.lists ?? []).map((item) => [item.slug, item]),
+  );
   const filter = isListType(type) ? type : undefined;
   const shown = filter
     ? LISTS.filter((list) => list.type === filter)
@@ -90,6 +96,10 @@ export default async function ListsPage({ searchParams }: Props) {
         <PendingDim>
           <ul className="mt-8">
             {shown.map((list) => {
+              const meta = resolveListEditionMeta(
+                list,
+                catalogBySlug.get(list.slug),
+              );
               return (
                 <RowLink
                   key={list.slug}
@@ -98,13 +108,13 @@ export default async function ListsPage({ searchParams }: Props) {
                   description={list.description[locale]}
                   meta={
                     list.annual
-                      ? list.yearRange
+                      ? meta.yearRange
                       : `${fill(
-                          list.editions === 1
+                          meta.editions === 1
                             ? t.lists.editionsOne
                             : t.lists.editions,
-                          { n: list.editions },
-                        )} · ${list.yearRange}`
+                          { n: meta.editions },
+                        )} · ${meta.yearRange}`
                   }
                 />
               );

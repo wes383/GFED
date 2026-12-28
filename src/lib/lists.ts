@@ -267,6 +267,33 @@ export function getListMeta(slug: string) {
   return LISTS.find((list) => list.slug === slug) ?? null;
 }
 
+/** Resolves year range and edition count from live catalog data, falling back to static meta. */
+export function resolveListEditionMeta(
+  list: Pick<ListMeta, "editions" | "yearRange">,
+  remote?:
+    | {
+        first_edition?: string | null;
+        last_edition?: string | null;
+        editions_count?: number;
+      }
+    | null,
+): { editions: number; yearRange: string } {
+  const firstMatch = remote?.first_edition?.match(/\d{4}/)?.[0];
+  const lastMatch = remote?.last_edition?.match(/\d{4}/)?.[0];
+  const yearRange =
+    firstMatch && lastMatch
+      ? firstMatch === lastMatch
+        ? firstMatch
+        : `${firstMatch} – ${lastMatch}`
+      : list.yearRange;
+  const count = remote?.editions_count;
+  const editions =
+    typeof count === "number" && Number.isInteger(count) && count > 0
+      ? count
+      : list.editions;
+  return { editions, yearRange };
+}
+
 export function isListType(value: string | undefined): value is ListType {
   return (LIST_TYPES as readonly string[]).includes(value ?? "");
 }
