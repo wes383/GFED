@@ -10,7 +10,7 @@ const BASE =
  * without this a page revisits a payload captured before the change (e.g. award
  * bodies served without `categories`).
  */
-const SCHEMA = "4";
+const SCHEMA = "5";
 
 export interface Award {
   body: string;
@@ -92,6 +92,8 @@ export interface AwardBody {
   country: string | null;
   wins_count: number;
   categories_count: number;
+  years: number[];
+  years_count: number;
   first_year: number | null;
   last_year: number | null;
 }
