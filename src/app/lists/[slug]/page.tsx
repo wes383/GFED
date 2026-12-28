@@ -257,15 +257,14 @@ export default async function ListPage({ params, searchParams }: Props) {
                             : `/search?q=${encodeURIComponent(entry.movie.title)}`
                       }
                       title={tmdb?.title ?? entry.movie.title}
-                      meta={[
-                        entry.movie.year,
-                        entry.movie.director,
-                        entry.points != null
-                          ? `${t.movie.points} ${entry.points}`
-                          : null,
-                      ]
+                      meta={[entry.movie.year, entry.movie.director]
                         .filter(Boolean)
                         .join(" · ")}
+                      points={
+                        entry.points != null
+                          ? `${t.movie.points} ${entry.points}`
+                          : undefined
+                      }
                       poster={posterUrl(tmdb?.poster_path ?? null, "w342")}
                       badge={`#${entry.rank}`}
                       priority={section === sections[0] && index < 6}

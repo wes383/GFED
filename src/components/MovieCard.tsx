@@ -7,6 +7,7 @@ interface Props {
   meta: string;
   poster: string | null;
   badge?: string;
+  points?: string;
   priority?: boolean;
 }
 
@@ -16,6 +17,7 @@ export default function MovieCard({
   meta,
   poster,
   badge,
+  points,
   priority,
 }: Props) {
   return (
@@ -42,9 +44,16 @@ export default function MovieCard({
       <h3 className="mt-2 line-clamp-1 text-ui font-medium text-text transition-colors duration-150 group-hover:text-brand">
         {title}
       </h3>
-      <p className="mt-0.5 truncate text-[11.5px] tabular-nums text-text-tertiary">
-        {meta}
-      </p>
+      {points ? (
+        <p className="mt-0.5 flex items-baseline justify-between gap-2 text-[11.5px] tabular-nums text-text-tertiary">
+          <span className="min-w-0 truncate">{meta}</span>
+          <span className="shrink-0">{points}</span>
+        </p>
+      ) : (
+        <p className="mt-0.5 truncate text-[11.5px] tabular-nums text-text-tertiary">
+          {meta}
+        </p>
+      )}
     </Link>
   );
 }
