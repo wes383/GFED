@@ -28,7 +28,10 @@ export default async function ChangelogPage() {
             className="pointer-events-none absolute inset-y-0 left-0 w-px -translate-x-1/2 bg-border-subtle"
           />
           {entries.map((entry) => (
-            <li key={entry.date} className="relative pl-6">
+            <li
+              key={`${entry.date}-${entry.title.en}`}
+              className="relative pl-6"
+            >
               <span
                 aria-hidden
                 className="absolute top-1 left-0 size-2 -translate-x-1/2 rounded-full border border-border-strong bg-surface-1"
