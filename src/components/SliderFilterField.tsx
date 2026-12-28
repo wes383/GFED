@@ -39,7 +39,7 @@ function Header({
             onClick={onClear}
             aria-label={`${label} ${clearLabel}`}
             title={clearLabel}
-            className="flex size-5 items-center justify-center rounded text-text-quaternary outline-none transition-colors duration-150 hover:bg-surface-2 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
+            className="flex size-5 items-center justify-center rounded-md text-text-quaternary outline-none transition-colors duration-150 hover:bg-surface-2 hover:text-text focus-visible:ring-2 focus-visible:ring-brand-ring"
           >
             <XIcon className="size-3" aria-hidden />
           </button>
