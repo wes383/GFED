@@ -159,11 +159,10 @@ const zh = {
     prizeTopHint:
       "仅计入 34 个奖项的 42 项最高荣誉，如金棕榈、金狮、金熊、金贝壳、奥斯卡与各国最佳影片、主要影评人协会最佳影片、金球剧情/喜剧最佳影片、圣丹斯剧情评审团大奖、釜山新潮流奖、多伦多观众奖、DGA 长片导演奖等。",
     categoryLabel: "获奖类目",
-    categoryHintAll: "支持按中文或英文搜索全部类目名称。",
-    categoryHintSingle: "显示所选机构的全部类目。",
+    categorySearchPlaceholder: "搜索中文或英文类目…",
     minAwardsLabel: "获奖数 ≥",
     bindingHint:
-      "机构与类目须落在同一条获奖记录上；榜单与名次上限须落在同一条上榜记录上。",
+      "类目与机构取交集（如「奥斯卡」配「金棕榈」会无结果）；多选类目、榜单均为满足任一，名次上限按对应上榜名次计算。",
     apply: "应用筛选",
     reset: "清空全部",
     filterButton: "筛选",
@@ -570,12 +569,10 @@ const en: Dictionary = {
     prizeTopHint:
       "Counts only the 42 top prizes across 34 bodies: Palme d'Or, Golden Lion, Golden Bear, Golden Shell, Best Film prizes at Oscar and major national academies, leading critics' awards, Golden Globe drama/comedy Best Film, Sundance drama grand juries, Busan New Currents, TIFF People's Choice, DGA feature director and similar honours.",
     categoryLabel: "Award category",
-    categoryHintAll:
-      "Common categories shown without a single body selected; search by exact English category name.",
-    categoryHintSingle:       "Shows every category awarded by the selected body.",
+    categorySearchPlaceholder: "Search Chinese or English categories…",
     minAwardsLabel: "Wins ≥",
     bindingHint:
-      "Body and category must match the same win record; list and max rank must match the same list entry.",
+      "Category and body filters intersect (e.g. Oscar with Palme d'Or returns none); multiple categories or lists match any selected option, and max rank applies to each matching list entry.",
     apply: "Apply filters",
     reset: "Reset all",
     filterButton: "Filters",

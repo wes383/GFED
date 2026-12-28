@@ -211,9 +211,6 @@ export default function MovieFilters({
       </div>
     ) : undefined;
 
-  const categoryHint =
-    filters.awards.length === 1 ? t.categoryHintSingle : t.categoryHintAll;
-
   const sortSelectDesktop = (
     <div className="flex items-center gap-2">
       <span className="eyebrow">{t.sortLabel}</span>
@@ -467,7 +464,7 @@ export default function MovieFilters({
             selected={draft.categories}
             onChange={(categories) => update({ categories })}
             onOpenChange={popoverAutoApply}
-            searchPlaceholder={t.popoverSearch}
+            searchPlaceholder={t.categorySearchPlaceholder}
             clearLabel={t.popoverClear}
             emptyLabel={t.popoverEmpty}
           />
@@ -477,7 +474,6 @@ export default function MovieFilters({
             onClick={() =>
               applyDraft({ ...draft, prizeTop: !draft.prizeTop, page: 1 })
             }
-            title={t.prizeTopHint}
             className={cn(
               "flex h-7 items-center gap-1 rounded-md border px-2.5 text-[12px] transition-colors duration-150 ease-soft outline-none focus-visible:ring-2 focus-visible:ring-brand-ring",
               draft.prizeTop
@@ -510,7 +506,7 @@ export default function MovieFilters({
             </p>
           )}
           <p className="text-[11px] leading-relaxed text-text-quaternary">
-            {categoryHint} {t.bindingHint}
+            {t.bindingHint}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
             <label className="flex min-h-7 cursor-pointer items-center gap-2 text-[12px] text-text-secondary">
@@ -811,9 +807,6 @@ export default function MovieFilters({
                       })}
                     </div>
                   )}
-                  <p className="text-[11px] leading-relaxed text-text-quaternary">
-                    {categoryHint}
-                  </p>
                 </section>
 
                 <section className="grid grid-cols-2 gap-x-3 gap-y-4">
