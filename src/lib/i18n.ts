@@ -158,6 +158,7 @@ const zh = {
     prizeTopHint:
       "仅计入 34 个奖项的 42 项最高荣誉，如金棕榈、金狮、金熊、金贝壳、奥斯卡与各国最佳影片、主要影评人协会最佳影片、金球剧情/喜剧最佳影片、圣丹斯剧情评审团大奖、釜山新潮流奖、多伦多观众奖、DGA 长片导演奖等。",
     categoryLabel: "获奖类目",
+    allCategoriesLabel: "全部类目",
     categoryByAwardLabel: "各机构获奖类目",
     awardModeBetweenLabel: "机构之间",
     categoryModeWithinLabel: "该机构内",
@@ -570,6 +571,7 @@ const en: Dictionary = {
     prizeTopHint:
       "Counts only the 42 top prizes across 34 bodies: Palme d'Or, Golden Lion, Golden Bear, Golden Shell, Best Film prizes at Oscar and major national academies, leading critics' awards, Golden Globe drama/comedy Best Film, Sundance drama grand juries, Busan New Currents, TIFF People's Choice, DGA feature director and similar honours.",
     categoryLabel: "Award category",
+    allCategoriesLabel: "All categories",
     categoryByAwardLabel: "Award categories by body",
     awardModeBetweenLabel: "Between bodies",
     categoryModeWithinLabel: "Within this body",

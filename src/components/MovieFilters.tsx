@@ -635,7 +635,11 @@ export default function MovieFilters({
                       </button>
                     </div>
                     <MultiSelectFilter
-                      label={t.categoryLabel}
+                      label={
+                        selected.length === 0
+                          ? t.allCategoriesLabel
+                          : t.categoryLabel
+                      }
                       options={options}
                       selected={selected}
                       onChange={(categories) =>
@@ -1039,7 +1043,12 @@ export default function MovieFilters({
                                 }
                               }}
                               options={[
-                                { value: "", label: t.categoryLabel },
+                                {
+                                  value: "",
+                                  label: selected.length
+                                    ? t.categoryLabel
+                                    : t.allCategoriesLabel,
+                                },
                                 ...options
                                   .filter(
                                     (option) =>
