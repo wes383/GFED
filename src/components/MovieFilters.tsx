@@ -692,9 +692,6 @@ export default function MovieFilters({
               {t.prizeTopHint}
             </p>
           )}
-          <p className="text-[11px] leading-relaxed text-text-quaternary">
-            {t.bindingHint}
-          </p>
           <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
             <label className="flex min-h-7 cursor-pointer items-center gap-2 text-[12px] text-text-secondary">
               <input
@@ -1135,9 +1132,6 @@ export default function MovieFilters({
                     />
                     {t.includeUnknown}
                   </label>
-                  <p className="col-span-2 text-[11px] leading-relaxed text-text-quaternary">
-                    {t.bindingHint}
-                  </p>
                 </section>
               </div>
 

@@ -164,8 +164,6 @@ const zh = {
     categoryModeWithinLabel: "该机构内",
     categorySearchPlaceholder: "搜索中文或英文类目…",
     minAwardsLabel: "获奖数 ≥",
-    bindingHint:
-      "每个入选机构可单独勾选类目，不勾则不限类目。「机构之间」控制各机构条件全部满足还是满足任一；下拉框内的「满足任一 / 全部满足」只作用于该机构内选中的多个类目。勾「只看最高奖」时，各机构分别限定在其最高荣誉内。",
     apply: "应用筛选",
     reset: "清空全部",
     filterButton: "筛选",
@@ -577,8 +575,6 @@ const en: Dictionary = {
     categoryModeWithinLabel: "Within this body",
     categorySearchPlaceholder: "Search Chinese or English categories…",
     minAwardsLabel: "Wins ≥",
-    bindingHint:
-      "Each selected body can have its own categories (leave empty for any category). 'Between bodies' combines bodies with Match all or Match any; the mode inside each dropdown only applies to multiple categories chosen within that body. With Top prizes only, each body is limited to its top honours.",
     apply: "Apply filters",
     reset: "Reset all",
     filterButton: "Filters",
