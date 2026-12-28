@@ -572,29 +572,25 @@ export default function MovieFilters({
           <div className="ml-auto">{sortSelectDesktop}</div>
         </div>
 
-        <div className="mt-3 border-t border-border-subtle pt-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-[11.5px] font-medium text-text-tertiary">
-              {t.categoryByAwardLabel}
-            </p>
-            {draft.awards.length >= 2 && (
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] text-text-quaternary">
-                  {t.awardModeBetweenLabel}
-                </span>
-                {modeSwitch(
-                  draft.awardMode,
-                  (awardMode) => applyDraft({ ...draft, awardMode }),
-                  true,
-                )}
-              </div>
-            )}
-          </div>
-          {draft.awards.length === 0 ? (
-            <p className="mt-1.5 text-[11px] text-text-quaternary">
-              {t.selectAwardFirstHint}
-            </p>
-          ) : (
+        {draft.awards.length > 0 && (
+          <div className="mt-3 border-t border-border-subtle pt-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[11.5px] font-medium text-text-tertiary">
+                {t.categoryByAwardLabel}
+              </p>
+              {draft.awards.length >= 2 && (
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] text-text-quaternary">
+                    {t.awardModeBetweenLabel}
+                  </span>
+                  {modeSwitch(
+                    draft.awardMode,
+                    (awardMode) => applyDraft({ ...draft, awardMode }),
+                    true,
+                  )}
+                </div>
+              )}
+            </div>
             <div className="mt-2.5 grid grid-cols-1 gap-2.5 md:grid-cols-2 xl:grid-cols-3">
               {draft.awards.map((slug) => {
                 const bodyLabel =
@@ -671,8 +667,8 @@ export default function MovieFilters({
                 );
               })}
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="mt-4 space-y-3.5">
           <div className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
@@ -1004,15 +1000,11 @@ export default function MovieFilters({
                   )}
                 </section>
 
-                <section className="space-y-2.5">
-                  <p className="text-[12px] font-medium text-text">
-                    {t.categoryByAwardLabel}
-                  </p>
-                  {draft.awards.length === 0 ? (
-                    <p className="text-[11.5px] leading-relaxed text-text-quaternary">
-                      {t.selectAwardFirstHint}
+                {draft.awards.length > 0 && (
+                  <section className="space-y-2.5">
+                    <p className="text-[12px] font-medium text-text">
+                      {t.categoryByAwardLabel}
                     </p>
-                  ) : (
                     <div className="space-y-3">
                       {draft.awards.map((slug) => {
                         const bodyLabel =
@@ -1113,8 +1105,8 @@ export default function MovieFilters({
                         );
                       })}
                     </div>
-                  )}
-                </section>
+                  </section>
+                )}
 
                 <section className="grid grid-cols-2 gap-x-3 gap-y-4">
                   <div className="col-span-2">{yearSlider(false)}</div>

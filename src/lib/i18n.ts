@@ -161,7 +161,6 @@ const zh = {
     categoryByAwardLabel: "各机构获奖类目",
     awardModeBetweenLabel: "机构之间",
     categoryModeWithinLabel: "该机构内",
-    selectAwardFirstHint: "先在上方选择获奖机构，再分别勾选各机构的获奖类目。",
     categorySearchPlaceholder: "搜索中文或英文类目…",
     minAwardsLabel: "获奖数 ≥",
     bindingHint:
@@ -574,8 +573,6 @@ const en: Dictionary = {
     categoryByAwardLabel: "Award categories by body",
     awardModeBetweenLabel: "Between bodies",
     categoryModeWithinLabel: "Within this body",
-    selectAwardFirstHint:
-      "Select award bodies first, then choose categories for each body.",
     categorySearchPlaceholder: "Search Chinese or English categories…",
     minAwardsLabel: "Wins ≥",
     bindingHint:
