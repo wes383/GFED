@@ -161,7 +161,7 @@ const zh = {
     categorySearchPlaceholder: "搜索中文或英文类目…",
     minAwardsLabel: "获奖数 ≥",
     bindingHint:
-      "多选项可在下拉框内切换「满足任一 / 全部满足」。若机构选「全部满足」且勾了类目，该类目须在每个入选机构都命中（各机构类目名可能不同）。",
+      "多选项可在下拉框内切换「满足任一 / 全部满足」。跨机构找同一奖项（如奥斯卡与 BAFTA 最佳影片）：机构选「全部满足」、类目保持「满足任一」，同时勾上各家叫法（搜索「最佳影片」可同时勾选 Best Picture 和 Best Film）；找最高荣誉也可直接点「只看最高奖」。",
     apply: "应用筛选",
     reset: "清空全部",
     filterButton: "筛选",
@@ -570,7 +570,7 @@ const en: Dictionary = {
     categorySearchPlaceholder: "Search Chinese or English categories…",
     minAwardsLabel: "Wins ≥",
     bindingHint:
-      "Multi-select filters can switch between Match any and Match all in their dropdowns. With bodies set to Match all and categories selected, every selected body must match the category filter (category names vary by body).",
+      "Multi-select dropdowns switch between Match any and Match all. To find the same honour across bodies (e.g. Oscar and BAFTA Best Film), set bodies to Match all and keep categories on Match any, then select each body's naming (search Best Film to select both Best Film and Best Picture); or simply use Top prizes only.",
     apply: "Apply filters",
     reset: "Reset all",
     filterButton: "Filters",
