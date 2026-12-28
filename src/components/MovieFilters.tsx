@@ -175,18 +175,27 @@ export default function MovieFilters({
     () => GENRES.map((value) => ({ value, label: genreLabel(value, locale) })),
     [locale],
   );
+  const collator = useMemo(
+    () =>
+      locale === "zh"
+        ? new Intl.Collator("zh-Hans-CN-u-co-pinyin", { sensitivity: "base" })
+        : new Intl.Collator("en", { sensitivity: "base" }),
+    [locale],
+  );
   const countryOptions = useMemo(
     () =>
       COUNTRY_CODES.map((value) => ({
         value,
         label: `${countryLabel(value, locale)} (${value})`,
-      })),
-    [locale],
+      })).sort((a, b) => collator.compare(a.label, b.label)),
+    [locale, collator],
   );
   const languageOptions = useMemo(
     () =>
-      LANGUAGES.map((value) => ({ value, label: languageLabel(value, locale) })),
-    [locale],
+      LANGUAGES.map((value) => ({ value, label: languageLabel(value, locale) })).sort(
+        (a, b) => collator.compare(a.label, b.label),
+      ),
+    [locale, collator],
   );
 
   const modeSwitch = (
