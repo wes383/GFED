@@ -1,5 +1,4 @@
 import { unstable_cache } from "next/cache";
-import { mapWithConcurrency } from "./concurrency";
 import {
   type MovieFilters,
   movieFiltersToApiParams,
@@ -286,18 +285,29 @@ export async function getAward(
   }
 }
 
-/** Fetches every body's category names once so per-body pickers work offline of further API calls. */
-export const getAllAwardCategories = unstable_cache(
-  async (): Promise<Record<string, string[]>> => {
-    const catalog = await getAwards();
-    if (!catalog) throw new Error("Awards catalog unavailable");
-    const slugs = catalog.awards.map((body) => body.slug);
-    const pairs = await mapWithConcurrency(slugs, 8, async (slug) => {
-      const detail = await getAward(slug, { limit: 1, offset: 0 });
-      return [slug, detail?.categories ?? []] as const;
-    });
-    return Object.fromEntries(pairs);
+const getAwardCategoriesCached = unstable_cache(
+  async (slug: string): Promise<string[]> => {
+    const detail = await getAward(slug, { limit: 1, offset: 0 });
+    if (!detail) throw new Error(`Award categories unavailable: ${slug}`);
+    return detail.categories;
   },
-  ["all-award-categories"],
+  ["award-categories"],
   { revalidate: 86400 },
 );
+
+/** Loads categories on demand for the requested bodies only; failures are omitted so callers can retry. */
+export async function getAwardCategories(
+  slugs: string[],
+): Promise<Record<string, string[]>> {
+  const unique = [...new Set(slugs)].slice(0, 40);
+  const settled = await Promise.allSettled(
+    unique.map(
+      async (slug) => [slug, await getAwardCategoriesCached(slug)] as const,
+    ),
+  );
+  const out: Record<string, string[]> = {};
+  for (const item of settled) {
+    if (item.status === "fulfilled") out[item.value[0]] = item.value[1];
+  }
+  return out;
+}

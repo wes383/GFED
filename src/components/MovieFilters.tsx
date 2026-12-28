@@ -6,7 +6,14 @@ import {
   XIcon,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useId, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Dialog } from "radix-ui";
 import { MultiSelectFilter, type FilterOption } from "@/components/FilterSelects";
 import { RangeSliderField, SingleSliderField } from "@/components/SliderFilterField";
@@ -167,6 +174,61 @@ export default function MovieFilters({
   }
 
   const [sheetOpen, setSheetOpen] = useState(false);
+
+  const [loadedCategories, setLoadedCategories] =
+    useState(categoryOptionsByAward);
+  const [loadingSlugs, setLoadingSlugs] = useState<Record<string, boolean>>({});
+  const requestedSlugsRef = useRef<Set<string>>(
+    new Set(Object.keys(categoryOptionsByAward)),
+  );
+
+  useEffect(() => {
+    for (const slug of Object.keys(categoryOptionsByAward)) {
+      requestedSlugsRef.current.add(slug);
+    }
+    setLoadedCategories((prev) => ({ ...prev, ...categoryOptionsByAward }));
+  }, [categoryOptionsByAward]);
+
+  useEffect(() => {
+    const missing = draft.awards.filter(
+      (slug) => !requestedSlugsRef.current.has(slug),
+    );
+    if (missing.length === 0) return;
+    for (const slug of missing) requestedSlugsRef.current.add(slug);
+    setLoadingSlugs((prev) => {
+      const next = { ...prev };
+      for (const slug of missing) next[slug] = true;
+      return next;
+    });
+
+    const clearLoading = () => {
+      setLoadingSlugs((prev) => {
+        const next = { ...prev };
+        for (const slug of missing) delete next[slug];
+        return next;
+      });
+    };
+
+    fetch(
+      `/api/award-categories?slugs=${encodeURIComponent(missing.join(","))}&locale=${locale}`,
+    )
+      .then((res) =>
+        res.ok ? res.json() : Promise.reject(new Error(String(res.status))),
+      )
+      .then((data: { results?: Record<string, FilterOption[]> }) => {
+        const results = data.results ?? {};
+        setLoadedCategories((prev) => ({ ...prev, ...results }));
+        clearLoading();
+        // Failed slugs stay eligible to retry when the selection changes again.
+        for (const slug of missing) {
+          if (!results[slug]) requestedSlugsRef.current.delete(slug);
+        }
+      })
+      .catch(() => {
+        clearLoading();
+        for (const slug of missing) requestedSlugsRef.current.delete(slug);
+      });
+  }, [draft.awards, locale]);
 
   const navigate = (next: MovieFiltersState) => {
     const clean = parseMovieFilters(movieFiltersToQuery(next));
@@ -577,7 +639,7 @@ export default function MovieFilters({
                 const bodyLabel =
                   awardOptions.find((option) => option.value === slug)
                     ?.label ?? slug;
-                const baseOptions = categoryOptionsByAward[slug] ?? [];
+                const baseOptions = loadedCategories[slug] ?? [];
                 const selected = draft.categoryByAward[slug] ?? [];
                 const options = [...baseOptions];
                 for (const value of selected) {
@@ -585,6 +647,7 @@ export default function MovieFilters({
                     options.push({ value, label: value });
                   }
                 }
+                const loading = Boolean(loadingSlugs[slug]) && baseOptions.length === 0;
                 return (
                   <div
                     key={slug}
@@ -597,6 +660,11 @@ export default function MovieFilters({
                       >
                         {bodyLabel}
                       </span>
+                      {loading && (
+                        <span className="shrink-0 text-[10.5px] text-text-quaternary">
+                          {t.categoryLoading}
+                        </span>
+                      )}
                       <button
                         type="button"
                         aria-label={`${t.popoverClear} ${bodyLabel}`}
@@ -625,7 +693,7 @@ export default function MovieFilters({
                       onOpenChange={popoverAutoApply}
                       searchPlaceholder={t.categorySearchPlaceholder}
                       clearLabel={t.popoverClear}
-                      emptyLabel={t.popoverEmpty}
+                      emptyLabel={loading ? t.categoryLoading : t.popoverEmpty}
                       className="w-full"
                       footer={
                         selected.length >= 2 ? (
@@ -992,7 +1060,7 @@ export default function MovieFilters({
                         const bodyLabel =
                           awardOptions.find((option) => option.value === slug)
                             ?.label ?? slug;
-                        const baseOptions = categoryOptionsByAward[slug] ?? [];
+                        const baseOptions = loadedCategories[slug] ?? [];
                         const selected = draft.categoryByAward[slug] ?? [];
                         const options = [...baseOptions];
                         for (const value of selected) {
@@ -1000,14 +1068,24 @@ export default function MovieFilters({
                             options.push({ value, label: value });
                           }
                         }
+                        const loading =
+                          Boolean(loadingSlugs[slug]) &&
+                          baseOptions.length === 0;
                         return (
                           <div
                             key={slug}
                             className="space-y-2 rounded-xl border border-border-subtle p-3"
                           >
-                            <p className="text-[12px] font-medium text-text">
-                              {bodyLabel}
-                            </p>
+                            <div className="flex items-center justify-between gap-2">
+                              <p className="text-[12px] font-medium text-text">
+                                {bodyLabel}
+                              </p>
+                              {loading && (
+                                <span className="text-[11px] text-text-quaternary">
+                                  {t.categoryLoading}
+                                </span>
+                              )}
+                            </div>
                             <NativeSelect
                               value=""
                               onChange={(next) => {
@@ -1021,7 +1099,12 @@ export default function MovieFilters({
                                 }
                               }}
                               options={[
-                                { value: "", label: t.categoryLabel },
+                                {
+                                  value: "",
+                                  label: loading
+                                    ? t.categoryLoading
+                                    : t.categoryLabel,
+                                },
                                 ...options
                                   .filter(
                                     (option) =>

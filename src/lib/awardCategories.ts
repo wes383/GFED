@@ -528,3 +528,36 @@ export function categoryName(name: string, locale: Locale) {
   if (locale !== "zh") return name;
   return AWARD_CATEGORIES[name] ?? name;
 }
+
+/** Builds sorted dropdown options for one body, disambiguating only labels that collide within that body. */
+export function buildCategoryOptions(
+  names: string[],
+  locale: Locale,
+): Array<{ value: string; label: string; subLabel?: string }> {
+  const collator =
+    locale === "zh"
+      ? new Intl.Collator("zh-Hans-CN-u-co-pinyin", { sensitivity: "base" })
+      : new Intl.Collator("en", { sensitivity: "base" });
+  const unique = [...new Set(names)];
+  const labelCounts = new Map<string, number>();
+  for (const name of unique) {
+    const label = categoryName(name, locale);
+    labelCounts.set(label, (labelCounts.get(label) ?? 0) + 1);
+  }
+  return unique
+    .map((name) => {
+      const label = categoryName(name, locale);
+      return {
+        value: name,
+        label,
+        subLabel:
+          label !== name && (labelCounts.get(label) ?? 0) > 1
+            ? name
+            : undefined,
+      };
+    })
+    .sort(
+      (a, b) =>
+        collator.compare(a.label, b.label) || a.value.localeCompare(b.value),
+    );
+}
