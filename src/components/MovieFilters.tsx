@@ -57,6 +57,12 @@ interface Props {
   categoryOptions: FilterOption[];
 }
 
+function categoryOptionLabel(option: FilterOption) {
+  return option.subLabel
+    ? `${option.label} · ${option.subLabel}`
+    : option.label;
+}
+
 function sortLabel(
   sort: MovieSort,
   labels: Dictionary["moviesFilter"]["sortOptions"],
@@ -871,9 +877,15 @@ export default function MovieFilters({
                     }}
                     options={[
                       { value: "", label: t.categoryLabel },
-                      ...categoryOptions.filter(
-                        (option) => !draft.categories.includes(option.value),
-                      ),
+                      ...categoryOptions
+                        .filter(
+                          (option) =>
+                            !draft.categories.includes(option.value),
+                        )
+                        .map((option) => ({
+                          value: option.value,
+                          label: categoryOptionLabel(option),
+                        })),
                     ]}
                     label={t.categoryLabel}
                     className="w-full"
@@ -881,9 +893,12 @@ export default function MovieFilters({
                   {draft.categories.length > 0 && (
                     <div className="flex flex-wrap gap-1.5">
                       {draft.categories.map((value) => {
-                        const label =
-                          categoryOptions.find((option) => option.value === value)
-                            ?.label ?? value;
+                        const option = categoryOptions.find(
+                          (item) => item.value === value,
+                        );
+                        const label = option
+                          ? categoryOptionLabel(option)
+                          : value;
                         return (
                           <Chip
                             key={value}

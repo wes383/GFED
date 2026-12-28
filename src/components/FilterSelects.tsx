@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 export interface FilterOption {
   value: string;
   label: string;
+  subLabel?: string;
 }
 
 const popoverContentClass =
@@ -126,7 +127,11 @@ export function MultiSelectFilter({
                 <li key={option.value}>
                   <button
                     type="button"
-                    title={option.label}
+                    title={
+                      option.subLabel
+                        ? `${option.label} · ${option.subLabel}`
+                        : option.label
+                    }
                     onClick={() => toggle(option.value)}
                     aria-pressed={checked}
                     className="flex min-h-10 w-full items-center gap-2 rounded-sm px-1.5 py-2 text-left outline-none hover:bg-surface-3 focus-visible:ring-2 focus-visible:ring-brand-ring sm:min-h-0 sm:py-1.5"
@@ -144,6 +149,11 @@ export function MultiSelectFilter({
                     <span className="min-w-0 flex-1 truncate text-[12px] text-text-secondary">
                       {option.label}
                     </span>
+                    {option.subLabel && (
+                      <span className="max-w-[55%] shrink-0 truncate text-[11px] text-text-quaternary">
+                        {option.subLabel}
+                      </span>
+                    )}
                   </button>
                 </li>
               );

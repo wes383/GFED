@@ -98,18 +98,29 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
     }
   }
 
-  const rawCategories = singleAwardDetail?.categories?.length
+  const baseCategories = singleAwardDetail?.categories?.length
     ? singleAwardDetail.categories
     : Object.keys(AWARD_CATEGORIES);
-  const categoryOptions: FilterOption[] = rawCategories.map((name) => ({
-    value: name,
-    label: categoryName(name, locale),
-  }));
+  const allCategories = [...baseCategories];
   for (const name of filters.categories) {
-    if (!categoryOptions.some((option) => option.value === name)) {
-      categoryOptions.push({ value: name, label: categoryName(name, locale) });
-    }
+    if (!allCategories.includes(name)) allCategories.push(name);
   }
+  const categoryLabelCounts = new Map<string, number>();
+  for (const name of allCategories) {
+    const label = categoryName(name, locale);
+    categoryLabelCounts.set(label, (categoryLabelCounts.get(label) ?? 0) + 1);
+  }
+  const categoryOptions: FilterOption[] = allCategories.map((name) => {
+    const label = categoryName(name, locale);
+    return {
+      value: name,
+      label,
+      subLabel:
+        label !== name && (categoryLabelCounts.get(label) ?? 0) > 1
+          ? name
+          : undefined,
+    };
+  });
 
   const cards = await mapWithConcurrency(
     result?.items ?? [],
