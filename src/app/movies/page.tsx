@@ -196,7 +196,7 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
                         .join(" · ")}
                       poster={posterUrl(tmdb?.poster_path ?? null, "w342")}
                       badge={
-                        item.best_rank != null
+                        filters.lists.length > 0 && item.best_rank != null
                           ? `#${item.best_rank}`
                           : undefined
                       }
