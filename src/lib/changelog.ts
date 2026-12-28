@@ -11,33 +11,17 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-28",
-    tag: { zh: "评分算法", en: "Scoring" },
-    title: {
-      zh: "新榜单计入荣誉分，分段榜单按组内百分位计算",
-      en: "New lists join honours scoring; split sections use per-section percentiles",
-    },
-    items: {
-      zh: [
-        "四份新年度榜单按年代限定榜单权重计入荣誉分；《卫报》（美国版 / 英国版）、《电影旬报》与《电影评论》等组内重新编号的榜单改按组内位次与组内规模计百分位，关于页的算法说明与权重表已同步。",
-      ],
-      en: [
-        "The four new annual lists now count toward honours with the era-limited discount. Sectioned lists that restart numbering — The Guardian (US / UK), Kinema Junpo and Film Comment — are now scored by percentile within each section. Methodology and list weights on the About page were updated.",
-      ],
-    },
-  },
-  {
-    date: "2026-12-28",
     tag: { zh: "榜单", en: "Lists" },
     title: {
-      zh: "新增四份年度电影榜单",
-      en: "Four new annual film lists",
+      zh: "新增四份年度榜单并计入荣誉分",
+      en: "Four new annual lists added and scored",
     },
     items: {
       zh: [
-        "新增 IndieWire 影评人票选、Metacritic 年度十佳汇总、《卫报》年度佳片与 Cineuropa 年度佳片；支持版本切换与上下年步进，分段榜单整版展示，影片详情页的榜单排名同步显示对应榜名与分组。",
+        "收录 IndieWire 影评人票选、Metacritic 十佳汇总、《卫报》与 Cineuropa 年度佳片并计入荣誉分；分段榜单改按组内百分位计分。",
       ],
       en: [
-        "Added IndieWire Critics Poll, Metacritic Critics Top Ten Tally, The Guardian Best Films of the Year and Cineuropa Best Films of the Year, with edition switching, year stepping, full-edition section display, and localized titles and sections on film pages.",
+        "Added IndieWire Critics Poll, Metacritic Top Ten Tally, The Guardian and Cineuropa annual lists to the site and honours scoring, with per-section percentiles for split lists.",
       ],
     },
   },
