@@ -335,7 +335,7 @@ export default function MovieFilters({
       min={YEAR_SLIDER_MIN}
       max={YEAR_SLIDER_MAX}
       step={1}
-      minGap={1}
+      minGap={0}
       low={draft.yearFrom}
       high={draft.yearTo}
       anyLabel={t.anyValue}

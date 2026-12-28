@@ -96,7 +96,9 @@ export function RangeSliderField({
 
   const display =
     low != null && high != null
-      ? `${low} – ${high}`
+      ? low === high
+        ? String(low)
+        : `${low} – ${high}`
       : low != null
         ? `≥ ${low}`
         : high != null

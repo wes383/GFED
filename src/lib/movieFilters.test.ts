@@ -224,6 +224,20 @@ describe("movieFilters", () => {
     expect(movieFiltersToQuery(DEFAULT_FILTERS)).toEqual({});
   });
 
+  it("supports a single year when year_from equals year_to", () => {
+    const filters = parseMovieFilters({ year_from: "1994", year_to: "1994" });
+    expect(filters.yearFrom).toBe(1994);
+    expect(filters.yearTo).toBe(1994);
+    expect(countActiveFilters(filters)).toBe(1);
+    expect(movieFiltersToQuery(filters)).toEqual({
+      year_from: "1994",
+      year_to: "1994",
+    });
+    const api = movieFiltersToApiParams(filters, 36, 0);
+    expect(api.year_from).toBe(1994);
+    expect(api.year_to).toBe(1994);
+  });
+
   it("parses and serializes list_latest only when enabled", () => {
     const defaults = parseMovieFilters({});
     expect(defaults.listLatest).toBe(false);
