@@ -139,3 +139,36 @@ export function countryName(name: string, locale: Locale) {
   if (locale !== "zh") return name;
   return ZH_COUNTRIES[name] ?? name;
 }
+
+const REGION_OVERRIDES: Record<string, Record<Locale, string>> = {
+  CN: { zh: "中国大陆", en: "China" },
+  HK: { zh: "中国香港", en: "Hong Kong, China" },
+  TW: { zh: "中国台湾", en: "Taiwan, China" },
+  MO: { zh: "中国澳门", en: "Macao, China" },
+  CS: { zh: "捷克斯洛伐克", en: "Czechoslovakia" },
+  XC: { zh: "捷克斯洛伐克（旧码）", en: "Czechoslovakia (legacy)" },
+  SU: { zh: "苏联", en: "Soviet Union" },
+  XG: { zh: "东德", en: "East Germany" },
+  XI: { zh: "北爱尔兰", en: "Northern Ireland" },
+  XK: { zh: "科索沃", en: "Kosovo" },
+  YU: { zh: "南斯拉夫", en: "Yugoslavia" },
+};
+
+const displayNamesCache: Partial<Record<Locale, Intl.DisplayNames>> = {};
+
+/** Resolves a two-letter region code to its localized label. */
+export function countryLabel(code: string, locale: Locale) {
+  const override = REGION_OVERRIDES[code];
+  if (override) return override[locale];
+  if (!displayNamesCache[locale]) {
+    displayNamesCache[locale] = new Intl.DisplayNames(
+      [locale === "zh" ? "zh-CN" : "en"],
+      { type: "region" },
+    );
+  }
+  try {
+    return displayNamesCache[locale].of(code) ?? code;
+  } catch {
+    return code;
+  }
+}

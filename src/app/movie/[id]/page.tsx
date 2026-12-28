@@ -18,7 +18,7 @@ import ShareButton from "@/components/ShareButton";
 import WatchProviders from "@/components/WatchProviders";
 import { Button } from "@/components/ui/button";
 import { getMovieProfile } from "@/lib/awards";
-import { countryName } from "@/lib/countries";
+import { countryLabel, countryName } from "@/lib/countries";
 import { isCrawlerRequest } from "@/lib/crawler";
 import { fill, yearOf } from "@/lib/format";
 import {
@@ -251,11 +251,13 @@ export default async function MoviePage({ params }: Props) {
   // Resolved on the server so the client renders the same option labels and
   // order: Node and browsers carry different ICU data for region names.
   const watchRegionOptions = (() => {
-    const language = locale === "zh" ? "zh-CN" : "en";
-    const display = new Intl.DisplayNames([language], { type: "region" });
+    const collator = new Intl.Collator(
+      locale === "zh" ? "zh-Hans-CN-u-co-pinyin" : "en",
+      { sensitivity: "base" },
+    );
     return Object.keys(watchRegions)
-      .map((code) => ({ code, label: display.of(code) ?? code }))
-      .sort((a, b) => a.label.localeCompare(b.label, language));
+      .map((code) => ({ code, label: countryLabel(code, locale) }))
+      .sort((a, b) => collator.compare(a.label, b.label));
   })();
 
   const statusLabel = movie?.status
