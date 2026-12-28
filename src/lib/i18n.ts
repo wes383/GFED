@@ -579,7 +579,7 @@ const en: Dictionary = {
     categoryByAwardLabel: "Award categories by body",
     awardModeBetweenLabel: "Between bodies",
     categoryModeWithinLabel: "Within this body",
-    categorySearchPlaceholder: "Search categories",
+    categorySearchPlaceholder: "Search categories…",
     minAwardsLabel: "Wins ≥",
     apply: "Apply filters",
     reset: "Reset all",
