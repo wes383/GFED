@@ -90,13 +90,6 @@ export default async function ListsPage({ searchParams }: Props) {
         <PendingDim>
           <ul className="mt-8">
             {shown.map((list) => {
-              // Only the start year is shown: the end year would go stale as soon
-              // as the API gains a new edition.
-              const [startYear] = list.yearRange.split(/\s*[–-]\s*/);
-              const span = list.yearRange.includes("–")
-                ? fill(t.lists.since, { year: startYear })
-                : startYear;
-
               return (
                 <RowLink
                   key={list.slug}
@@ -105,13 +98,13 @@ export default async function ListsPage({ searchParams }: Props) {
                   description={list.description[locale]}
                   meta={
                     list.annual
-                      ? span
+                      ? list.yearRange
                       : `${fill(
                           list.editions === 1
                             ? t.lists.editionsOne
                             : t.lists.editions,
                           { n: list.editions },
-                        )} · ${span}`
+                        )} · ${list.yearRange}`
                   }
                 />
               );
