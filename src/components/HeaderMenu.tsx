@@ -146,10 +146,8 @@ export default function HeaderMenu({
           </Dialog.Description>
 
           <div className="shell flex h-dvh flex-col">
-            <div className="flex h-14 shrink-0 items-center justify-between">
-              <Dialog.Title className="text-[14px] font-medium text-text">
-                {label}
-              </Dialog.Title>
+            <div className="flex h-14 shrink-0 items-center justify-end">
+              <Dialog.Title className="sr-only">{label}</Dialog.Title>
               <Dialog.Close asChild>
                 <Button
                   variant="ghost"
