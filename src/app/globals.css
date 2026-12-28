@@ -460,9 +460,10 @@ body:has(.christmas-topic) > header {
     padding-right: 0 !important;
   }
 
-  /* While a modal owns scrolling, collapse the reserved root gutter so it does
-     not render an empty second scrollbar track beside the modal scrollbar. */
-  html:has(body[data-scroll-locked]) {
+  /* Only full-screen sheets collapse the root gutter (their inner pane scrolls
+     next to it). Dropdowns like Select also lock body scroll, and must keep the
+     reserved gutter so page content does not shift when they open. */
+  html:has(body[data-scroll-locked]):has(.header-menu-surface[data-state="open"]) {
     scrollbar-gutter: auto;
   }
 }
