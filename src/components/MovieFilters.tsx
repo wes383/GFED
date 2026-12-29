@@ -7,7 +7,6 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
-  useId,
   useMemo,
   useOptimistic,
   useRef,
@@ -127,24 +126,12 @@ function Chip({
   );
 }
 
-function FieldLabel({
-  htmlFor,
-  label,
-  children,
-}: {
-  htmlFor?: string;
-  label: string;
-  children?: ReactNode;
-}) {
+function FieldLabel({ label }: { label: string }) {
   return (
     <div className="mb-1.5 flex items-center justify-between gap-2">
-      <label
-        htmlFor={htmlFor}
-        className="text-[11.5px] font-medium text-text-tertiary"
-      >
+      <span className="text-[11.5px] font-medium text-text-tertiary">
         {label}
-      </label>
-      {children}
+      </span>
     </div>
   );
 }
@@ -212,7 +199,6 @@ export default function MovieFilters({
 }: Props) {
   const router = useRouter();
   const { run } = usePendingNav();
-  const uid = useId();
 
   const [draft, setDraft] = useState<MovieFiltersState>(filters);
   const [syncedKey, setSyncedKey] = useState(() => movieFiltersKey(filters));
@@ -274,6 +260,10 @@ export default function MovieFilters({
     () => GENRES.map((value) => ({ value, label: genreLabel(value, locale) })),
     [locale],
   );
+  const sortOptions = SORT_OPTIONS.map((value) => ({
+    value,
+    label: sortLabel(value, t.sortOptions),
+  }));
   const collator = useMemo(
     () =>
       locale === "zh"
@@ -337,35 +327,14 @@ export default function MovieFilters({
   const sortSelectDesktop = (
     <div className="flex items-center gap-2">
       <span className="eyebrow">{t.sortLabel}</span>
-      <span className="hidden [@media(pointer:coarse)]:inline-flex">
-        <NativeSelect
-          value={optimisticSort}
-          onChange={(next) => changeSort(next as MovieSort)}
-          options={SORT_OPTIONS.map((value) => ({
-            value,
-            label: sortLabel(value, t.sortOptions),
-          }))}
-          label={t.sortLabel}
-          className="w-[8.5rem]"
-        />
-      </span>
-      <span className="inline-flex [@media(pointer:coarse)]:hidden">
-        <Select
-          value={optimisticSort}
-          onValueChange={(next) => changeSort(next as MovieSort)}
-        >
-          <SelectTrigger size="sm" className="w-[8.5rem]" aria-label={t.sortLabel}>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent align="end">
-            {SORT_OPTIONS.map((value) => (
-              <SelectItem key={value} value={value}>
-                {sortLabel(value, t.sortOptions)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </span>
+      <FilterSelect
+        value={optimisticSort}
+        onChange={(next) => changeSort(next as MovieSort)}
+        options={sortOptions}
+        label={t.sortLabel}
+        className="w-[8.5rem]"
+        align="end"
+      />
     </div>
   );
 
@@ -513,10 +482,7 @@ export default function MovieFilters({
         <FilterSelect
           value={optimisticSort}
           onChange={(next) => changeSort(next as MovieSort)}
-          options={SORT_OPTIONS.map((value) => ({
-            value,
-            label: sortLabel(value, t.sortOptions),
-          }))}
+          options={sortOptions}
           label={t.sortLabel}
           className="w-40"
           align="end"
@@ -935,7 +901,7 @@ export default function MovieFilters({
 
                 <section className="space-y-3">
                   <div>
-                    <FieldLabel htmlFor={`${uid}-m-country`} label={t.countryLabel} />
+                    <FieldLabel label={t.countryLabel} />
                     <FilterSelect
                       value=""
                       onChange={(next) => {
@@ -987,7 +953,7 @@ export default function MovieFilters({
                   </div>
 
                   <div>
-                    <FieldLabel htmlFor={`${uid}-m-language`} label={t.languageLabel} />
+                    <FieldLabel label={t.languageLabel} />
                     <FilterSelect
                       value=""
                       onChange={(next) => {
