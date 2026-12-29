@@ -149,6 +149,58 @@ function FieldLabel({
   );
 }
 
+/**
+ * Dropdown for the mobile filter layout. Matches the movie detail page: the
+ * styled listbox on pointer devices, the native picker on touch screens.
+ */
+function FilterSelect({
+  value,
+  onChange,
+  options,
+  label,
+  className,
+  align = "start",
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  options: FilterOption[];
+  label: string;
+  className?: string;
+  align?: "start" | "center" | "end";
+}) {
+  // An empty-value option acts as the placeholder for the add-one pickers.
+  const placeholder = options.find((option) => option.value === "")?.label;
+  const items = options.filter((option) => option.value !== "");
+
+  return (
+    <>
+      <span className={cn("hidden [@media(pointer:coarse)]:inline-flex", className)}>
+        <NativeSelect
+          value={value}
+          onChange={onChange}
+          options={options}
+          label={label}
+          className="w-full"
+        />
+      </span>
+      <span className={cn("inline-flex [@media(pointer:coarse)]:hidden", className)}>
+        <Select value={value} onValueChange={onChange}>
+          <SelectTrigger size="sm" className="w-full" aria-label={label}>
+            <SelectValue placeholder={placeholder} />
+          </SelectTrigger>
+          <SelectContent align={align}>
+            {items.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </span>
+    </>
+  );
+}
+
 export default function MovieFilters({
   locale,
   closeLabel,
@@ -458,7 +510,7 @@ export default function MovieFilters({
             </span>
           )}
         </Button>
-        <NativeSelect
+        <FilterSelect
           value={optimisticSort}
           onChange={(next) => changeSort(next as MovieSort)}
           options={SORT_OPTIONS.map((value) => ({
@@ -467,6 +519,7 @@ export default function MovieFilters({
           }))}
           label={t.sortLabel}
           className="w-40"
+          align="end"
         />
       </div>
 
@@ -883,7 +936,7 @@ export default function MovieFilters({
                 <section className="space-y-3">
                   <div>
                     <FieldLabel htmlFor={`${uid}-m-country`} label={t.countryLabel} />
-                    <NativeSelect
+                    <FilterSelect
                       value=""
                       onChange={(next) => {
                         if (next && !draft.countries.includes(next)) {
@@ -935,7 +988,7 @@ export default function MovieFilters({
 
                   <div>
                     <FieldLabel htmlFor={`${uid}-m-language`} label={t.languageLabel} />
-                    <NativeSelect
+                    <FilterSelect
                       value=""
                       onChange={(next) => {
                         if (next && !draft.languages.includes(next)) {
@@ -1004,7 +1057,7 @@ export default function MovieFilters({
                       {t.prizeTopLabel}
                     </button>
                   </div>
-                  <NativeSelect
+                  <FilterSelect
                     value=""
                     onChange={(next) => {
                       if (next && !draft.awards.includes(next)) {
@@ -1090,7 +1143,7 @@ export default function MovieFilters({
                             <p className="text-[12px] font-medium text-text">
                               {bodyLabel}
                             </p>
-                            <NativeSelect
+                            <FilterSelect
                               value=""
                               onChange={(next) => {
                                 if (next && !selected.includes(next)) {
