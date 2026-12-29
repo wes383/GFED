@@ -67,6 +67,25 @@ export default function HeaderMenu({
   const [open, setOpen] = useState(false);
   const [pendingHref, setPendingHref] = useState<string | null>(null);
   const pendingHrefRef = useRef<string | null>(null);
+  // Avoid leaving focus on the hamburger button after a tap closes the menu;
+  // keyboard users still get focus restored on close.
+  const inputRef = useRef<"pointer" | "keyboard">("pointer");
+
+  useEffect(() => {
+    if (!open) return;
+    const markPointer = () => {
+      inputRef.current = "pointer";
+    };
+    const markKeyboard = () => {
+      inputRef.current = "keyboard";
+    };
+    window.addEventListener("pointerdown", markPointer, true);
+    window.addEventListener("keydown", markKeyboard, true);
+    return () => {
+      window.removeEventListener("pointerdown", markPointer, true);
+      window.removeEventListener("keydown", markKeyboard, true);
+    };
+  }, [open]);
 
   const closeMenu = useCallback(() => {
     pendingHrefRef.current = null;
@@ -125,7 +144,17 @@ export default function HeaderMenu({
         else closeMenu();
       }}
     >
-      <div data-header-menu data-tone-region="menu" className="flex sm:hidden">
+      <div
+        data-header-menu
+        data-tone-region="menu"
+        className="flex sm:hidden"
+        onPointerDownCapture={() => {
+          inputRef.current = "pointer";
+        }}
+        onKeyDownCapture={() => {
+          inputRef.current = "keyboard";
+        }}
+      >
         <Dialog.Trigger asChild>
           <Button
             variant="ghost"
@@ -141,7 +170,12 @@ export default function HeaderMenu({
 
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-transparent sm:hidden" />
-        <Dialog.Content className="header-menu-surface fixed inset-0 z-50 bg-bg text-text outline-none sm:hidden">
+        <Dialog.Content
+          className="header-menu-surface fixed inset-0 z-50 bg-bg text-text outline-none sm:hidden"
+          onCloseAutoFocus={(event) => {
+            if (inputRef.current === "pointer") event.preventDefault();
+          }}
+        >
           <Dialog.Description className="sr-only">
             {label}
           </Dialog.Description>
