@@ -20,7 +20,7 @@ export default async function Footer() {
           className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11.5px] text-text-tertiary"
         >
           <Link href="/methodology" className={linkClass}>
-            {t.nav.methodology}
+            {t.footer.methodology}
           </Link>
           <Link href="/about" className={linkClass}>
             {t.nav.about}

@@ -353,6 +353,7 @@ const zh = {
   },
   footer: {
     nav: "页脚导航",
+    methodology: "评分方法",
     changelog: "更新日志",
     privacy: "隐私政策",
     terms: "用户协议",
@@ -780,9 +781,10 @@ const en: Dictionary = {
   },
   footer: {
     nav: "Footer",
+    methodology: "Methodology",
     changelog: "Changelog",
-    privacy: "Privacy Policy",
-    terms: "Terms of Use",
+    privacy: "Privacy",
+    terms: "Terms",
   },
   changelog: {
     title: "Changelog",
