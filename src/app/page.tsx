@@ -70,7 +70,7 @@ export default async function HomePage({ searchParams }: Props) {
           {randomAction}
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:hidden">
           <Link
             href="/awards"
             prefetch={false}
