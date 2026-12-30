@@ -48,8 +48,8 @@ const zh = {
   },
   movie: {
     ratings: "各平台评分",
-    votes: "{n} 人评价",
-    votesOne: "{n} 人评价",
+    votes: "{n} 人评分",
+    votesOne: "{n} 人评分",
     reviews: "{n} 篇影评",
     reviewsOne: "{n} 篇影评",
     ratingCount: "{n} 人评分",
