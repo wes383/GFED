@@ -11,6 +11,8 @@ interface RatingSource {
   scale: 100 | 10 | 5;
   suffix: string;
   icon: string;
+  /** Whether `votes` counts audience votes or critic reviews. */
+  count: "votes" | "reviews";
 }
 
 export const RATING_SOURCES: RatingSource[] = [
@@ -20,6 +22,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 10,
     suffix: "/10",
     icon: "/ratings/imdb.svg",
+    count: "votes",
   },
   {
     key: "tmdb",
@@ -27,6 +30,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 10,
     suffix: "/10",
     icon: "/ratings/tmdb.svg",
+    count: "votes",
   },
   {
     key: "letterboxd",
@@ -34,6 +38,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 5,
     suffix: "/5",
     icon: "/ratings/letterboxd.svg",
+    count: "votes",
   },
   {
     key: "tomatoes",
@@ -41,6 +46,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 100,
     suffix: "%",
     icon: "/ratings/rottentomatoes-tomatometer.svg",
+    count: "reviews",
   },
   {
     key: "popcorn",
@@ -48,6 +54,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 100,
     suffix: "%",
     icon: "/ratings/rottentomatoes-popcornmeter.svg",
+    count: "votes",
   },
   {
     key: "metacritic",
@@ -55,6 +62,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 100,
     suffix: "/100",
     icon: "/ratings/metacritic.svg",
+    count: "reviews",
   },
   {
     key: "trakt",
@@ -62,6 +70,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 100,
     suffix: "%",
     icon: "/ratings/trakt.svg",
+    count: "votes",
   },
 ];
 
@@ -72,6 +81,7 @@ export interface RatingRow {
   suffix: string;
   icon: string;
   votes: number | null;
+  count: "votes" | "reviews";
 }
 
 function formatValue(source: RatingSource, rating: MdblistRating) {
@@ -101,6 +111,7 @@ export function buildRatingRows(
       suffix: source.suffix,
       icon: source.icon,
       votes: rating.votes,
+      count: source.count,
     });
   }
 

@@ -27,39 +27,53 @@ export default function RatingPanel({ media, locale, t, unavailable }: Props) {
         </p>
       ) : (
         <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-5">
-          {rows.map((row) => (
-            <li key={row.key} className="flex items-center gap-2">
-              <span className="sr-only">{row.label}</span>
+          {rows.map((row) => {
+            const countLabel =
+              row.votes == null
+                ? null
+                : fill(
+                    row.count === "reviews"
+                      ? row.votes === 1
+                        ? t.movie.reviewsOne
+                        : t.movie.reviews
+                      : row.votes === 1
+                        ? t.movie.votesOne
+                        : t.movie.votes,
+                    { n: formatVotes(row.votes, locale) },
+                  );
 
-              <Image
-                src={row.icon}
-                alt=""
-                width={28}
-                height={28}
-                unoptimized
-                className="size-7 shrink-0 object-contain"
-              />
+            return (
+              <li key={row.key} className="flex items-center gap-2">
+                <span className="sr-only">{row.label}</span>
 
-              <div className="min-w-0">
-                <p className="flex items-baseline gap-0.5">
-                  <span className="text-[20px] leading-none font-semibold tabular-nums text-text">
-                    {row.value}
-                  </span>
-                  <span className="text-[11px] tabular-nums text-text-quaternary">
-                    {row.suffix}
-                  </span>
-                </p>
+                <Image
+                  src={row.icon}
+                  alt=""
+                  width={28}
+                  height={28}
+                  unoptimized
+                  className="size-7 shrink-0 object-contain"
+                />
 
-                {row.votes != null && (
-                  <p className="mt-1 text-[11px] tabular-nums text-text-tertiary">
-                    {fill(t.movie.votes, {
-                      n: formatVotes(row.votes, locale),
-                    })}
+                <div className="min-w-0">
+                  <p className="flex items-baseline gap-0.5">
+                    <span className="text-[20px] leading-none font-semibold tabular-nums text-text">
+                      {row.value}
+                    </span>
+                    <span className="text-[11px] tabular-nums text-text-quaternary">
+                      {row.suffix}
+                    </span>
                   </p>
-                )}
-              </div>
-            </li>
-          ))}
+
+                  {countLabel && (
+                    <p className="mt-1 text-[11px] tabular-nums text-text-tertiary">
+                      {countLabel}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
