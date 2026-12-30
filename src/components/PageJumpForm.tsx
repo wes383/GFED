@@ -83,7 +83,7 @@ export default function PageJumpForm({
         type="submit"
         variant="outline"
         size="sm"
-        className="h-10 sm:h-7"
+        className="h-10 min-w-12 sm:h-7 sm:min-w-7"
       >
         {actionLabel}
       </Button>
