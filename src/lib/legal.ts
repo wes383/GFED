@@ -31,12 +31,17 @@ export interface LegalTexts {
   terms: LegalDocument;
 }
 
-const FEEDBACK_FORM = "https://tally.so/r/0Vxljy";
+const CONTACT_EMAIL = "support@wesluma.com";
+
+const CONTACT_LINK: LegalLink = {
+  href: `mailto:${CONTACT_EMAIL}`,
+  label: CONTACT_EMAIL,
+};
 
 const zh: LegalTexts = {
   privacy: {
     title: "隐私政策",
-    updated: "最后更新与生效日期：2026 年 12 月 15 日",
+    updated: "最后更新与生效日期：2026 年 12 月 30 日",
     intro: [
       "GFED（以下简称「本站」或「我们」）是一款电影资料与评价索引网站。我们重视你的个人信息与隐私保护，并依据适用的法律法规处理你的个人信息。",
       "本政策说明你在访问或使用本站时，我们如何收集、使用、存储、共享和保护相关信息，以及你依法享有的权利。请在使用本站前仔细阅读并充分理解本政策。",
@@ -49,7 +54,7 @@ const zh: LegalTexts = {
           "我们遵循合法、正当、必要和诚信原则，仅收集实现本政策所述目的所必需的信息。",
         ],
         items: [
-          "你主动提供的信息：当你通过本站的「意见反馈」表单提交反馈时，你填写的内容（包括反馈正文及你自愿提供的联系方式）以及表单自动附带的信息（当前页面地址、影片、榜单或奖项标识及界面语言），将由第三方表单服务商 Tally 收集并向我们提供。请勿在反馈中填写与反馈事项无关的敏感个人信息。",
+          "你主动提供的信息：当你通过电子邮箱 support@wesluma.com 与我们联系时，你提供的邮箱地址、邮件内容以及你自愿附带的其他联系方式，将由我们为处理你的咨询、反馈或相关请求而收集和使用。请勿在邮件中填写与反馈事项无关的敏感个人信息。",
           "自动收集的信息：为记住你的界面偏好，本站使用必要 Cookie（gfed-locale、gfed-theme；另有一个仅运营者使用的 gfed-mdblist-bypass）和浏览器本地存储（gfed:latest-only、gfed:watch-region）。Cookie 存储于你的设备，并会在你访问本站时随请求发送至本站服务器，仅用于渲染对应的语言与主题；本地存储仅保留在你所使用的浏览器中，不会随请求发送。",
           "聚合访问统计：本站使用 Vercel Analytics 记录页面访问量与来源，用于了解内容的整体使用情况。该服务不使用 Cookie，不进行跨设备或跨站追踪，仅以聚合形式统计，不用于识别个人。",
           "日志信息：本站的托管服务商可能按照行业惯例记录访问日志，包括 IP 地址、浏览器类型与版本、访问时间、请求地址及错误信息，用于保障服务安全、排查故障和防止滥用。",
@@ -119,7 +124,7 @@ const zh: LegalTexts = {
           "我们不会出售或出租你的个人信息，也不会为商业推广目的向第三方提供你的个人信息。除下列情形外，我们不会与第三方共享你的信息：",
         ],
         items: [
-          "Tally：本站的意见反馈表单由 Tally 提供。你提交反馈时，表单内容、IP 地址及浏览器信息由 Tally 按其隐私政策处理，并向我们提供反馈内容。",
+          "电子邮件：你通过 support@wesluma.com 与我们联系时，邮件内容、发件人地址及邮件传输所需的信息由邮件服务商按其隐私政策处理，以便我们接收并回复你的邮件。",
           "TMDB：本站的影片海报与剧照由 image.tmdb.org 直接向你的浏览器提供。加载图片时，你的 IP 地址、User-Agent 等请求信息会发送至 TMDB。本站服务端亦调用 TMDB API 获取影片资料。",
           "wsrv.nl：当 TMDB 图片直连失败，或检测到你的访问来自图片访问受限的地区（如中国大陆）时，本站会使用 wsrv.nl 图片代理加载海报、剧照和人物头像；此外，详情页顶部导航的颜色采样始终通过该代理加载一张小尺寸剧照缩略图。此时你的 IP 地址、User-Agent、所请求的图片地址等请求信息会发送至 wsrv.nl，由其按自身隐私政策处理。除颜色采样缩略图外，该代理仅在直连失败或上述地区访问时启用。",
           "MDBList 与 Supabase：本站服务端分别调用其接口获取公开评分、榜单与奖项数据。该等请求不包含你的个人信息，我们不会向其传输访客信息。",
@@ -135,14 +140,14 @@ const zh: LegalTexts = {
       {
         title: "五、跨境传输",
         paragraphs: [
-          "Tally、TMDB、wsrv.nl、Upstash、Vercel 等第三方可能位于你所居住的司法辖区之外。当你提交反馈或访问本站时，为实现本政策所述目的所必需的信息可能被传输至其他国家或地区，并在当地存储或处理。",
-          "我们将依据适用法律要求相关第三方采取适当的数据保护措施；如法律要求就跨境传输取得你的单独同意，我们将另行告知并取得同意。若你不同意相关传输，请勿提交反馈表单，并可通过浏览器设置阻止第三方图片加载；此举可能影响部分页面的展示效果。",
+          "TMDB、wsrv.nl、Upstash、Vercel 及邮件服务商等第三方可能位于你所居住的司法辖区之外。当你发送邮件或访问本站时，为实现本政策所述目的所必需的信息可能被传输至其他国家或地区，并在当地存储或处理。",
+          "我们将依据适用法律要求相关第三方采取适当的数据保护措施；如法律要求就跨境传输取得你的单独同意，我们将另行告知并取得同意。若你不同意相关传输，请勿通过邮件向我们提供个人信息，并可通过浏览器设置阻止第三方图片加载；此举可能影响部分页面的展示效果。",
         ],
       },
       {
         title: "六、存储与保护",
         items: [
-          "存储期限：Cookie 的有效期为 1 年，本地存储保留至你主动清除；反馈内容保存至反馈处理完毕或你要求删除时止；访问日志的保存期限由托管服务商的日志策略决定。",
+          "存储期限：Cookie 的有效期为 1 年，本地存储保留至你主动清除；邮件及反馈内容保存至相关事项处理完毕或你要求删除时止；访问日志的保存期限由托管服务商的日志策略决定。",
           "安全措施：我们采取合理的技术与管理措施保护信息安全，防止未经授权的访问、泄露、篡改或丢失。",
           "风险提示：互联网环境并非绝对安全，我们无法保证信息在传输或存储过程中的绝对安全。如发生个人信息安全事件，我们将依法采取补救措施并履行告知义务。",
         ],
@@ -161,7 +166,7 @@ const zh: LegalTexts = {
           "在符合法定条件时，请求将你的个人信息转移至你指定的第三方。",
         ],
         paragraphsAfter: [
-          "你可以通过本站的「意见反馈」表单提出上述请求。为保障安全，我们可能需要先核实你的身份。我们将在法律规定的期限内处理并答复。",
+          "你可以通过电子邮箱 support@wesluma.com 提出上述请求。为保障安全，我们可能需要先核实你的身份。我们将在法律规定的期限内处理并答复。",
           "若你认为我们的个人信息处理活动侵害了你的合法权益，你可以向有管辖权的监管机构投诉、举报，或依法寻求其他救济。",
         ],
       },
@@ -169,7 +174,7 @@ const zh: LegalTexts = {
         title: "八、未成年人保护",
         paragraphs: [
           "本站不面向未达到其所在司法辖区法定同意年龄的儿童，我们不会在知情的情况下收集儿童的个人信息。未满法定成年年龄的未成年人应在监护人指导下使用本站。",
-          "若监护人发现未成年人在未经同意的情况下向我们提交了个人信息，请通过意见反馈渠道联系我们，我们将依法及时删除。",
+          "若监护人发现未成年人在未经同意的情况下向我们提交了个人信息，请通过电子邮箱 support@wesluma.com 联系我们，我们将依法及时删除。",
         ],
       },
       {
@@ -182,15 +187,15 @@ const zh: LegalTexts = {
       {
         title: "十、联系我们",
         paragraphs: [
-          "如你对本政策或个人信息处理有任何疑问、意见或请求，请通过本站的「意见反馈」表单与我们联系。我们将在收到请求后及时处理，并在法律规定的期限内答复。",
+          "如你对本政策或个人信息处理有任何疑问、意见或请求，请通过以下电子邮箱与我们联系。我们将在收到请求后及时处理，并在法律规定的期限内答复。",
         ],
-        link: { href: FEEDBACK_FORM, label: "打开意见反馈表单" },
+        link: CONTACT_LINK,
       },
     ],
   },
   terms: {
     title: "用户协议",
-    updated: "最后更新与生效日期：2026 年 12 月 9 日",
+    updated: "最后更新与生效日期：2026 年 12 月 30 日",
     intro: [
       "欢迎使用 GFED。本协议是你与 GFED 运营者（以下简称「我们」）之间就访问和使用本站所订立的协议。",
       "请你在使用本站前仔细阅读并充分理解本协议全部内容，特别是免责声明、责任限制和争议解决条款。你访问或使用本站，即表示你已阅读、理解并同意受本协议约束；如你不同意本协议的任何内容，请停止使用本站。",
@@ -248,7 +253,7 @@ const zh: LegalTexts = {
       {
         title: "六、第三方链接与服务",
         paragraphs: [
-          "本站可能包含指向第三方网站或服务的链接，例如 IMDb、TMDB、Letterboxd，以及由 Tally 提供的意见反馈表单。该等第三方服务由其运营者独立提供并独立承担责任。",
+          "本站可能包含指向第三方网站或服务的链接，例如 IMDb、TMDB、Letterboxd。该等第三方服务由其运营者独立提供并独立承担责任。",
           "我们不对第三方网站或服务的内容、可用性、安全性或数据处理行为负责。你访问第三方服务时，应遵守其服务条款与隐私政策。",
         ],
       },
@@ -287,9 +292,9 @@ const zh: LegalTexts = {
       {
         title: "十一、联系我们",
         paragraphs: [
-          "如你对本协议有任何疑问，请通过本站的「意见反馈」表单与我们联系。",
+          "如你对本协议有任何疑问，请通过以下电子邮箱与我们联系。",
         ],
-        link: { href: FEEDBACK_FORM, label: "打开意见反馈表单" },
+        link: CONTACT_LINK,
       },
     ],
   },
@@ -298,7 +303,7 @@ const zh: LegalTexts = {
 const en: LegalTexts = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated and effective: 15 December 2026",
+    updated: "Last updated and effective: 30 December 2026",
     intro: [
       "GFED (the “Site”, “we”, “us” or “our”) is a film data and ratings index. We respect your privacy and process personal information in accordance with applicable laws and regulations.",
       "This Privacy Policy explains how we collect, use, store, share and protect information when you access or use the Site, and the rights you have under applicable law. Please read it carefully before using the Site.",
@@ -311,7 +316,7 @@ const en: LegalTexts = {
           "We follow the principles of lawfulness, legitimacy, necessity and good faith, and collect only the information necessary for the purposes described in this Policy.",
         ],
         items: [
-          "Information you provide: When you submit feedback through the Site's “Feedback” form, the content you enter (including your feedback and any contact details you choose to provide) and information automatically attached by the form (the current page address, film, list or award identifier, and interface language) are collected by Tally, a third-party form provider, and made available to us. Please do not include sensitive personal information unrelated to your feedback.",
+          "Information you provide: When you contact us at support@wesluma.com, your email address, the content of your email and any other contact details you choose to provide are collected and used by us to handle your enquiry, feedback or related request. Please do not include sensitive personal information unrelated to your feedback.",
           "Information collected automatically: To remember your interface preferences, the Site uses strictly necessary cookies (gfed-locale and gfed-theme, plus gfed-mdblist-bypass, which is used only by the operator) and browser local storage (gfed:latest-only and gfed:watch-region). Cookies are stored on your device and sent to our servers with your requests when you visit the Site, solely to render the corresponding language and theme. Local storage remains in your browser and is not sent with requests.",
           "Aggregate analytics: The Site uses Vercel Analytics to record page views and referral sources in order to understand how content is used overall. The service uses no cookies, does not track visitors across devices or sites, and reports aggregate data only; it is not used to identify individuals.",
           "Log information: Our hosting provider may keep access logs in the ordinary course of business, including IP address, browser type and version, time of access, requested URL and error information, for security, troubleshooting and abuse prevention.",
@@ -386,7 +391,7 @@ const en: LegalTexts = {
           "We do not sell or rent your personal information, and we do not provide it to third parties for commercial promotion. We share information with third parties only in the following circumstances:",
         ],
         items: [
-          "Tally: The Site's feedback form is provided by Tally. When you submit feedback, the form content, IP address and browser information are processed by Tally under its own privacy policy, and the feedback content is made available to us.",
+          "Email: When you contact us at support@wesluma.com, the content of your email, the sender address and information needed to transmit it are processed by our email service provider under its own privacy policy so that we can receive and respond to your message.",
           "TMDB: Film posters and stills on the Site are served directly to your browser by image.tmdb.org. When these images load, request information such as your IP address and User-Agent is sent to TMDB. Our servers also call the TMDB API to retrieve film data.",
           "wsrv.nl: When a TMDB image cannot be loaded directly, or when your visit is detected as coming from a region where those images are unreliable (such as mainland China), the Site may load posters, stills and profile photos through the wsrv.nl image proxy. A small backdrop thumbnail is also always loaded through the proxy to sample the colours behind the header on film pages. In that case, request information such as your IP address, User-Agent and the requested image URL is sent to wsrv.nl and processed under its own privacy policy. Apart from that colour-sampling thumbnail, the proxy is only used after a direct load fails or for visits from those regions.",
           "MDBList and Supabase: Our servers call their APIs to retrieve public ratings, list rankings and award data. These requests do not contain your personal information, and we do not transmit visitor information to them.",
@@ -402,14 +407,14 @@ const en: LegalTexts = {
       {
         title: "5. Cross-Border Transfers",
         paragraphs: [
-          "Third parties such as Tally, TMDB, wsrv.nl, Upstash, Vercel and others may be located outside your jurisdiction. When you submit feedback or access the Site, information necessary for the purposes described in this Policy may be transferred to other countries or regions and stored or processed there.",
-          "We will require the relevant third parties to adopt appropriate data protection measures as required by applicable law. Where applicable law requires separate consent for a cross-border transfer, we will inform you and obtain such consent separately. If you do not agree to such transfers, please do not submit the feedback form; you may also block third-party images through your browser settings, which may affect the display of some pages.",
+          "Third parties such as TMDB, wsrv.nl, Upstash, Vercel and our email service provider may be located outside your jurisdiction. When you send us an email or access the Site, information necessary for the purposes described in this Policy may be transferred to other countries or regions and stored or processed there.",
+          "We will require the relevant third parties to adopt appropriate data protection measures as required by applicable law. Where applicable law requires separate consent for a cross-border transfer, we will inform you and obtain such consent separately. If you do not agree to such transfers, please do not send us personal information by email; you may also block third-party images through your browser settings, which may affect the display of some pages.",
         ],
       },
       {
         title: "6. Retention and Protection",
         items: [
-          "Retention: Cookies remain valid for one year; local storage remains until you clear it; feedback is retained until it has been handled or you request deletion; access logs are retained according to our hosting provider's logging policy.",
+          "Retention: Cookies remain valid for one year; local storage remains until you clear it; emails and feedback are retained until the matter has been handled or you request deletion; access logs are retained according to our hosting provider's logging policy.",
           "Security measures: We take reasonable technical and organisational measures to protect information against unauthorised access, disclosure, alteration or loss.",
           "Risk notice: The internet is not absolutely secure, and we cannot guarantee absolute security during transmission or storage. If a personal information security incident occurs, we will take remedial measures and fulfil our notification obligations as required by law.",
         ],
@@ -428,7 +433,7 @@ const en: LegalTexts = {
           "where statutory conditions are met, request that your personal information be transferred to a third party designated by you.",
         ],
         paragraphsAfter: [
-          "You may submit these requests through the Site's “Feedback” form. For security purposes, we may first verify your identity. We will handle and respond within the time limits prescribed by law.",
+          "You may submit these requests by email to support@wesluma.com. For security purposes, we may first verify your identity. We will handle and respond within the time limits prescribed by law.",
           "If you believe that our processing of personal information infringes your lawful rights and interests, you may lodge a complaint with a competent supervisory authority or seek other remedies available under applicable law.",
         ],
       },
@@ -436,7 +441,7 @@ const en: LegalTexts = {
         title: "8. Protection of Minors",
         paragraphs: [
           "The Site is not directed to children below the age of consent under the laws of their jurisdiction, and we do not knowingly collect personal information from children. Minors below the age of legal majority should use the Site under the guidance of a guardian.",
-          "If a guardian becomes aware that a minor has submitted personal information to us without consent, please contact us through the feedback channel, and we will delete it promptly in accordance with law.",
+          "If a guardian becomes aware that a minor has submitted personal information to us without consent, please contact us at support@wesluma.com, and we will delete it promptly in accordance with law.",
         ],
       },
       {
@@ -449,15 +454,15 @@ const en: LegalTexts = {
       {
         title: "10. Contact Us",
         paragraphs: [
-          "If you have any questions, comments or requests regarding this Policy or our processing of personal information, please contact us through the Site's “Feedback” form. We will handle your request promptly and respond within the time limits prescribed by law.",
+          "If you have any questions, comments or requests regarding this Policy or our processing of personal information, please contact us at the email address below. We will handle your request promptly and respond within the time limits prescribed by law.",
         ],
-        link: { href: FEEDBACK_FORM, label: "Open the feedback form" },
+        link: CONTACT_LINK,
       },
     ],
   },
   terms: {
     title: "Terms of Use",
-    updated: "Last updated and effective: 9 December 2026",
+    updated: "Last updated and effective: 30 December 2026",
     intro: [
       "Welcome to GFED. These Terms of Use (the “Terms”) constitute an agreement between you and the operator of GFED (the “Site”, “we”, “us” or “our”) governing your access to and use of the Site.",
       "Please read these Terms carefully before using the Site, in particular the disclaimers, limitation of liability and dispute resolution provisions. By accessing or using the Site, you confirm that you have read, understood and agreed to be bound by these Terms. If you do not agree with any part of these Terms, please stop using the Site.",
@@ -517,7 +522,7 @@ const en: LegalTexts = {
       {
         title: "6. Third-Party Links and Services",
         paragraphs: [
-          "The Site may contain links to third-party websites or services, such as IMDb, TMDB, Letterboxd and the feedback form provided by Tally. Such third-party services are provided and operated independently by their respective operators, who bear sole responsibility for them.",
+          "The Site may contain links to third-party websites or services, such as IMDb, TMDB and Letterboxd. Such third-party services are provided and operated independently by their respective operators, who bear sole responsibility for them.",
           "We are not responsible for the content, availability, security or data processing practices of third-party websites or services. When you access a third-party service, you should comply with its terms of service and privacy policy.",
         ],
       },
@@ -556,9 +561,9 @@ const en: LegalTexts = {
       {
         title: "11. Contact Us",
         paragraphs: [
-          "If you have any questions about these Terms, please contact us through the Site's “Feedback” form.",
+          "If you have any questions about these Terms, please contact us at the email address below.",
         ],
-        link: { href: FEEDBACK_FORM, label: "Open the feedback form" },
+        link: CONTACT_LINK,
       },
     ],
   },

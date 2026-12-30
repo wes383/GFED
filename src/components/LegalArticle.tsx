@@ -1,7 +1,8 @@
-import { ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpRightIcon, MailIcon } from "lucide-react";
 import type { LegalDocument } from "@/lib/legal";
 
 const body = "text-[13px] leading-[1.8] text-text-secondary";
+const linkIcon = "size-3 opacity-60 transition-opacity group-hover:opacity-100";
 
 /** Shared typographic layout for the privacy policy and terms pages. */
 export default function LegalArticle({ doc }: { doc: LegalDocument }) {
@@ -97,18 +98,25 @@ export default function LegalArticle({ doc }: { doc: LegalDocument }) {
 
               {section.link && (
                 <p className="mt-3">
-                  <a
-                    href={section.link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group inline-flex min-h-10 items-center gap-0.5 rounded-sm py-2 text-[12.5px] text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:opacity-70 sm:min-h-0 sm:py-1"
-                  >
-                    {section.link.label}
-                    <ArrowUpRightIcon
-                      aria-hidden
-                      className="size-3 opacity-60 transition-opacity group-hover:opacity-100"
-                    />
-                  </a>
+                  {section.link.href.startsWith("mailto:") ? (
+                    <a
+                      href={section.link.href}
+                      className="group inline-flex min-h-10 items-center gap-1 rounded-sm py-2 text-[12.5px] text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:opacity-70 sm:min-h-0 sm:py-1"
+                    >
+                      <MailIcon aria-hidden className={linkIcon} />
+                      {section.link.label}
+                    </a>
+                  ) : (
+                    <a
+                      href={section.link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group inline-flex min-h-10 items-center gap-0.5 rounded-sm py-2 text-[12.5px] text-brand outline-none hover:underline focus-visible:ring-2 focus-visible:ring-brand-ring active:bg-surface-2 active:opacity-70 sm:min-h-0 sm:py-1"
+                    >
+                      {section.link.label}
+                      <ArrowUpRightIcon aria-hidden className={linkIcon} />
+                    </a>
+                  )}
                 </p>
               )}
             </section>
