@@ -133,7 +133,7 @@ export const LISTS: ListMeta[] = [
     slug: "bbc-21st-century-100",
     title: {
       zh: "BBC 二十一世纪百大佳片",
-      en: "The 21st Century's 100 Greatest Films",
+      en: "BBC Culture's 100 Greatest Films of the 21st Century",
     },
     description: {
       zh: "BBC Culture 于 2016 年邀请全球影评人评选的二十一世纪最伟大影片。",
@@ -148,7 +148,7 @@ export const LISTS: ListMeta[] = [
     slug: "bbc-foreign-language-100",
     title: {
       zh: "BBC 百大外语片",
-      en: "The 100 Greatest Foreign-Language Films",
+      en: "BBC Culture's 100 Greatest Foreign-Language Films",
     },
     description: {
       zh: "BBC Culture 于 2018 年邀请影评人评选的影史最佳外语片。",
