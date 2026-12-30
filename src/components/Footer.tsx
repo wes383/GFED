@@ -22,6 +22,9 @@ export default async function Footer() {
           <Link href="/methodology" className={linkClass}>
             {t.nav.methodology}
           </Link>
+          <Link href="/about" className={linkClass}>
+            {t.nav.about}
+          </Link>
           <Link href="/changelog" className={linkClass}>
             {t.footer.changelog}
           </Link>

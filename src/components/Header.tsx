@@ -78,6 +78,7 @@ export default async function Header() {
               { href: "/movies", label: t.nav.movies },
               { href: "/topics", label: t.nav.topics },
               { href: "/methodology", label: t.nav.methodology },
+              { href: "/about", label: t.nav.about },
             ]}
           />
         </div>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { ReactNode } from "react";
 import { getAwardBodyMeta } from "@/lib/awardBodies";
 import {
@@ -123,7 +122,7 @@ function SourceTable({
   );
 }
 
-export default async function AboutPage() {
+export default async function MethodologyPage() {
   const { locale, t } = await getI18n();
   const a = t.methodology;
 
@@ -351,31 +350,7 @@ export default async function AboutPage() {
 
         <ul className={`mt-4 grid gap-2 ${body}`}>
           <li>{a.noteCoverage}</li>
-          <li>{a.noteSources}</li>
-          <li>{a.noteUpdates}</li>
         </ul>
-      </section>
-
-      <section className="mt-12 flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-        <a
-          href="https://www.themoviedb.org/"
-          target="_blank"
-          rel="noreferrer"
-          className="block shrink-0 self-start rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-brand-ring sm:self-center"
-        >
-          <Image
-            src="/ratings/tmdb.svg"
-            alt="TMDB"
-            width={185}
-            height={133}
-            unoptimized
-            className="h-7 w-auto sm:h-6"
-          />
-        </a>
-        <p className="text-[12px] leading-[1.6] text-text-secondary">
-          This website uses TMDB and the TMDB APIs but is not endorsed,
-          certified, or otherwise approved by TMDB.
-        </p>
       </section>
     </div>
   );

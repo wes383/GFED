@@ -13,6 +13,7 @@ const zh = {
     awards: "奖项",
     topics: "专题",
     methodology: "评分方法",
+    about: "关于",
     menu: "菜单",
   },
   common: {
@@ -359,6 +360,12 @@ const zh = {
   changelog: {
     title: "更新日志",
   },
+  about: {
+    dataNote: [
+      "榜单与奖项数据由 GFED 整理维护，可能存在疏漏或错误。",
+      "奖项与榜单数据通常每周更新。",
+    ],
+  },
   methodology: {
     scoreTitle: "评分算法",
     scoreLead:
@@ -404,9 +411,6 @@ const zh = {
     rangeHeader: "综合分",
     noteCoverage:
       "评分板块右侧会标注数据完整度：三个维度齐备且评分来源充足为「数据完整」，只有两个维度为「数据较全」，其余为「数据有限」。",
-    noteUpdates: "奖项与榜单数据通常每周更新。",
-    noteSources:
-      "平台评分来自 MDBList 对各平台公开评分的聚合，榜单与奖项数据由 GFED 整理维护，可能存在疏漏或错误。",
     awardClasses: {
       top: "最高奖",
       second: "次高奖",
@@ -438,6 +442,7 @@ const en: Dictionary = {
     awards: "Awards",
     topics: "Topics",
     methodology: "Scoring methodology",
+    about: "About",
     menu: "Menu",
   },
   common: {
@@ -788,6 +793,12 @@ const en: Dictionary = {
   changelog: {
     title: "Changelog",
   },
+  about: {
+    dataNote: [
+      "Award and list data is compiled and maintained by GFED and may contain omissions or errors.",
+      "Award and list data is usually updated weekly.",
+    ],
+  },
   methodology: {
     scoreTitle: "How the score works",
     scoreLead:
@@ -835,9 +846,6 @@ const en: Dictionary = {
     rangeHeader: "Score",
     noteCoverage:
       "The score panel labels its coverage: full data when all three dimensions are present and enough rating sources agree, partial data when only two dimensions exist, limited data otherwise.",
-    noteUpdates: "Award and list data is refreshed weekly.",
-    noteSources:
-      "Platform ratings come from MDBList's aggregation of public scores; list and award data is maintained by GFED and may contain errors or omissions.",
     awardClasses: {
       top: "Top prize",
       second: "Runner-up prize",
