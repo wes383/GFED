@@ -7,11 +7,8 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t.nav.about };
 }
 
-const body = "text-[13px] leading-[1.75] text-text-secondary";
-
 export default async function AboutPage() {
   const { t } = await getI18n();
-  const a = t.about;
 
   return (
     <div className="shell py-10 sm:py-14">
@@ -21,17 +18,7 @@ export default async function AboutPage() {
         </h1>
       </header>
 
-      <section className="mt-10 max-w-2xl">
-        <div className="grid gap-2">
-          {a.dataNote.map((line) => (
-            <p key={line} className={body}>
-              {line}
-            </p>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-12 flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+      <section className="mt-10 flex max-w-2xl flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
         <a
           href="https://www.themoviedb.org/"
           target="_blank"

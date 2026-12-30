@@ -360,12 +360,6 @@ const zh = {
   changelog: {
     title: "更新日志",
   },
-  about: {
-    dataNote: [
-      "榜单与奖项数据由 GFED 整理维护，可能存在疏漏或错误。",
-      "奖项与榜单数据通常每周更新。",
-    ],
-  },
   methodology: {
     scoreTitle: "评分算法",
     scoreLead:
@@ -792,12 +786,6 @@ const en: Dictionary = {
   },
   changelog: {
     title: "Changelog",
-  },
-  about: {
-    dataNote: [
-      "Award and list data is compiled and maintained by GFED and may contain omissions or errors.",
-      "Award and list data is usually updated weekly.",
-    ],
   },
   methodology: {
     scoreTitle: "How the score works",
