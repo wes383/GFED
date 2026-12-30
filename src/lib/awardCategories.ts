@@ -2,7 +2,7 @@ import type { Locale } from "./prefs";
 
 /**
  * Award categories come from the API in English only. This is an exact-match
- * map (505 entries, every category in the dataset) rather than generated
+ * map (one entry per distinct category in the dataset) rather than generated
  * composition, because names like "Best Supporting Actress" cannot be built
  * word-by-word without producing unnatural Chinese.
  */
@@ -521,6 +521,117 @@ export const AWARD_CATEGORIES: Record<string, string> = {
 
   // Asian Film Awards
   "Best Newcomer": "最佳新演员",
+
+  // Critics' Choice Awards
+  "Best Acting Ensemble": "最佳群像表演",
+  "Best Action Movie": "最佳动作片",
+  "Best Actor in a Comedy": "最佳喜剧片男主角",
+  "Best Actor in a Comedy Movie": "最佳喜剧片男主角",
+  "Best Actor in an Action Movie": "最佳动作片男主角",
+  "Best Actress in a Comedy": "最佳喜剧片女主角",
+  "Best Actress in a Comedy Movie": "最佳喜剧片女主角",
+  "Best Actress in an Action Movie": "最佳动作片女主角",
+  "Best Cast": "最佳群像",
+  "Best Casting and Ensemble": "最佳选角与群像",
+  "Best Child Performer": "最佳儿童演员",
+  "Best Comedy": "最佳喜剧片",
+  "Best Comedy Movie": "最佳喜剧片",
+  "Best Digital Acting Performance": "最佳数字表演",
+  "Best Family Film": "最佳家庭电影",
+  "Best Hair and Makeup": "最佳发型与化妆",
+  "Best Popular Film": "最受欢迎影片",
+  "Best Sci-Fi/Horror Movie": "最佳科幻/恐怖片",
+  "Best Song": "最佳歌曲",
+  "Best Soundtrack": "最佳电影原声带",
+  "Best Special Family Film Award": "最佳特别家庭电影奖",
+  "Best Stunt Design": "最佳特技设计",
+  "Best Writer": "最佳编剧",
+  "Best Young Actor/Actress": "最佳青年男女演员",
+  "Best Young Performer": "最佳青年演员",
+  "Breakout Artist of the Year": "年度突破艺人",
+  "Breakthrough Performer": "年度突破演员",
+
+  // Annie Awards
+  "Animated Effects in an Animated Production": "最佳动画特效",
+  "Best Animated Feature – Independent": "最佳独立动画长片",
+  "Character Animation in a Feature Production": "最佳角色动画",
+  "Character Design in a Feature Production": "最佳角色设计",
+  "Directing in a Feature Production": "最佳动画长片导演",
+  "Editorial in a Feature Production": "最佳动画长片剪辑",
+  "Music in a Feature Production": "最佳动画长片音乐",
+  "Production Design in a Feature Production": "最佳动画长片美术设计",
+  "Storyboarding in a Feature Production": "最佳动画长片分镜",
+  "Voice Acting in a Feature Production": "最佳动画长片配音",
+  "Writing in a Feature Production": "最佳动画长片编剧",
+
+  // PGA Awards
+  "Best Theatrical Motion Picture": "最佳院线剧情片",
+  "Best Animated Motion Picture": "最佳动画长片",
+  "Best Documentary Motion Picture": "最佳纪录片",
+
+  // Screen Actors Guild Awards
+  "Outstanding Performance by a Cast in a Motion Picture": "最佳群像表演",
+  "Outstanding Performance by a Female Actor in a Leading Role": "最佳女主角",
+  "Outstanding Performance by a Female Actor in a Supporting Role": "最佳女配角",
+  "Outstanding Performance by a Male Actor in a Leading Role": "最佳男主角",
+  "Outstanding Performance by a Male Actor in a Supporting Role": "最佳男配角",
+  "Outstanding Performance by a Stunt Ensemble in a Motion Picture": "最佳特技群像",
+
+  // Oscar additions
+  "Assistant Director": "最佳助理导演",
+  "Dance Direction": "最佳舞蹈指导",
+  "Unique and Artistic Production": "最佳艺术制作奖",
+
+  // BAFTA additions
+  "Best Children's & Family Film": "最佳儿童与家庭电影",
+  "Outstanding Debut by a British Writer, Director or Producer": "英国杰出新人奖",
+
+  // Golden Globes additions
+  "Best Cinematography – Black and White": "最佳摄影（黑白片）",
+  "Best Cinematography – Color": "最佳摄影（彩色片）",
+  "Best Film Promoting International Understanding": "促进国际理解奖",
+  "New Star of the Year – Actor": "年度新星（男演员）",
+  "New Star of the Year – Actress": "年度新星（女演员）",
+
+  // Berlin additions
+  "Encounters Best Director": "遇见单元最佳导演",
+  "Encounters Special Jury Award": "遇见单元评审团特别奖",
+
+  // Venice additions
+  "Orizzonti Award for Best Actor": "地平线单元最佳男演员",
+  "Orizzonti Award for Best Actress": "地平线单元最佳女演员",
+  "Orizzonti Award for Best Director": "地平线单元最佳导演",
+  "Orizzonti Award for Best Screenplay": "地平线单元最佳剧本",
+  "Orizzonti Special Award for Best Actor or Actress": "地平线单元演员特别奖",
+  "Orizzonti Special Jury Prize": "地平线单元评审团特别奖",
+
+  // Cannes additions
+  "L'Œil d'or": "金眼睛奖",
+  "Un Certain Regard – Best Actor": "一种关注单元最佳男演员",
+  "Un Certain Regard – Best Actress": "一种关注单元最佳女演员",
+  "Un Certain Regard – Best Director": "一种关注单元最佳导演",
+  "Un Certain Regard – Best Performance": "一种关注单元最佳表演",
+  "Un Certain Regard – Best Screenplay": "一种关注单元最佳剧本",
+  "Un Certain Regard – Ensemble Prize": "一种关注单元群像奖",
+  "Un Certain Regard – Jury President's Prize": "一种关注单元评审团主席奖",
+  "Un Certain Regard – Jury Prize": "一种关注单元评审团奖",
+  "Un Certain Regard – Special Jury Prize": "一种关注单元评审团特别奖",
+  "Un Certain Regard – Special Prize": "一种关注单元特别奖",
+  "Un Certain Regard – Coup de cœur": "一种关注·Coup de cœur",
+  "Un Certain Regard – First Look Prize": "一种关注·First Look Prize",
+  "Un Certain Regard – Freedom Prize": "一种关注·Freedom Prize",
+  "Un Certain Regard – Intimacy Prize": "一种关注·Intimacy Prize",
+  "Un Certain Regard – Knockout Prize": "一种关注·Knockout Prize",
+  "Un Certain Regard – New Voice Prize": "一种关注·New Voice Prize",
+  "Un Certain Regard – Original Vision Prize": "一种关注·Original Vision Prize",
+  "Un Certain Regard – Poetry of Cinema Prize": "一种关注·Poetry of Cinema Prize",
+  "Un Certain Regard – Prize of Courage": "一种关注·Prize of Courage",
+  "Un Certain Regard – Prize of Hope": "一种关注·Prize of Hope",
+  "Un Certain Regard – Prize of Originality": "一种关注·Prize of Originality",
+  "Un Certain Regard – Promising Future Prize": "一种关注·Promising Future Prize",
+  "Un Certain Regard – Un Certain Talent Prize": "一种关注·Un Certain Talent Prize",
+  "Un Certain Regard – Vision of the Future Prize": "一种关注·Vision of the Future Prize",
+  "Un Certain Regard – Youth Prize": "一种关注·Youth Prize",
 };
 
 /** Localises an award category; unknown names fall through unchanged. */

@@ -170,7 +170,7 @@ const zh = {
     listLatestHint:
       "只统计各跨届总榜与 21 世纪榜的最新一届（视与听、AFI、TSPDT 系列），年度榜不受影响；入榜次数按最新一届计算。",
     prizeTopHint:
-      "仅计入 34 个奖项的 42 项最高荣誉，如金棕榈、金狮、金熊、金贝壳、奥斯卡与各国最佳影片、主要影评人协会最佳影片、金球剧情/喜剧最佳影片、圣丹斯剧情评审团大奖、釜山新潮流奖、多伦多观众奖、DGA 长片导演奖等。",
+      "仅计入各奖项的最高荣誉，如金棕榈、金狮、金熊、金贝壳、奥斯卡与各国最佳影片、主要影评人协会最佳影片、金球剧情/喜剧最佳影片、圣丹斯剧情评审团大奖、釜山新潮流奖、多伦多观众奖、DGA 长片导演奖等。",
     categoryLabel: "获奖类目",
     allCategoriesLabel: "全部类目",
     categoryByAwardLabel: "各机构获奖类目",
@@ -597,7 +597,7 @@ const en: Dictionary = {
     listLatestHint:
       "Counts only the latest edition of multi-edition all-time lists and 21st-century lists (Sight & Sound, AFI, TSPDT); annual lists are unchanged, and list counts reflect the latest editions only.",
     prizeTopHint:
-      "Counts only the 42 top prizes across 34 bodies: Palme d'Or, Golden Lion, Golden Bear, Golden Shell, Best Film prizes at Oscar and major national academies, leading critics' awards, Golden Globe drama/comedy Best Film, Sundance drama grand juries, Busan New Currents, TIFF People's Choice, DGA feature director and similar honours.",
+      "Counts only each award's top honours, such as the Palme d'Or, Golden Lion, Golden Bear, Golden Shell, Best Film prizes at Oscar and national academies, leading critics' awards, Golden Globe drama/comedy Best Film, Sundance drama grand juries, Busan New Currents, TIFF People's Choice, DGA feature director and similar honours.",
     categoryLabel: "Award category",
     allCategoriesLabel: "All categories",
     categoryByAwardLabel: "Award categories by body",

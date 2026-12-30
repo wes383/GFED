@@ -117,6 +117,14 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     },
   },
   {
+    slug: "critics_choice_awards",
+    name: { zh: "评论家选择奖", en: "Critics' Choice Awards" },
+    description: {
+      zh: "美国广播影评人协会年度评选，兼顾影评口碑与颁奖季热度。",
+      en: "Voted by broadcast film critics, blending critical standing with awards-season momentum.",
+    },
+  },
+  {
     slug: "fipresci_grand_prix",
     name: { zh: "国际影评人协会大奖", en: "FIPRESCI Grand Prix" },
     description: {
@@ -277,11 +285,35 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     },
   },
   {
+    slug: "pga_awards",
+    name: { zh: "美国制片工会奖", en: "Producers Guild of America Awards" },
+    description: {
+      zh: "制片工会评选，最佳院线影片奖是奥斯卡最佳影片的重要风向标。",
+      en: "The producers' guild awards; its top film prize is a leading Oscar Best Picture indicator.",
+    },
+  },
+  {
+    slug: "sag_awards",
+    name: { zh: "美国演员工会奖", en: "Screen Actors Guild Awards" },
+    description: {
+      zh: "演员工会评选的表演类奖项，最佳群像表演为电影类最高荣誉。",
+      en: "The actors' guild performance awards, crowned by its ensemble cast prize.",
+    },
+  },
+  {
     slug: "wga_awards",
     name: { zh: "美国编剧工会奖", en: "Writers Guild of America Awards" },
     description: {
       zh: "编剧工会评选，原创与改编剧本的重要风向标。",
       en: "The writers' guild awards for original and adapted screenplays.",
+    },
+  },
+  {
+    slug: "annie_awards",
+    name: { zh: "安妮奖", en: "Annie Awards" },
+    description: {
+      zh: "国际动画电影协会主办的动画专业最高奖，表彰年度杰出动画长片与创作者。",
+      en: "The animation industry's premier honours, presented by ASIFA for feature films and craft.",
     },
   },
 ];
