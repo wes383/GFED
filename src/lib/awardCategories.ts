@@ -128,6 +128,7 @@ export const AWARD_CATEGORIES: Record<string, string> = {
   "Best Performance by an Actor": "最佳男演员表演",
   "Best Original Music": "最佳原创音乐",
   "New Currents Award": "新浪潮奖",
+  "New Currents Award (Debut)": "新浪潮奖（首作）",
   "Best Feature Film in Tamil": "最佳泰米尔语剧情片",
   "Bronze Leopard": "铜豹奖",
   "Caméra d'Or": "金摄影机奖",
