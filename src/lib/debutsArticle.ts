@@ -56,7 +56,7 @@ const zh: DebutArticle = {
     { type: "h3", text: "荣誉分" },
     {
       type: "p",
-      text: "荣誉分采用本站[关于页](/about/scoring/2026-12-16)所说明的 GFED 评分算法中的荣誉分。荣誉分不依赖 IMDb 观众评分，因此没有评分但有榜单或奖项记录的处女作仍可进入荣誉榜。",
+      text: "荣誉分采用本站[评分方法](/methodology/2026-12-16)所说明的 GFED 评分算法中的荣誉分。荣誉分不依赖 IMDb 观众评分，因此没有评分但有榜单或奖项记录的处女作仍可进入荣誉榜。",
     },
     { type: "h2", text: "评选" },
     {
@@ -135,7 +135,7 @@ const en: DebutArticle = {
     { type: "h3", text: "Honours score" },
     {
       type: "p",
-      text: "The honours score uses the same honours component as the GFED score described on the [About](/about/scoring/2026-12-16) page. It does not depend on IMDb audience ratings, so an unrated debut with list or award records can still enter the honours tables.",
+      text: "The honours score uses the same honours component as the GFED score described on the [Scoring methodology](/methodology/2026-12-16) page. It does not depend on IMDb audience ratings, so an unrated debut with list or award records can still enter the honours tables.",
     },
     { type: "h2", text: "Selection process" },
     {

@@ -13,7 +13,7 @@ import type { Locale } from "./prefs";
 export interface ScoringSnapshotCopy {
   title: string;
   edition: string;
-  aboutLink: string;
+  methodologyLink: string;
   scoreTitle: string;
   scoreLead: string;
   audienceTitle: string;
@@ -76,7 +76,7 @@ export const SCORING_SNAPSHOT_2026_12_16: ScoringSnapshot = {
     zh: {
       title: "GFED 评分算法快照",
       edition: "2026-12-16 版",
-      aboutLink: "查看关于页的当前算法 →",
+      methodologyLink: "查看当前评分方法 →",
       scoreTitle: "评分算法",
       scoreLead: "GFED 综合评分为 0–100 分。观众与影评人的原始权重为 40% / 30%（4:3），归一化后约为观众 57%、影评人 43%，构成基础分；某个维度没有数据时，按其余维度归一。荣誉分作为加分项，最高加 8 分，总分封顶 100。",
       audienceTitle: "观众口碑",
@@ -119,7 +119,7 @@ export const SCORING_SNAPSHOT_2026_12_16: ScoringSnapshot = {
     en: {
       title: "GFED scoring snapshot",
       edition: "2026-12-16 edition",
-      aboutLink: "See the current algorithm on the About page →",
+      methodologyLink: "See the current scoring methodology →",
       scoreTitle: "How the score works",
       scoreLead: "The GFED score runs from 0 to 100. Audience and critics carry raw weights of 40% / 30% (a 4:3 ratio); after normalisation they form the base score at roughly 57% audience and 43% critics. If one side is missing, the base is re-weighted to the remaining side. Honours add a bonus of up to 8 points, and the total is capped at 100.",
       audienceTitle: "Audience",

@@ -30,7 +30,7 @@ import {
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getI18n();
-  return { title: t.nav.about };
+  return { title: t.nav.methodology };
 }
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
@@ -125,7 +125,7 @@ function SourceTable({
 
 export default async function AboutPage() {
   const { locale, t } = await getI18n();
-  const a = t.about;
+  const a = t.methodology;
 
   const sourceLabel = (key: string) =>
     RATING_SOURCES.find((source) => source.key === key)?.label[locale] ??
@@ -207,7 +207,7 @@ export default async function AboutPage() {
     <div className="shell py-10 sm:py-14">
       <header className="max-w-2xl">
         <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-text sm:text-[32px]">
-          {t.nav.about}
+          {t.nav.methodology}
         </h1>
         <p className="mt-4 text-[13.5px] leading-[1.75] text-text-secondary">
           {fill(a.scoreLead, {

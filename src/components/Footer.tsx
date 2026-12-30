@@ -19,8 +19,8 @@ export default async function Footer() {
           aria-label={t.footer.nav}
           className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11.5px] text-text-tertiary"
         >
-          <Link href="/about" className={linkClass}>
-            {t.nav.about}
+          <Link href="/methodology" className={linkClass}>
+            {t.nav.methodology}
           </Link>
           <Link href="/changelog" className={linkClass}>
             {t.footer.changelog}

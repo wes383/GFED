@@ -12,7 +12,7 @@ const zh = {
     movies: "筛选",
     awards: "奖项",
     topics: "专题",
-    about: "关于",
+    methodology: "评分方法",
     menu: "菜单",
   },
   common: {
@@ -359,7 +359,7 @@ const zh = {
   changelog: {
     title: "更新日志",
   },
-  about: {
+  methodology: {
     scoreTitle: "评分算法",
     scoreLead:
       "GFED 综合评分为 0–100 分。观众与影评人的原始权重为 {audience} / {critic}（4:3），归一化后约为观众 {audienceShare}、影评人 {criticShare}，构成基础分；某个维度没有数据时，按其余维度归一。荣誉分作为加分项，最高加 {bonus} 分，总分封顶 100。",
@@ -437,7 +437,7 @@ const en: Dictionary = {
     movies: "Filter",
     awards: "Awards",
     topics: "Topics",
-    about: "About",
+    methodology: "Scoring methodology",
     menu: "Menu",
   },
   common: {
@@ -788,7 +788,7 @@ const en: Dictionary = {
   changelog: {
     title: "Changelog",
   },
-  about: {
+  methodology: {
     scoreTitle: "How the score works",
     scoreLead:
       "The GFED score runs from 0 to 100. Audience and critics carry raw weights of {audience} / {critic} (a 4:3 ratio); after normalisation they form the base score at roughly {audienceShare} audience and {criticShare} critics. If one side is missing, the base is re-weighted to the remaining side. Honours add a bonus of up to {bonus} points, and the total is capped at 100.",

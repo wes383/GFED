@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { getI18n } from "@/lib/i18n";
 import { SCORING_SNAPSHOT_2026_12_16 } from "@/lib/scoringSnapshot";
 
-const SNAPSHOT_PATH = "/about/scoring/2026-12-16";
+const SNAPSHOT_PATH = "/methodology/2026-12-16";
 const SNAPSHOT = SCORING_SNAPSHOT_2026_12_16;
 
 const body = "text-[13px] leading-[1.75] text-text-secondary";
@@ -121,10 +121,10 @@ export default async function ScoringSnapshotPage() {
         </p>
         <p className="mt-4 text-[12.5px] leading-relaxed">
           <Link
-            href="/about"
+            href="/methodology"
             className="rounded-[2px] text-text-secondary underline underline-offset-2 outline-none transition-colors duration-150 hover:text-brand focus-visible:ring-2 focus-visible:ring-brand-ring active:text-brand"
           >
-            {c.aboutLink}
+            {c.methodologyLink}
           </Link>
         </p>
       </header>

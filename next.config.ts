@@ -14,6 +14,16 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/*": ["./assets/og/**/*"],
   },
+  async redirects() {
+    return [
+      { source: "/about", destination: "/methodology", permanent: true },
+      {
+        source: "/about/scoring/2026-12-16",
+        destination: "/methodology/2026-12-16",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

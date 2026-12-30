@@ -29,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.75,
     },
-    { url: url("/about"), changeFrequency: "monthly", priority: 0.5 },
+    { url: url("/methodology"), changeFrequency: "monthly", priority: 0.5 },
     { url: url("/changelog"), changeFrequency: "monthly", priority: 0.4 },
     { url: url("/privacy"), changeFrequency: "yearly", priority: 0.3 },
     { url: url("/terms"), changeFrequency: "yearly", priority: 0.3 },
