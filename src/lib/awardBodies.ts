@@ -117,6 +117,14 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     },
   },
   {
+    slug: "critics_choice_awards",
+    name: { zh: "评论家选择奖", en: "Critics' Choice Awards" },
+    description: {
+      zh: "美国广播影评人协会年度评选，兼顾影评口碑与颁奖季热度。",
+      en: "Voted by broadcast film critics, blending critical standing with awards-season momentum.",
+    },
+  },
+  {
     slug: "fipresci_grand_prix",
     name: { zh: "国际影评人协会大奖", en: "FIPRESCI Grand Prix" },
     description: {
@@ -277,23 +285,6 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     },
   },
   {
-    slug: "wga_awards",
-    name: { zh: "美国编剧工会奖", en: "Writers Guild of America Awards" },
-    description: {
-      zh: "编剧工会评选，原创与改编剧本的重要风向标。",
-      en: "The writers' guild awards for original and adapted screenplays.",
-    },
-  },
-  // Append new bodies at the end so they appear after existing ones on /awards.
-  {
-    slug: "critics_choice_awards",
-    name: { zh: "评论家选择奖", en: "Critics' Choice Awards" },
-    description: {
-      zh: "美国广播影评人协会年度评选，兼顾影评口碑与颁奖季热度。",
-      en: "Voted by broadcast film critics, blending critical standing with awards-season momentum.",
-    },
-  },
-  {
     slug: "pga_awards",
     name: { zh: "美国制片工会奖", en: "Producers Guild of America Awards" },
     description: {
@@ -307,6 +298,14 @@ export const AWARD_BODIES: AwardBodyMeta[] = [
     description: {
       zh: "演员工会评选的表演类奖项，最佳群像表演为电影类最高荣誉。",
       en: "The actors' guild performance awards, crowned by its ensemble cast prize.",
+    },
+  },
+  {
+    slug: "wga_awards",
+    name: { zh: "美国编剧工会奖", en: "Writers Guild of America Awards" },
+    description: {
+      zh: "编剧工会评选，原创与改编剧本的重要风向标。",
+      en: "The writers' guild awards for original and adapted screenplays.",
     },
   },
   {
