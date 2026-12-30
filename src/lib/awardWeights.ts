@@ -4,7 +4,7 @@
  * Wins are only comparable once both the body and the category are weighted:
  * a Palme d'Or and a Best Sound award from the same festival are not the same
  * evidence, and India's National Film Awards hand out 2,167 wins across 145
- * categories where the Academy hands out 1,903 across 33.
+ * categories where the Academy hands out 1,912 across 36.
  */
 
 export type AwardClass =
@@ -121,6 +121,52 @@ const OVERRIDES: Record<string, AwardClass> = {
   "Best Ibero-American Film": "top",
   "Best Film from Mainland and Taiwan": "top",
   "Best Motion Picture": "top",
+  "Best Theatrical Motion Picture": "top",
+  "Unique and Artistic Production": "top",
+  "Assistant Director": "craft",
+  "Dance Direction": "craft",
+  "Animated Effects in an Animated Production": "craft",
+  "Character Animation in a Feature Production": "craft",
+  "Character Design in a Feature Production": "craft",
+  "Storyboarding in a Feature Production": "craft",
+  "Editorial in a Feature Production": "craft",
+  "Voice Acting in a Feature Production": "acting",
+  "Best Cast": "acting",
+  "Best Casting and Ensemble": "acting",
+  "Best Young Performer": "acting",
+  "Best Child Performer": "acting",
+  "Best Action Movie": "critics",
+  "Best Comedy": "critics",
+  "Best Comedy Movie": "critics",
+  "Best Sci-Fi/Horror Movie": "critics",
+  "L'Œil d'or": "critics",
+  "Best Popular Film": "audience",
+  "Best Film Promoting International Understanding": "jury",
+  "Un Certain Regard – Coup de cœur": "jury",
+  "Un Certain Regard – First Look Prize": "jury",
+  "Un Certain Regard – Freedom Prize": "jury",
+  "Un Certain Regard – Intimacy Prize": "jury",
+  "Un Certain Regard – Jury President's Prize": "jury",
+  "Un Certain Regard – Jury Prize": "jury",
+  "Un Certain Regard – Knockout Prize": "jury",
+  "Un Certain Regard – New Voice Prize": "jury",
+  "Un Certain Regard – Original Vision Prize": "jury",
+  "Un Certain Regard – Poetry of Cinema Prize": "jury",
+  "Un Certain Regard – Prize of Courage": "jury",
+  "Un Certain Regard – Prize of Hope": "jury",
+  "Un Certain Regard – Prize of Originality": "jury",
+  "Un Certain Regard – Promising Future Prize": "jury",
+  "Un Certain Regard – Special Jury Prize": "jury",
+  "Un Certain Regard – Special Prize": "jury",
+  "Un Certain Regard – Un Certain Talent Prize": "jury",
+  "Un Certain Regard – Vision of the Future Prize": "jury",
+  "Un Certain Regard – Youth Prize": "jury",
+  "Best Family Film": "debut",
+  "Best Special Family Film Award": "debut",
+  "New Star of the Year – Actor": "debut",
+  "New Star of the Year – Actress": "debut",
+  "Outstanding Debut by a British Writer, Director or Producer": "debut",
+  "Breakout Artist of the Year": "debut",
 };
 
 /** Ordered: the first match wins, so narrow rules come before broad ones. */
@@ -200,7 +246,11 @@ export const BODY_WEIGHT: Record<string, number> = {
   tiff_film_award: 0.32,
   shanghai_international_film_festival: 0.32,
   dga_awards: 0.32,
+  pga_awards: 0.32,
+  critics_choice_awards: 0.32,
   asian_film_awards: 0.3,
+  sag_awards: 0.3,
+  annie_awards: 0.3,
   busan_international_film_festival: 0.28,
   iffr_rotterdam_award: 0.28,
   wga_awards: 0.28,
