@@ -23,7 +23,12 @@ export default function AwardsPanel({ awards, locale, t }: Props) {
 
   return (
     <section>
-      <SectionHeading aside={fill(t.movie.awardsCount, { n: awards.length })}>
+      <SectionHeading
+        aside={fill(
+          awards.length === 1 ? t.movie.awardsCountOne : t.movie.awardsCount,
+          { n: awards.length },
+        )}
+      >
         {t.movie.awards}
       </SectionHeading>
 

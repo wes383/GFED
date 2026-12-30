@@ -115,9 +115,16 @@ export default async function AwardsPage({ searchParams }: Props) {
                     titleAlt={locale === "zh" ? body.name : undefined}
                     description={meta?.description[locale]}
                     meta={[
-                      fill(t.awards.wins, {
-                        n: formatNumber(body.wins_count, locale),
-                      }),
+                      body.wins_count > 0
+                        ? fill(
+                            body.wins_count === 1
+                              ? t.awards.winsOne
+                              : t.awards.wins,
+                            {
+                              n: formatNumber(body.wins_count, locale),
+                            },
+                          )
+                        : null,
                       span,
                     ]
                       .filter(Boolean)

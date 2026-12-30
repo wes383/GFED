@@ -179,51 +179,81 @@ export default async function MoviesFilterPage({ searchParams }: Props) {
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                  {cards.map(({ item, tmdb }, index) => (
-                    <MovieCard
-                      key={item.imdb_id}
-                      href={
-                        tmdb
-                          ? `/movie/${tmdb.id}`
-                          : `/movie/${item.imdb_id}`
-                      }
-                      title={tmdb?.title ?? item.title}
-                      meta={[
-                        item.year ?? t.moviesFilter.unknownYear,
-                        item.director,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                      poster={posterUrl(tmdb?.poster_path ?? null, "w342")}
-                      badge={
-                        filters.lists.length > 0 && item.best_rank != null
-                          ? `#${item.best_rank}`
-                          : undefined
-                      }
-                      priority={index < 6}
-                      footer={
-                        <div className="mt-1.5 flex flex-wrap gap-1 text-[10.5px] leading-4 tabular-nums">
-                          {item.top_prizes_count > 0 && (
-                            <span className="rounded bg-brand-soft px-1.5 text-brand">
-                              {fill(t.moviesFilter.statsTopPrizes, {
-                                n: item.top_prizes_count,
-                              })}
-                            </span>
-                          )}
-                          <span className="rounded bg-surface-2 px-1.5 text-text-tertiary">
-                            {fill(t.moviesFilter.statsAwards, {
-                              n: item.awards_count,
-                            })}
-                          </span>
-                          <span className="rounded bg-surface-2 px-1.5 text-text-tertiary">
-                            {fill(t.moviesFilter.statsLists, {
-                              n: item.lists_count,
-                            })}
-                          </span>
-                        </div>
-                      }
-                    />
-                  ))}
+                  {cards.map(({ item, tmdb }, index) => {
+                    const topPrizes =
+                      item.top_prizes_count > 0
+                        ? fill(
+                            item.top_prizes_count === 1
+                              ? t.moviesFilter.statsTopPrizesOne
+                              : t.moviesFilter.statsTopPrizes,
+                            { n: item.top_prizes_count },
+                          )
+                        : null;
+                    const wins =
+                      item.awards_count > 0
+                        ? fill(
+                            item.awards_count === 1
+                              ? t.moviesFilter.statsAwardsOne
+                              : t.moviesFilter.statsAwards,
+                            { n: item.awards_count },
+                          )
+                        : null;
+                    const listEntries =
+                      item.lists_count > 0
+                        ? fill(
+                            item.lists_count === 1
+                              ? t.moviesFilter.statsListsOne
+                              : t.moviesFilter.statsLists,
+                            { n: item.lists_count },
+                          )
+                        : null;
+
+                    return (
+                      <MovieCard
+                        key={item.imdb_id}
+                        href={
+                          tmdb
+                            ? `/movie/${tmdb.id}`
+                            : `/movie/${item.imdb_id}`
+                        }
+                        title={tmdb?.title ?? item.title}
+                        meta={[
+                          item.year ?? t.moviesFilter.unknownYear,
+                          item.director,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                        poster={posterUrl(tmdb?.poster_path ?? null, "w342")}
+                        badge={
+                          filters.lists.length > 0 && item.best_rank != null
+                            ? `#${item.best_rank}`
+                            : undefined
+                        }
+                        priority={index < 6}
+                        footer={
+                          topPrizes || wins || listEntries ? (
+                            <div className="mt-1.5 flex flex-wrap gap-1 text-[10.5px] leading-4 tabular-nums">
+                              {topPrizes && (
+                                <span className="rounded bg-brand-soft px-1.5 text-brand">
+                                  {topPrizes}
+                                </span>
+                              )}
+                              {wins && (
+                                <span className="rounded bg-surface-2 px-1.5 text-text-tertiary">
+                                  {wins}
+                                </span>
+                              )}
+                              {listEntries && (
+                                <span className="rounded bg-surface-2 px-1.5 text-text-tertiary">
+                                  {listEntries}
+                                </span>
+                              )}
+                            </div>
+                          ) : undefined
+                        }
+                      />
+                    );
+                  })}
                 </div>
               )}
 
