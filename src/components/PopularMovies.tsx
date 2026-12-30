@@ -1,4 +1,3 @@
-import { yearOf } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
 import { getTrendingMovies, posterUrl } from "@/lib/tmdb";
 import MovieCard from "./MovieCard";
@@ -26,7 +25,6 @@ export default async function PopularMovies() {
             key={movie.id}
             href={`/movie/${movie.id}`}
             title={movie.title}
-            meta={yearOf(movie.release_date) ?? ""}
             poster={posterUrl(movie.poster_path, "w342")}
             priority={index < 6}
             titleLines={2}
@@ -47,7 +45,6 @@ export function PopularMoviesSkeleton() {
           <div key={index}>
             <Skeleton className="aspect-[2/3] w-full rounded-md" />
             <Skeleton className="mt-2 h-3 w-4/5" />
-            <Skeleton className="mt-1.5 h-2.5 w-2/5" />
           </div>
         ))}
       </div>

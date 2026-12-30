@@ -6,7 +6,7 @@ import Poster from "./Poster";
 interface Props {
   href: string;
   title: string;
-  meta: string;
+  meta?: string;
   poster: string | null;
   badge?: string;
   points?: string;
@@ -56,9 +56,11 @@ export default function MovieCard({
       >
         {title}
       </h3>
-      <p className="mt-0.5 truncate text-[11.5px] tabular-nums text-text-tertiary">
-        {meta}
-      </p>
+      {meta && (
+        <p className="mt-0.5 truncate text-[11.5px] tabular-nums text-text-tertiary">
+          {meta}
+        </p>
+      )}
       {points && (
         <p className="mt-0.5 text-[11.5px] tabular-nums text-text-tertiary">
           {points}
