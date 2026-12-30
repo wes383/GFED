@@ -1,4 +1,5 @@
 import { SearchIcon } from "lucide-react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import MovieCard from "@/components/MovieCard";
 import Pagination from "@/components/Pagination";
@@ -11,6 +12,19 @@ interface Props {
 }
 
 const IMDB_ID = /^tt\d{7,9}$/i;
+
+export async function generateMetadata({
+  searchParams,
+}: Props): Promise<Metadata> {
+  const [{ q }, { t }] = await Promise.all([searchParams, getI18n()]);
+  const query = q?.trim() ?? "";
+  if (!query) return { title: t.nav.search };
+
+  return {
+    title: fill(t.search.resultsFor, { q: query }),
+    robots: { index: false, follow: true },
+  };
+}
 
 export default async function SearchPage({ searchParams }: Props) {
   const [{ q, page }, { locale, t }] = await Promise.all([
