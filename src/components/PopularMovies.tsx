@@ -29,6 +29,7 @@ export default async function PopularMovies() {
             meta={yearOf(movie.release_date) ?? ""}
             poster={posterUrl(movie.poster_path, "w342")}
             priority={index < 6}
+            titleLines={2}
           />
         ))}
       </div>

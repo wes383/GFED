@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 import Poster from "./Poster";
 
 interface Props {
@@ -11,6 +12,8 @@ interface Props {
   points?: string;
   footer?: ReactNode;
   priority?: boolean;
+  /** Maximum lines of the title shown before truncating (default 1). */
+  titleLines?: 1 | 2;
 }
 
 export default function MovieCard({
@@ -22,6 +25,7 @@ export default function MovieCard({
   points,
   footer,
   priority,
+  titleLines = 1,
 }: Props) {
   return (
     <Link
@@ -44,7 +48,12 @@ export default function MovieCard({
           </span>
         )}
       </div>
-      <h3 className="mt-2 line-clamp-1 text-ui font-medium text-text transition-colors duration-150 group-hover:text-brand">
+      <h3
+        className={cn(
+          "mt-2 text-ui font-medium text-text transition-colors duration-150 group-hover:text-brand",
+          titleLines === 2 ? "line-clamp-2 min-h-10" : "line-clamp-1",
+        )}
+      >
         {title}
       </h3>
       <p className="mt-0.5 truncate text-[11.5px] tabular-nums text-text-tertiary">
