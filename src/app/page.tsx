@@ -2,7 +2,6 @@ import {
   ArrowUpRightIcon,
   LayersIcon,
   ListIcon,
-  ShuffleIcon,
   SlidersHorizontalIcon,
   TrophyIcon,
 } from "lucide-react";
@@ -12,7 +11,7 @@ import { Suspense } from "react";
 import PopularMovies, {
   PopularMoviesSkeleton,
 } from "@/components/PopularMovies";
-import { Button } from "@/components/ui/button";
+import RandomMovieButton from "@/components/RandomMovieButton";
 import { getI18n } from "@/lib/i18n";
 
 interface Props {
@@ -42,22 +41,12 @@ export default async function HomePage({ searchParams }: Props) {
   const randomFailed = random === "failed";
 
   const randomAction = (
-    <>
-      {randomFailed && (
-        <p className="text-[11.5px] text-danger">{t.home.randomFailed}</p>
-      )}
-      <Button
-        asChild
-        variant="outline"
-        size="sm"
-        className="h-10 px-3 sm:h-7 sm:px-2.5"
-      >
-        <a href="/api/random">
-          <ShuffleIcon />
-          {t.home.random}
-        </a>
-      </Button>
-    </>
+    <RandomMovieButton
+      label={t.home.random}
+      failedLabel={t.home.randomFailed}
+      initialFailed={randomFailed}
+      className="h-10 px-3 sm:h-7 sm:px-2.5"
+    />
   );
 
   return (
