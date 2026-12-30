@@ -124,6 +124,14 @@ export const LISTS: Record<string, ListConfig> = {
     eraLimited: true,
   },
   "bbc-foreign-language-100": { family: "bbcfl", weight: 0.5 },
+  "bbc-american-100": { family: "bbcus", weight: 0.5 },
+  "bbc-comedies-100": { family: "bbccomedy", weight: 0.5 },
+  "bbc-women-directors-100": { family: "bbcwomen", weight: 0.5 },
+  "nyt-21st-century-100": {
+    family: "nyt21",
+    weight: 0.5,
+    eraLimited: true,
+  },
 };
 
 /** Effective weight of era-limited lists (annual / 21st-century-only lists). */

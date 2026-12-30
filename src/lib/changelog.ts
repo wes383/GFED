@@ -11,6 +11,22 @@ export interface ChangelogEntry {
 export const CHANGELOG: ChangelogEntry[] = [
   {
     date: "2026-12-30",
+    tag: { zh: "榜单", en: "Lists" },
+    title: {
+      zh: "新增四份百佳榜单并计入荣誉分",
+      en: "Four new top-100 lists added and scored",
+    },
+    items: {
+      zh: [
+        "收录《纽约时报》二十一世纪百大佳片，以及 BBC 百大美国电影、百大喜剧片、女性导演百大佳片并计入荣誉分。",
+      ],
+      en: [
+        "Added The New York Times' 100 Best Movies of the 21st Century and BBC Culture's lists for American films, comedies and films directed by women to honours scoring.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-30",
     tag: { zh: "奖项", en: "Awards" },
     title: {
       zh: "新增四个奖项机构及新类别",

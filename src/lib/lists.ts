@@ -145,6 +145,21 @@ export const LISTS: ListMeta[] = [
     yearRange: "2016",
   },
   {
+    slug: "nyt-21st-century-100",
+    title: {
+      zh: "《纽约时报》二十一世纪百大佳片",
+      en: "The New York Times' 100 Best Movies of the 21st Century",
+    },
+    description: {
+      zh: "《纽约时报》于 2025 年邀请影评人、导演与演员评选的二十一世纪百部最佳影片。",
+      en: "The New York Times' 2025 poll of critics, filmmakers and actors for the best films of the 21st century.",
+    },
+    publisher: "The New York Times",
+    type: "century",
+    editions: 1,
+    yearRange: "2025",
+  },
+  {
     slug: "bbc-foreign-language-100",
     title: {
       zh: "BBC 百大外语片",
@@ -158,6 +173,51 @@ export const LISTS: ListMeta[] = [
     type: "all-time",
     editions: 1,
     yearRange: "2018",
+  },
+  {
+    slug: "bbc-american-100",
+    title: {
+      zh: "BBC 百大美国电影",
+      en: "BBC Culture's 100 Greatest American Films",
+    },
+    description: {
+      zh: "BBC Culture 于 2015 年邀请影评人评选的影史最伟大美国电影。",
+      en: "BBC Culture's 2015 critics' poll of the greatest American films.",
+    },
+    publisher: "BBC Culture",
+    type: "all-time",
+    editions: 1,
+    yearRange: "2015",
+  },
+  {
+    slug: "bbc-comedies-100",
+    title: {
+      zh: "BBC 百大喜剧片",
+      en: "BBC Culture's 100 Greatest Comedies of All Time",
+    },
+    description: {
+      zh: "BBC Culture 于 2017 年邀请影评人评选的影史百大喜剧片。",
+      en: "BBC Culture's 2017 critics' poll of the greatest comedies of all time.",
+    },
+    publisher: "BBC Culture",
+    type: "all-time",
+    editions: 1,
+    yearRange: "2017",
+  },
+  {
+    slug: "bbc-women-directors-100",
+    title: {
+      zh: "BBC 女性导演百大佳片",
+      en: "BBC Culture's 100 Greatest Films Directed by Women",
+    },
+    description: {
+      zh: "BBC Culture 于 2019 年邀请影评人评选的由女性导演执导的影史百大佳片。",
+      en: "BBC Culture's 2019 critics' poll of the greatest films directed by women.",
+    },
+    publisher: "BBC Culture",
+    type: "all-time",
+    editions: 1,
+    yearRange: "2019",
   },
   {
     slug: "indiewire-critics-poll",
