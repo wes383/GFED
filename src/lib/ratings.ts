@@ -11,8 +11,8 @@ interface RatingSource {
   scale: 100 | 10 | 5;
   suffix: string;
   icon: string;
-  /** Whether `votes` counts audience votes or critic reviews. */
-  count: "votes" | "reviews";
+  /** Whether `votes` counts votes, user ratings or critic reviews. */
+  count: "votes" | "reviews" | "ratings";
 }
 
 export const RATING_SOURCES: RatingSource[] = [
@@ -38,7 +38,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 5,
     suffix: "/5",
     icon: "/ratings/letterboxd.svg",
-    count: "votes",
+    count: "ratings",
   },
   {
     key: "tomatoes",
@@ -54,7 +54,7 @@ export const RATING_SOURCES: RatingSource[] = [
     scale: 100,
     suffix: "%",
     icon: "/ratings/rottentomatoes-popcornmeter.svg",
-    count: "votes",
+    count: "ratings",
   },
   {
     key: "metacritic",
@@ -81,7 +81,7 @@ export interface RatingRow {
   suffix: string;
   icon: string;
   votes: number | null;
-  count: "votes" | "reviews";
+  count: "votes" | "reviews" | "ratings";
 }
 
 function formatValue(source: RatingSource, rating: MdblistRating) {

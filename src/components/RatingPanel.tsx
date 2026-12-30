@@ -16,6 +16,11 @@ interface Props {
 
 export default function RatingPanel({ media, locale, t, unavailable }: Props) {
   const rows = media ? buildRatingRows(media.ratings, locale) : [];
+  const countTemplates = {
+    votes: { one: t.movie.votesOne, many: t.movie.votes },
+    reviews: { one: t.movie.reviewsOne, many: t.movie.reviews },
+    ratings: { one: t.movie.ratingCountOne, many: t.movie.ratingCount },
+  };
 
   return (
     <section>
@@ -32,13 +37,9 @@ export default function RatingPanel({ media, locale, t, unavailable }: Props) {
               row.votes == null
                 ? null
                 : fill(
-                    row.count === "reviews"
-                      ? row.votes === 1
-                        ? t.movie.reviewsOne
-                        : t.movie.reviews
-                      : row.votes === 1
-                        ? t.movie.votesOne
-                        : t.movie.votes,
+                    row.votes === 1
+                      ? countTemplates[row.count].one
+                      : countTemplates[row.count].many,
                     { n: formatVotes(row.votes, locale) },
                   );
 

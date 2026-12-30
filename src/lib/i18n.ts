@@ -52,6 +52,8 @@ const zh = {
     votesOne: "{n} 人评价",
     reviews: "{n} 篇影评",
     reviewsOne: "{n} 篇影评",
+    ratingCount: "{n} 人评分",
+    ratingCountOne: "{n} 人评分",
     noRatings: "暂无评分数据",
     ratingsUnavailable:
       "暂时无法获取平台评分：评分服务可能繁忙，或今日查询额度已用完，请稍后再试。",
@@ -473,6 +475,8 @@ const en: Dictionary = {
     votesOne: "{n} vote",
     reviews: "{n} reviews",
     reviewsOne: "{n} review",
+    ratingCount: "{n} ratings",
+    ratingCountOne: "{n} rating",
     noRatings: "No ratings available",
     ratingsUnavailable:
       "Ratings couldn't be loaded right now: the ratings service may be busy or today's lookup limit has been reached. Please try again later.",
