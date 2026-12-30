@@ -10,6 +10,38 @@ export interface ChangelogEntry {
 /** Newest first. */
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: "2026-12-30",
+    tag: { zh: "奖项", en: "Awards" },
+    title: {
+      zh: "新增四个奖项机构及新类别",
+      en: "New award bodies and categories",
+    },
+    items: {
+      zh: [
+        "新增评论家选择奖、美国演员工会奖、制片工会奖（PGA）和安妮奖并计入荣誉分；补充奥斯卡、戛纳、威尼斯、柏林等已有奖项的新类别。",
+      ],
+      en: [
+        "Added Critics' Choice, SAG, PGA and Annie Awards to honours scoring, plus new categories at the Oscars, Cannes, Venice, Berlin and other existing bodies.",
+      ],
+    },
+  },
+  {
+    date: "2026-12-30",
+    tag: { zh: "筛选", en: "Filter" },
+    title: {
+      zh: "按机构筛选类目与只看最新一届",
+      en: "Per-body categories and latest edition filter",
+    },
+    items: {
+      zh: [
+        "获奖类目改为在每个入选机构下单独勾选；榜单新增「只看最新一届」开关，上映年份支持只选单一年份。",
+      ],
+      en: [
+        "Choose award categories separately under each selected body, filter lists to their latest edition only, or select a single release year.",
+      ],
+    },
+  },
+  {
     date: "2026-12-28",
     tag: { zh: "筛选", en: "Filter" },
     title: {
