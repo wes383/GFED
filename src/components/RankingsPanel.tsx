@@ -119,14 +119,20 @@ export default function RankingsPanel({ rankings, locale, t }: Props) {
                         <span className="text-text-secondary">
                           {fill(t.movie.rank, { n: ranking.rank })}
                           {ranking.tied && (
-                            <span className="ml-1.5 text-[11px] text-text-quaternary">
-                              {t.movie.tied}
-                            </span>
+                            <>
+                              {" "}
+                              <span className="text-[11px] text-text-quaternary">
+                                {t.movie.tied}
+                              </span>
+                            </>
                           )}
                           {section && (
-                            <span className="ml-1.5 text-[11px] text-text-quaternary">
-                              {SECTIONS[section]?.[locale] ?? section}
-                            </span>
+                            <>
+                              {" "}
+                              <span className="text-[11px] text-text-quaternary">
+                                {SECTIONS[section]?.[locale] ?? section}
+                              </span>
+                            </>
                           )}
                         </span>
 
